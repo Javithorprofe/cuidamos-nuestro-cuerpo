@@ -1394,7 +1394,7 @@ const GAMES = [
   { id: 1, core: true, title: 'Detectives de la salud', sub: 'Clasifica situaciones del día a día: ¿son hábitos saludables o poco saludables?', area: 'cn', areaTxt: 'Ciencias', icon: '🕵️', color: '#d7e8ff', group: 'Individual', time: '5-10 minutos', how: 'Verás tarjetas con situaciones de la vida diaria. Arrástralas (o tócalas) hasta la zona «Saludable» o «Poco saludable» y pulsa «Comprobar».', start: gameDetectives },
   { id: 2, core: true, title: 'El plato equilibrado', sub: 'Recorre el supermercado y llena tu cesta de la compra.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '🛒', color: '#c9f5e9', group: 'En parejas', time: '10 minutos', how: 'Pasa por cinco pasillos del supermercado y elige un producto en cada uno. En cada pasillo hay varias opciones buenas: ¡tu cesta puede ser distinta a la de tu pareja!', start: gamePlato },
   { id: 3, core: true, title: '¡Activa tu cuerpo!', sub: 'Circuito de cuatro estaciones en el patio o en el gimnasio.', area: 'ef', areaTxt: 'Educación Física', icon: '🏃', color: '#ffe0c2', group: 'Grupos de 4-5', time: '35-45 minutos', how: 'Esta misión se hace fuera de la pantalla. Completad las cuatro estaciones del circuito, marcad cada una cuando la terminéis y contestad cuatro preguntas.', start: gameActiva },
-  { id: 4, core: true, title: 'El misterio del sueño perdido', sub: 'Descubre quién duerme mejor y ayuda a ordenar la rutina antes de dormir.', area: 'cn', areaTxt: 'Ciencias', icon: '🌙', color: '#e5dcff', group: 'Individual', time: '10-15 minutos', how: 'Decide quién tiene mejores hábitos de descanso, descubre por qué está cansado Mateo y marca todo lo que ayuda a dormir bien.', start: gameSueno },
+  { id: 4, core: true, title: 'El misterio del sueño perdido', sub: 'Descubre quién duerme mejor y marca lo que ayuda a dormir bien.', area: 'cn', areaTxt: 'Ciencias', icon: '🌙', color: '#e5dcff', group: 'Individual', time: '10-15 minutos', how: 'Decide quién tiene mejores hábitos de descanso, descubre por qué está cansado Mateo y marca todo lo que ayuda a dormir bien.', start: gameSueno },
   { id: 5, core: true, title: '¡Alerta gérmenes!', sub: 'Aprende cómo se contagian los gérmenes y cómo evitarlos.', area: 'cn', areaTxt: 'Ciencias', icon: '🦠', color: '#d4f7d4', group: 'Individual y en clase', time: '25-30 minutos', how: 'Contesta diez preguntas sobre gérmenes e higiene, haced un experimento en clase e investiga con ayuda de un adulto.', start: gameGermenes },
   { id: 6, core: true, title: 'Laboratorio de las emociones', sub: 'Ayuda a distintos personajes a entender y llevar bien lo que sienten.', area: 'cn', areaTxt: 'Ciencias', icon: '🔬', color: '#ffd9e8', group: 'Individual', time: '15 minutos', how: 'En cada situación marca todas las emociones que puede sentir el personaje y todas las ideas que le ayudarían a llevarlo bien. Al final escribirás tu propio consejo.', start: gameLaboratorio },
   { id: 7, core: true, title: '¡Socorro, necesitamos ayuda!', sub: 'Identifica qué ha pasado y cómo actuar con el método PAS.', area: 'ef', areaTxt: 'E. Física + Ciencias', icon: '⛑️', color: '#ffd0d0', group: 'Individual + grupo', time: '15 minutos + práctica', how: 'PAS significa Proteger, Avisar y Socorrer. En cada caso, primero identifica qué ha ocurrido y después elige cómo actuar. Al final, practicaréis en grupo.', start: gameSocorro },
@@ -1669,6 +1669,7 @@ function pageConsulta(main, patientId) {
         h('div', {}, h('div', { class: 'q-kicker' }, 'Ficha de resolución de casos · Paciente ' + idx), h('h2', { style: 'margin:0' }, p.n), h('p', {}, p.d))),
       h('label', { class: 'campo' }, h('span', {}, 'Nombres del grupo'),
         (function () { const i = h('input', { type: 'text', maxlength: '120', placeholder: 'Escribid aquí vuestros nombres' }); i.value = fichaGet(p.id, 'grupo'); i.addEventListener('input', function () { fichaSet(p.id, 'grupo', i.value); }); return i; })()),
+      rolesNode(p),
       FICHA_CAMPOS.map(function (c) {
         const t = h('textarea', { rows: '4', maxlength: '600', placeholder: c.ph });
         t.value = fichaGet(p.id, c.k);
@@ -1684,6 +1685,7 @@ function pageConsulta(main, patientId) {
             if (!ok) return;
             FICHA_CAMPOS.forEach(function (c) { fichaSet(p.id, c.k, ''); area[c.k].value = ''; });
             fichaSet(p.id, 'grupo', '');
+            ROLES.forEach(function (r) { fichaSet(p.id, 'rol_' + r.k, ''); });
             route();
           });
         } }, '🗑️ Borrar la ficha')))
@@ -1692,6 +1694,27 @@ function pageConsulta(main, patientId) {
       h('strong', {}, '🎤 Para la exposición: '), 'preparad cómo explicaréis a la clase qué le pasa a vuestro paciente, por qué es importante cambiarlo y qué le recomendáis.'),
     modeloNode(p)
   );
+}
+
+/* ---------- Reparto de responsabilidades en el equipo ---------- */
+const ROLES = [
+  { k: 'coord', t: 'Coordinador o coordinadora', d: 'organiza el trabajo y da la palabra a cada persona.' },
+  { k: 'portavoz', t: 'Portavoz', d: 'explica el caso a la clase.' },
+  { k: 'secretario', t: 'Secretario o secretaria', d: 'escribe las ideas del grupo en la ficha.' },
+  { k: 'materiales', t: 'Responsable de materiales', d: 'prepara el material y revisa que la ficha esté bien escrita.' },
+  { k: 'investiga', t: 'Investigador o investigadora (grupos de 5)', d: 'busca información con ayuda del docente.' }
+];
+
+function rolesNode(p) {
+  return h('fieldset', { class: 'roles' },
+    h('legend', {}, 'Repartimos el trabajo'),
+    h('p', { class: 'hint' }, 'Cada persona tiene un papel. Cambiad los papeles en cada caso para que todas y todos probéis.'),
+    ROLES.map(function (r) {
+      const i = h('input', { type: 'text', maxlength: '60', placeholder: 'Nombre' });
+      i.value = fichaGet(p.id, 'rol_' + r.k);
+      i.addEventListener('input', function () { fichaSet(p.id, 'rol_' + r.k, i.value); });
+      return h('label', { class: 'campo rol' }, h('span', {}, r.t + ': ', h('small', {}, r.d)), i);
+    }));
 }
 
 /* ---------- Ejemplos de respuesta para la ficha ---------- */
@@ -1809,11 +1832,44 @@ function pageHoja(main, which) {
 }
 
 
+/* ---------- Fuentes, referencias y créditos ---------- */
+function enlace(url, texto) { return h('a', { href: url, target: '_blank', rel: 'noopener' }, texto); }
+
+function pageFuentes(main) {
+  main.append(h('div', { class: 'prose' },
+    h('h1', {}, 'Fuentes y referencias'),
+    h('h2', {}, 'Normativa y currículo'),
+    h('ul', {},
+      h('li', {}, enlace('https://bocyl.jcyl.es/eli/es-cl/d/2022/09/29/38/', 'Decreto 38/2022, de 29 de septiembre, por el que se establece la ordenación y el currículo de la Educación Primaria en Castilla y León')),
+      h('li', {}, enlace('https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-primaria.html', 'Currículo de Educación Primaria (Ministerio de Educación, Formación Profesional y Deportes)'))),
+    h('p', {}, 'Las competencias específicas, los criterios de evaluación y los saberes básicos de Ciencias Naturales y Educación Física se toman del currículo oficial.'),
+    h('h2', {}, 'Materiales de apoyo del diseño'),
+    h('ul', {},
+      h('li', {}, enlace('https://intef.es/recursos-educativos/situaciones-aprendizaje/', 'INTEF: situaciones de aprendizaje')),
+      h('li', {}, enlace('https://conecta13.com/recursos-abiertos/canvas-abp/', 'Plantilla Canvas ABP (Conecta13)'))),
+    h('h2', {}, 'Imágenes y tipografía'),
+    h('ul', {},
+      h('li', {}, 'Dibujos: ', enlace('https://github.com/microsoft/fluentui-emoji', 'Fluent Emoji 3D'), ', de Microsoft, con licencia MIT.'),
+      h('li', {}, 'La Doctora Juguetes es un personaje del proyecto, creado a partir de un dibujo de Fluent Emoji al que se han retocado los ojos.'),
+      h('li', {}, 'Letra: ', enlace('https://fonts.google.com/specimen/Fredoka', 'Fredoka'), ' (Google Fonts, licencia SIL Open Font License).')),
+    h('h2', {}, 'Datos de salud que aparecen en las misiones'),
+    h('ul', {},
+      h('li', {}, 'Al menos una hora de actividad física al día.'),
+      h('li', {}, 'Entre 9 y 11 horas de sueño a esta edad.'),
+      h('li', {}, 'Lavado de manos con agua y jabón durante unos 20 segundos.'),
+      h('li', {}, 'Cepillado de dientes al menos dos veces al día, durante dos minutos.'),
+      h('li', {}, 'El 112 como teléfono de emergencias y el método PAS (Proteger, Avisar, Socorrer).')),
+    h('p', { class: 'locked-msg' }, h('strong', {}, 'Pendiente: '), 'el grupo añadirá aquí los enlaces a las fuentes oficiales de estos datos y los vídeos o recursos oficiales de apoyo, por ejemplo para primeros auxilios.'),
+    h('h2', {}, 'Cómo está hecha la web'),
+    h('p', {}, 'Con HTML, CSS y JavaScript, sin librerías externas. Todas las actividades digitales son de creación propia; el circuito, el experimento y las prácticas de primeros auxilios se hacen sin pantalla.')
+  ));
+}
+
 /* ---------- Idea extra: el Circuito de la Salud ---------- */
 function pageCircuito(main) {
   const stations = [
     { e: '🥗', n: 'Alimentación', build: 'Un plato gigante de cartón con velcro y alimentos recortados.', visit: 'Monta el plato equilibrado y separa los alimentos «a diario» de los «de vez en cuando».' },
-    { e: '😴', n: 'Descanso e higiene', build: 'Un reloj grande con las horas del día y tarjetas de rutinas.', visit: 'Ordena la rutina de un niño de la mañana a la noche.' },
+    { e: '😴', n: 'Descanso e higiene', build: 'Un reloj grande con las horas del día y tarjetas de rutinas.', visit: 'Elige qué cosas ayudan a descansar bien por la noche.' },
     { e: '📱', n: 'Pantallas y emociones', build: 'Un panel con un semáforo y situaciones como «¿pantalla o recreo?».', visit: 'Decide con tarjetas verde, amarilla o roja y explica por qué.' },
     { e: '🤸', n: 'Postura y movimiento', build: 'Un recorrido con aros, conos y cuerdas.', visit: 'Hace el calentamiento y el recorrido cuidando su postura.' },
     { e: '⛑️', n: 'Prevención y primeros auxilios', build: 'Un panel con cuatro situaciones de riesgo y fichas de «qué hacer».', visit: 'Une cada situación con su actuación segura (PAS).' },
@@ -1861,8 +1917,9 @@ function pageDocentes(main) {
       h('li', {}, h('strong', {}, 'Reto final: '), '«Abrimos nuestra consulta saludable». Cada grupo trabaja un caso ficticio, completa su ficha de resolución de casos y la expone a la clase.')),
     h('h2', {}, 'Misiones: tiempo, agrupamiento y espacio'),
     h('p', { class: 'legend' }, 'Tiempos orientativos. Cada misión empieza con tarjetas «Aprende primero» con los contenidos básicos.'),
-    hojaTabla(['Misión', 'Áreas', 'Agrupamiento', 'Tiempo', 'Espacio'], GAMES.map(function (g) {
-      return [(g.core ? g.id + '. ' : 'Extra: ') + g.title, g.areaTxt, g.group, g.time, espacio(g)];
+    hojaTabla(['Misión', 'Áreas', 'Agrupamiento', 'Tiempo', 'Espacio', 'Tipo'], GAMES.map(function (g) {
+      const tipo = g.id === 3 ? 'Circuito sin pantalla y preguntas digitales' : g.id === 5 ? 'Digital propia y experimento sin pantalla' : g.id === 7 ? 'Digital propia y práctica sin pantalla' : 'Digital, creación propia';
+      return [(g.core ? g.id + '. ' : 'Extra: ') + g.title, g.areaTxt, g.group, g.time, espacio(g), tipo];
     })),
     h('h2', {}, 'Hojas para imprimir'),
     h('ul', {},
@@ -1886,11 +1943,7 @@ function pageDocentes(main) {
         : h('button', { class: 'btn alt', type: 'button', onclick: function () { progress.unlocked = true; saveProgress(); route(); } }, '🔓 Abrir la consulta (modo docente)'),
       h('a', { class: 'btn', href: '#/consulta' }, 'Ir a la consulta')),
     h('h2', {}, 'Fuentes y créditos'),
-    h('ul', {},
-      h('li', {}, h('a', { href: 'https://bocyl.jcyl.es/eli/es-cl/d/2022/09/29/38/', target: '_blank', rel: 'noopener' }, 'Decreto 38/2022, currículo de Educación Primaria en Castilla y León')),
-      h('li', {}, h('a', { href: 'https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-primaria.html', target: '_blank', rel: 'noopener' }, 'Currículo de Educación Primaria (Ministerio de Educación)')),
-      h('li', {}, 'Dibujos: Fluent Emoji 3D, de Microsoft, con licencia MIT (', h('a', { href: 'https://github.com/microsoft/fluentui-emoji', target: '_blank', rel: 'noopener' }, 'github.com/microsoft/fluentui-emoji'), ').'),
-      h('li', {}, 'Los vídeos o recursos oficiales de apoyo (por ejemplo, para primeros auxilios) los elegirá el grupo y se añadirán aquí.'))
+    h('p', {}, h('a', { href: '#/fuentes' }, 'Ver todas las referencias, enlaces y créditos'), '.')
   ));
 }
 
@@ -1943,6 +1996,7 @@ function route() {
     else if (page === 'circuito') pageCircuito(main);
     else if (page === 'docentes') pageDocentes(main);
     else if (page === 'hojas') pageHoja(main, arg);
+    else if (page === 'fuentes') pageFuentes(main);
     else if (page === 'inicial') pageInicial(main);
     else if (page === 'diploma') pageDiploma(main);
     else pageInicio(main);

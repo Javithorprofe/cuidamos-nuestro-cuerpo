@@ -473,3 +473,9 @@ legend{font-weight:900;padding:0 8px}
   .hoja-page{max-width:none}
   .hoja th,.hoja td{background:#fff!important}
 }
+
+/* Equipo, fuentes y pie */
+.foot-link{color:#fff;font-weight:800}
+.roles .rol small{font-weight:600;color:var(--ink-soft)}
+.roles .campo{margin:8px 0}
+@media print{.roles{border-width:1px}}
