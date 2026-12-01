@@ -1,0 +1,4 @@
+Dibujos: Fluent Emoji (versión 3D) de Microsoft.
+Fuente: https://github.com/microsoft/fluentui-emoji
+Licencia: MIT (uso libre, incluida la copia y modificación, conservando el aviso de licencia).
+Copyright (c) Microsoft Corporation.
