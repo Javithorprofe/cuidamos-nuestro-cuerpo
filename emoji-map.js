@@ -111,5 +111,6 @@ const EMOJI_IMG = {
  "🍗": "poultry-leg.png",
  "🧀": "cheese-wedge.png",
  "🍌": "banana.png",
- "🍊": "tangerine.png"
+ "🍊": "tangerine.png",
+ "🎨": "artist-palette.png"
 };
