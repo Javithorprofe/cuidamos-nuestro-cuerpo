@@ -1497,7 +1497,14 @@ function pageMisiones(main) {
         h('h3', {}, 'Nuestro mural de hábitos saludables'),
         h('p', { class: 'sub' }, 'Entre toda la clase, un mural con los consejos de cada grupo.'),
         h('span', {}, h('span', { class: 'chip ef' }, 'Sin pantalla')),
-        h('span', { class: 'done' }, 'Ver la actividad')))
+        h('span', { class: 'done' }, 'Ver la actividad'))),
+      h('li', {}, h('a', { class: 'mission', href: '#/autoevaluacion', style: '--c:#d9f0ff' },
+        h('span', { class: 'num' }, 'Para terminar'),
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, '📝'),
+        h('h3', {}, 'Mi autoevaluación'),
+        h('p', { class: 'sub' }, 'Piensa en lo que has aprendido y en cómo ha sido tu experiencia.'),
+        h('span', {}, h('span', { class: 'chip cn' }, 'Individual')),
+        h('span', { class: 'done' }, 'Rellenar')))
     ]),
     h('p', { class: 'row', style: 'margin-top:26px' },
       h('a', { class: 'btn' + (open ? '' : ' alt'), href: '#/consulta' }, (open ? '🏥 Abrir la consulta' : '🔒 La consulta (se abre al superar las 8 misiones)')),
@@ -1832,17 +1839,7 @@ function pageHoja(main, which) {
       h('p', { class: 'hint' }, 'Señala el nivel de cada criterio. El objetivo es valorar la identificación de hábitos y las recomendaciones, no hacer diagnósticos médicos.')));
     return;
   }
-  if (which === 'autoevaluacion') {
-    const Q = ['¿Qué he aprendido sobre los hábitos saludables?', '¿Qué actividad me ha resultado más difícil?', '¿Qué hábito me gustaría mejorar poco a poco?'];
-    main.append(volver, h('div', { class: 'hoja-page' },
-      h('h1', {}, 'Mi autoevaluación'),
-      cabecera(['Nombre', 'Fecha']),
-      Q.map(function (q) { return h('div', { class: 'campo' }, h('strong', {}, q), h('div', { class: 'lineas' })); }),
-      h('p', {}, h('strong', {}, '¿He participado y colaborado con mis compañeros y compañeras?')),
-      h('p', { class: 'caritas' }, '😊 Siempre     🙂 A veces     😢 Todavía no'),
-      h('p', { class: 'hint' }, 'Mejorar los hábitos es cosa de todos y se hace poco a poco. No pasa nada si algo cuesta.')));
-    return;
-  }
+  if (which === 'autoevaluacion') { location.replace('#/autoevaluacion'); return; }
   if (which === 'coevaluacion') {
     const F = ['Han explicado el caso con claridad.', 'Sus consejos son fáciles de cumplir.', 'Todo el grupo ha participado.', 'He aprendido algo nuevo con su exposición.'];
     main.append(volver, h('div', { class: 'hoja-page' },
@@ -2032,7 +2029,117 @@ function pageMural(main) {
       h('p', { class: 'hint' }, 'Cada grupo contesta con Mucho, Bastante, Poco o Nada.'),
       items.map(function (it, i) { return h('div', { class: 'campo' }, h('strong', {}, it[0]), ratings[i].node); }),
       h('div', { class: 'row no-print' },
-        h('button', { class: 'btn green', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir esta página'))));
+        h('button', { class: 'btn green', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir esta página'),
+        h('a', { class: 'btn', href: '#/autoevaluacion' }, '📝 Hacer mi autoevaluación ▶'))));
+}
+
+/* ---------- Autoevaluación final ---------- */
+const AUTOEVAL_KEY = 'cuerpoWQ.autoeval.v1';
+const AUTOEVAL_FRASES = [
+  'Sé identificar hábitos saludables y poco saludables.',
+  'Comprendo la importancia de una alimentación variada y equilibrada.',
+  'Conozco los beneficios de realizar actividad física.',
+  'Sé por qué son importantes la higiene y el descanso.',
+  'Reconozco diferentes emociones y sé cómo gestionarlas.',
+  'Conozco algunas medidas de prevención y primeros auxilios.',
+  'Soy capaz de resolver los casos de nuestros pacientes.',
+  'He participado y colaborado con mis compañeros.'
+];
+const AUTOEVAL_OPCIONES = ['Sí, lo he conseguido', 'Estoy aprendiendo', 'Necesito ayuda'];
+const AUTOEVAL_PREGUNTAS = [
+  '¿Qué he aprendido durante esta WebQuest?',
+  '¿Qué actividad me ha gustado más? ¿Por qué?',
+  '¿Qué actividad me ha resultado más difícil?',
+  '¿Qué hábito saludable puedo mejorar en mi día a día?',
+  '¿Cómo ha sido mi participación y colaboración con el equipo?'
+];
+
+function autoevalVacia() { return { nombre: '', marcas: {}, textos: {} }; }
+
+function autoevalLeer() {
+  try {
+    const p = JSON.parse(localStorage.getItem(AUTOEVAL_KEY));
+    if (p && p.marcas && p.textos) return p;
+  } catch (e) { /* sin almacenamiento o dato estropeado */ }
+  return autoevalVacia();
+}
+
+function autoevalGuardar(d) {
+  try { localStorage.setItem(AUTOEVAL_KEY, JSON.stringify(d)); } catch (e) { /* nada */ }
+}
+
+function pageAutoevaluacion(main) {
+  const d = autoevalLeer();
+  const cuenta = h('p', { class: 'legend no-print', 'aria-live': 'polite' });
+  function contar() {
+    cuenta.textContent = 'Has marcado ' + Object.keys(d.marcas).length + ' de ' + AUTOEVAL_FRASES.length + ' frases.';
+  }
+
+  const filas = AUTOEVAL_FRASES.map(function (frase, i) {
+    const botones = AUTOEVAL_OPCIONES.map(function (op, v) {
+      return h('button', { class: 'casilla', type: 'button', role: 'radio', 'data-v': String(v) },
+        h('span', { class: 'cuadro', 'aria-hidden': 'true' }), h('span', {}, op));
+    });
+    function pintar() {
+      botones.forEach(function (b, v) {
+        const on = d.marcas[i] === v;
+        b.classList.toggle('sel', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    botones.forEach(function (b, v) {
+      b.addEventListener('click', function () {
+        if (d.marcas[i] === v) delete d.marcas[i];      // pulsar otra vez desmarca
+        else { d.marcas[i] = v; sfx('good'); }
+        autoevalGuardar(d); pintar(); contar();
+      });
+    });
+    pintar();
+    return h('li', { class: 'auto-fila' },
+      h('p', {}, h('strong', {}, (i + 1) + '. ' + frase)),
+      h('div', { class: 'casillas', role: 'radiogroup', 'aria-label': frase }, botones));
+  });
+
+  function crecer(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 6) + 'px'; }
+  const areas = [];
+  const preguntas = AUTOEVAL_PREGUNTAS.map(function (q, i) {
+    const t = h('textarea', { rows: '3', maxlength: '800', placeholder: 'Escribe aquí tu respuesta' });
+    t.value = d.textos[i] || '';
+    t.addEventListener('input', function () { d.textos[i] = t.value; autoevalGuardar(d); crecer(t); });
+    areas.push(t);
+    return h('label', { class: 'campo' }, h('span', {}, (i + 1) + '. ' + q), t);
+  });
+
+  const nombre = h('input', { type: 'text', maxlength: '60', placeholder: 'Tu nombre' });
+  nombre.value = d.nombre || '';
+  nombre.addEventListener('input', function () { d.nombre = nombre.value; autoevalGuardar(d); });
+
+  contar();
+  main.append(
+    h('div', { class: 'toolbar no-print' }, h('a', { class: 'back', href: '#/misiones' }, '← Misiones')),
+    h('div', { class: 'prose autoeval' },
+      h('h1', {}, '📝 Mi autoevaluación'),
+      h('label', { class: 'campo' }, h('span', {}, 'Nombre'), nombre),
+      h('h2', {}, '¿Cómo valoro lo que he aprendido?'),
+      h('p', {}, 'Marca la opción que mejor represente tu aprendizaje.'),
+      h('ol', { class: 'auto-lista' }, filas),
+      cuenta,
+      h('h2', { class: 'auto-ref' }, 'Reflexiono sobre mi experiencia'),
+      preguntas,
+      h('div', { class: 'card auto-fin' },
+        h('h2', {}, '🎉 ¡Enhorabuena, pequeño doctor!'),
+        h('p', {}, 'Has terminado tu misión. Recuerda que cuidar de tu salud es algo que puedes hacer todos los días. ¡Sigue aprendiendo y cuidándote!')),
+      h('p', { class: 'hint no-print' }, 'Tus respuestas se guardan solo en este dispositivo y no se envían a nadie. Para entregarlas, imprime la página o guárdala como PDF.'),
+      h('div', { class: 'row no-print' },
+        h('button', { class: 'btn green', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir o guardar como PDF'),
+        h('button', { class: 'btn alt small', type: 'button', onclick: function () {
+          askConfirm('¿Borrar la autoevaluación?', 'Se borrará el nombre, las casillas marcadas y las respuestas.', 'Sí, borrar').then(function (ok) {
+            if (!ok) return;
+            autoevalGuardar(autoevalVacia());
+            route();
+          });
+        } }, '🗑️ Borrar y empezar de nuevo'))));
+  requestAnimationFrame(function () { areas.forEach(crecer); });
 }
 
 /* ---------- Idea extra: el Circuito de la Salud ---------- */
@@ -2095,7 +2202,7 @@ function pageDocentes(main) {
     h('ul', {},
       h('li', {}, h('a', { href: '#/hojas/seguimiento' }, 'Hoja de seguimiento individual')),
       h('li', {}, h('a', { href: '#/hojas/rubrica' }, 'Rúbrica del reto final')),
-      h('li', {}, h('a', { href: '#/hojas/autoevaluacion' }, 'Autoevaluación del alumnado')),
+      h('li', {}, h('a', { href: '#/autoevaluacion' }, 'Autoevaluación del alumnado (se rellena en pantalla o se imprime)')),
       h('li', {}, h('a', { href: '#/hojas/coevaluacion' }, 'Coevaluación de la exposición'))),
     h('p', {}, 'La web no envía ni almacena los resultados del alumnado: las estrellas se guardan solo en el navegador de cada dispositivo. Por eso se recomienda usar la hoja de seguimiento.'),
     h('h2', {}, 'Accesibilidad y diversidad'),
@@ -2139,7 +2246,8 @@ function pageDiploma(main) {
     ),
     h('p', { class: 'row no-print', style: 'margin-top:20px' },
       h('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir'),
-      h('a', { class: 'btn alt', href: '#/consulta' }, 'Ir a la consulta'))
+      h('a', { class: 'btn alt', href: '#/consulta' }, 'Ir a la consulta'),
+      h('a', { class: 'btn alt', href: '#/autoevaluacion' }, '📝 Mi autoevaluación'))
   );
 }
 
@@ -2157,7 +2265,7 @@ function route() {
   const arg = parts[1];
   const main = $('#main');
   updateScore();
-  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' ? 'misiones' : page === 'hojas' ? 'docentes' : page === 'mural' ? 'consulta' : page === 'inicial' ? 'inicio' : page);
+  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' || page === 'autoevaluacion' ? 'misiones' : page === 'hojas' ? 'docentes' : page === 'mural' ? 'consulta' : page === 'inicial' ? 'inicio' : page);
   if (page === 'juego') { renderGame(parseInt(arg, 10)); }
   else {
     main.replaceChildren();
@@ -2168,6 +2276,7 @@ function route() {
     else if (page === 'hojas') pageHoja(main, arg);
     else if (page === 'fuentes') pageFuentes(main);
     else if (page === 'mural') pageMural(main);
+    else if (page === 'autoevaluacion') pageAutoevaluacion(main);
     else if (page === 'inicial') pageInicial(main);
     else if (page === 'diploma') pageDiploma(main);
     else pageInicio(main);

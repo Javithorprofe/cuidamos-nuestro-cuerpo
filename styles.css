@@ -495,3 +495,32 @@ legend{font-weight:900;padding:0 8px}
 .video-wrap{position:relative;padding-top:56.25%;border:4px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:520px){.rate{flex:1 1 calc(50% - 8px);justify-content:center}}
+
+/* ---------- Autoevaluación final ---------- */
+.auto-lista{list-style:none;margin:12px 0;padding:0}
+.auto-fila{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:12px 0}
+.auto-fila p{margin:0 0 8px}
+.casillas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.casilla{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.casilla.sel{background:#ece7ff;border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple);font-weight:700}
+.cuadro{flex:none;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;background:#fff;font-weight:900;line-height:1}
+.casilla.sel .cuadro::after{content:"✓"}
+.autoeval textarea{overflow:hidden}
+.auto-fin{text-align:center;margin:22px 0}
+@media (max-width:640px){.casillas{grid-template-columns:1fr}}
+@media print{
+  .auto-fila{break-inside:avoid;border-width:1px;box-shadow:none;margin:6px 0;padding:6px 10px}
+  .casillas{grid-template-columns:repeat(3,1fr)}
+  .casilla{min-height:0;border:0;background:none;box-shadow:none;padding:2px 0;font-size:.85rem}
+  .autoeval .campo,.auto-fin{break-inside:avoid}
+  .autoeval textarea{min-height:60px}
+  .autoeval .auto-ref{break-before:page;margin-top:0}
+  .autoeval .campo{margin:8px 0}
+  .auto-fin{box-shadow:none;margin:10px 0;padding:8px 12px}
+  .auto-fin h2,.auto-fin p{margin:4px 0}
+  body{min-height:0;display:block}
+  main{padding-bottom:0!important;margin-bottom:0!important}
+  .prose.autoeval{margin-bottom:0;padding-bottom:0}
+  .autoeval>:last-child{margin:0}
+  .autoeval textarea::placeholder,.autoeval input::placeholder{color:transparent}
+}
