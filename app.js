@@ -713,7 +713,7 @@ function gameDetectives(stage, api) {
       { e: '🧼', t: 'Lavarse las manos antes de comer', zone: 'a', why: 'Así quitamos los gérmenes que podrían entrar en el cuerpo.' },
       { e: '🍎', t: 'Merendar fruta', zone: 'a', why: 'La fruta aporta vitaminas y energía.' },
       { e: '💧', t: 'Beber agua a lo largo del día', zone: 'a', why: 'El cuerpo necesita agua para funcionar bien.' },
-      { e: '😴', t: 'Dormir entre 9 y 11 horas', zone: 'a', why: 'Dormir lo necesario nos ayuda a crecer y a aprender.' },
+      { e: '😴', t: 'Dormir entre 9 y 12 horas', zone: 'a', why: 'Dormir lo necesario nos ayuda a crecer y a aprender.' },
       { e: '⚽', t: 'Salir a correr y a jugar en el recreo', zone: 'a', why: 'Moverse fortalece el cuerpo y alegra el ánimo.' },
       { e: '🪥', t: 'Cepillarse los dientes después de comer', zone: 'a', why: 'Así evitamos las caries.' },
       { e: '🥤', t: 'Beber refrescos en todas las comidas', zone: 'b', why: 'Llevan mucho azúcar. Para beber, lo mejor es el agua.' },
@@ -773,7 +773,7 @@ async function gamePlato(stage, api) {
   api.finish(score, rounds.length, undefined, cesta);
 }
 
-/* 3 · ¡Activa tu cuerpo!: actividad de movimiento (sin pantalla) con valoración por estación */
+/* 3 · ¡Activa tu cuerpo!: actividad de movimiento (sin pantalla) */
 async function gameActiva(stage, api) {
   const stations = [
     { e: '🦘', n: '¡A saltar!', t: 'Colocad aros en el suelo. Salta con los pies juntos de aro en aro sin pisar los bordes. Después, salta con un solo pie.' },
@@ -781,39 +781,27 @@ async function gameActiva(stage, api) {
     { e: '🧘', n: 'Demuestra tu equilibrio', t: 'Camina por una línea marcada en el suelo poniendo un pie justo delante del otro. Después aguanta 10 segundos sobre un pie y cambia de pie.' },
     { e: '🏐', n: '¡A por todas!', t: 'Con una pareja, lanzaos una pelota y recibidla con las dos manos. Cada vez que acertéis, dad un paso hacia atrás.' }
   ];
-  const ratings = [];
-  const goBtn = h('button', { class: 'btn green', type: 'button', disabled: true }, 'Ya he valorado todas ▶');
-  const info = h('div', { class: 'q-kicker', 'aria-live': 'polite' });
+  const goBtn = h('button', { class: 'btn green', type: 'button' }, 'Ya hemos hecho el circuito ▶');
   const TOTAL_Q = 4;
-
-  function refresh() {
-    const n = ratings.filter(function (r) { return r.get() !== null; }).length;
-    info.textContent = 'Estaciones valoradas: ' + n + ' de ' + stations.length;
-    goBtn.disabled = n < stations.length;
-    api.setProgress(n, stations.length + TOTAL_Q);
-  }
+  api.setProgress(0, stations.length + TOTAL_Q);
 
   const cards = stations.map(function (s, i) {
-    const r = ratingGroup('¿Lo he conseguido? Estación ' + (i + 1), refresh);
-    ratings.push(r);
     return h('article', { class: 'station-card' },
       h('div', { class: 'e', 'aria-hidden': 'true' }, s.e),
-      h('div', { class: 'station-body' }, h('h3', {}, 'Estación ' + (i + 1) + ': ' + s.n), h('p', {}, s.t),
-        h('div', { class: 'rate-q' }, '¿Lo he conseguido?'), r.node));
+      h('div', { class: 'station-body' }, h('h3', {}, 'Estación ' + (i + 1) + ': ' + s.n), h('p', {}, s.t)));
   });
 
   stage.replaceChildren(h('div', { class: 'card' },
     h('div', { class: 'q-kicker' }, 'Actividad de movimiento · sin pantalla · en grupos de 4 o 5'),
-    h('div', { class: 'q-title' }, 'Haz el circuito y valora cómo te ha ido'),
+    h('div', { class: 'q-title' }, 'Haced el circuito'),
     h('p', {}, h('strong', {}, 'Material: '), 'aros, conos, cinta o tiza para marcar una línea y pelotas.'),
     h('p', {}, h('strong', {}, 'Antes de empezar: '), 'calienta tres minutos moviendo cuello, brazos y piernas, y ten agua cerca.'),
     h('p', {}, h('strong', {}, 'Al terminar: '), 'camina despacio, estira y bebe agua.'),
     h('p', {}, h('strong', {}, 'Para todos y todas: '), 'cada persona puede hacer cada estación a su ritmo. Si algo es difícil, se puede adaptar (saltar más bajo, ir andando...).'),
     h('div', { class: 'stations-list' }, cards),
-    info,
+    h('p', {}, 'La encuesta se hace al final de la clase, toda junta.'),
     h('div', { class: 'row actions' }, goBtn)
   ));
-  refresh();
 
   await new Promise(function (resolve) { goBtn.addEventListener('click', resolve); });
   const qs = [
@@ -856,8 +844,7 @@ async function gameActiva(stage, api) {
     if (await choice(stage, qs[k])) right++;
   }
   const resumen = h('div', { class: 'practice' },
-    h('p', {}, h('strong', {}, 'Cómo te ha ido en cada estación:')),
-    h('ul', {}, stations.map(function (s, i) { return h('li', {}, s.n + ': ' + nivelTexto(ratings[i].get())); })));
+    h('p', {}, 'Cuando termine la clase de Educación Física: ', h('a', { href: '#/encuesta/ef' }, 'contesta la encuesta'), '.'));
   api.finish(stations.length + right, stations.length + TOTAL_Q, undefined, resumen);
 }
 
@@ -1098,7 +1085,7 @@ async function gameRepaso(stage, api) {
     { c: 'Alimentación', e: '🍎', t: '¿Cuál es un buen almuerzo para el recreo?', ok: 'Un bocadillo y una fruta', ko: ['Un zumo de brik y unas galletas', 'Un bollo industrial'], why: 'Da energía y aporta vitaminas.' },
     { c: 'Actividad física', e: '⚽', t: '¿Para qué sirve el calentamiento?', ok: 'Para preparar el cuerpo y evitar lesiones', ko: ['Para que el partido dure más', 'Para no sudar después'], why: 'Los músculos calientes se lesionan menos.' },
     { c: 'Actividad física', e: '🎒', t: '¿Cómo es mejor llevar la mochila?', ok: 'Con las dos tiras bien ajustadas', ko: ['Con las tiras largas, muy baja en la espalda', 'Colgada de un solo hombro'], why: 'Repartir el peso y llevarla alta protege la espalda.' },
-    { c: 'Descanso', e: '😴', t: '¿Cuántas horas necesita dormir un niño o una niña de tu edad?', ok: 'Entre 9 y 11 horas', ko: ['Entre 6 y 7 horas', 'Más de 13 horas'], why: 'Dormir lo necesario ayuda a crecer y a aprender.' },
+    { c: 'Descanso', e: '😴', t: '¿Cuántas horas necesita dormir un niño o una niña de tu edad?', ok: 'Entre 9 y 12 horas', ko: ['Entre 6 y 7 horas', 'Más de 13 horas'], why: 'Dormir lo necesario ayuda a crecer y a aprender.' },
     { c: 'Higiene y gérmenes', e: '🧼', t: '¿Cuándo hay que lavarse las manos?', ok: 'Antes de comer y después de ir al baño', ko: ['Solo antes de comer', 'Solo cuando me lo mandan'], why: 'Son los momentos en los que pasan más gérmenes.' },
     { c: 'Higiene y gérmenes', e: '🤧', t: 'Para no contagiar un catarro al toser, ¿qué haces?', ok: 'Me tapo con el codo', ko: ['Me tapo con la mano', 'Giro la cabeza hacia mis amigos'], why: 'Así los gérmenes no se extienden con las manos.' },
     { c: 'Emociones', e: '😠', t: 'Si estás muy enfadado, lo mejor es…', ok: 'Respirar hondo y contarlo con calma', ko: ['Guardármelo para que nadie se entere', 'Irme sin hablar con nadie'], why: 'Con calma podemos explicar lo que sentimos.' },
@@ -1320,7 +1307,7 @@ const LEARN = {
     { e: '🙂', t: 'Todos los cuerpos pueden moverse', p: 'Cada persona es distinta: unas saltan más alto y otras corren más rápido. Todas pueden jugar juntas, cada una a su ritmo.' }
   ],
   4: [
-    { e: '😴', t: 'Dormir es necesario', p: 'Mientras duermes, tu cuerpo descansa y crece, y tu cerebro guarda lo que has aprendido. A tu edad conviene dormir entre 9 y 11 horas.' },
+    { e: '😴', t: 'Dormir es necesario', p: 'Mientras duermes, tu cuerpo descansa y crece, y tu cerebro guarda lo que has aprendido. A tu edad conviene dormir entre 9 y 12 horas.' },
     { e: '🌙', t: 'Una rutina ayuda', p: 'Cenar pronto, cepillarte los dientes y acostarte a una hora parecida cada día te ayuda a dormirte mejor.' },
     { e: '📱', t: 'Pantallas y sueño', p: 'La luz del móvil o de la tablet despierta al cerebro. Apágalas una hora antes de dormir.' }
   ],
@@ -1476,7 +1463,8 @@ function pageMisiones(main) {
     h('h2', { style: 'margin-top:26px' }, 'Misiones con pantalla'),
     h('ul', { class: 'grid' }, digital.map(missionCard)),
     h('h2', { style: 'margin-top:30px' }, 'Actividades de movimiento (sin pantalla)'),
-    h('p', { class: 'legend' }, 'Se hacen en el patio, el gimnasio o el aula con tu profesor o profesora. Después las valoras aquí con Mucho, Bastante, Poco o Nada.'),
+    h('p', { class: 'legend' }, 'Se hacen en el patio, el gimnasio o el aula con tu profesor o profesora. Al final de la clase se contesta una sola encuesta.'),
+    h('p', {}, h('a', { class: 'btn alt small', href: '#/encuesta/ef' }, '📝 Encuesta de Educación Física')),
     h('ul', { class: 'grid' }, mov.map(missionCard)),
     h('h2', { style: 'margin-top:30px' }, 'Misiones extra'),
     h('p', { class: 'legend' }, 'Son opcionales: te dan más estrellas y más práctica.'),
@@ -1491,11 +1479,11 @@ function pageMisiones(main) {
     ])),
     h('h2', { style: 'margin-top:30px' }, 'Actividad final'),
     h('ul', { class: 'grid' }, [
-      h('li', {}, h('a', { class: 'mission', href: '#/mural', style: '--c:#ffe0c2' },
-        h('span', { class: 'num' }, 'Después de la consulta'),
-        h('span', { class: 'ico', 'aria-hidden': 'true' }, '🎨'),
-        h('h3', {}, 'Nuestro mural de hábitos saludables'),
-        h('p', { class: 'sub' }, 'Entre toda la clase, un mural con los consejos de cada grupo.'),
+      h('li', {}, h('a', { class: 'mission', href: '#/final', style: '--c:#ffe0c2' },
+        h('span', { class: 'num' }, 'En equipo'),
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, '🏥'),
+        h('h3', {}, 'La gran consulta'),
+        h('p', { class: 'sub' }, 'Cada equipo atiende a un juguete, escribe su receta y representa la consulta.'),
         h('span', {}, h('span', { class: 'chip ef' }, 'Sin pantalla')),
         h('span', { class: 'done' }, 'Ver la actividad'))),
       h('li', {}, h('a', { class: 'mission', href: '#/autoevaluacion', style: '--c:#d9f0ff' },
@@ -1878,23 +1866,19 @@ function pageFuentes(main) {
     h('h2', {}, 'Datos de salud que aparecen en las misiones'),
     h('ul', {},
       h('li', {}, 'Al menos una hora de actividad física al día.'),
-      h('li', {}, 'Entre 9 y 11 horas de sueño a esta edad.'),
+      h('li', {}, 'Entre 9 y 12 horas de sueño a esta edad.'),
       h('li', {}, 'Lavado de manos con agua y jabón durante unos 20 segundos.'),
       h('li', {}, 'Cepillado de dientes al menos dos veces al día, durante dos minutos.'),
       h('li', {}, 'El 112 como teléfono de emergencias y el método PAS (Proteger, Avisar, Socorrer).')),
-    h('p', { class: 'locked-msg' }, h('strong', {}, 'Pendiente: '), 'el grupo añadirá aquí los enlaces a las fuentes oficiales de estos datos y los vídeos o recursos oficiales de apoyo, por ejemplo para primeros auxilios.'),
+    h('h2', {}, 'Fuentes de las clases'),
+    h('ul', {}, Object.keys(FUENTES_TEMARIO).map(function (k) { return h('li', {}, enlace(FUENTES_TEMARIO[k][0], FUENTES_TEMARIO[k][1])); })),
     h('h2', {}, 'Cómo está hecha la web'),
     h('p', {}, 'Con HTML, CSS y JavaScript, sin librerías externas. Todas las actividades digitales son de creación propia; el circuito, el experimento y las prácticas de primeros auxilios se hacen sin pantalla.')
   ));
 }
 
-/* ---------- Valoración «Mucho / Bastante / Poco / Nada» ---------- */
-const NIVELES_VAL = [
-  { v: 3, e: '😊', t: 'Mucho' },
-  { v: 2, e: '🙂', t: 'Bastante' },
-  { v: 1, e: '😔', t: 'Poco' },
-  { v: 0, e: '😢', t: 'Nada' }
-];
+/* ---------- Valoración en positivo: nadie marca «no puedo» ---------- */
+const NIVELES_VAL = ENCUESTA_EF.niveles.map(function (n, i) { return { v: 3 - i, e: n[0], t: n[1] }; });
 
 function ratingGroup(label, onChange) {
   let value = null;
@@ -1919,11 +1903,6 @@ function ratingGroup(label, onChange) {
   return { node: wrap, get: function () { return value; } };
 }
 
-function nivelTexto(v) {
-  const n = NIVELES_VAL.find(function (x) { return x.v === v; });
-  return n ? n.t : '—';
-}
-
 /* ---------- Vídeo incrustado (YouTube sin cookies) ---------- */
 function videoNode(id, title) {
   return h('div', { class: 'video-box' },
@@ -1944,24 +1923,13 @@ async function gameSimulacro(stage, api) {
     { e: '🧊', n: 'Un golpe', t: 'Una persona recibe un pelotazo y le sale un chichón. Practicad: avisar a un adulto y poner frío envuelto en un paño.' },
     { e: '🚑', n: 'Una emergencia mayor', t: 'Una persona no se mueve ni contesta. Practicad: pedir ayuda a gritos y simular la llamada al 112, diciendo quién sois, dónde estáis y qué ha pasado.' }
   ];
-  const ratings = [];
-  const goBtn = h('button', { class: 'btn green', type: 'button', disabled: true }, 'Ya hemos valorado todas ▶');
-  const info = h('div', { class: 'q-kicker', 'aria-live': 'polite' });
-
-  function refresh() {
-    const n = ratings.filter(function (r) { return r.get() !== null; }).length;
-    info.textContent = 'Simulacros valorados: ' + n + ' de ' + sims.length;
-    goBtn.disabled = n < sims.length;
-    api.setProgress(n, sims.length);
-  }
+  const goBtn = h('button', { class: 'btn green', type: 'button' }, 'Ya hemos practicado ▶');
+  api.setProgress(0, sims.length);
 
   const cards = sims.map(function (s, i) {
-    const r = ratingGroup('¿Hemos sabido actuar? Simulacro ' + (i + 1), refresh);
-    ratings.push(r);
     return h('article', { class: 'station-card' },
       h('div', { class: 'e', 'aria-hidden': 'true' }, s.e),
-      h('div', { class: 'station-body' }, h('h3', {}, 'Simulacro ' + (i + 1) + ': ' + s.n), h('p', {}, s.t),
-        h('div', { class: 'rate-q' }, '¿Hemos sabido actuar?'), r.node));
+      h('div', { class: 'station-body' }, h('h3', {}, 'Simulacro ' + (i + 1) + ': ' + s.n), h('p', {}, s.t)));
   });
 
   stage.replaceChildren(h('div', { class: 'card' },
@@ -1971,66 +1939,21 @@ async function gameSimulacro(stage, api) {
     h('p', {}, h('strong', {}, 'Papeles: '), 'una persona hace de accidentada, otra ayuda y otra observa y apunta qué se ha hecho bien. Después cambiáis.'),
     h('p', {}, h('strong', {}, 'Material: '), 'una gasa, un paño y agua y jabón.'),
     h('div', { class: 'stations-list' }, cards),
-    info,
     h('div', { class: 'row actions' }, goBtn)
   ));
-  refresh();
 
   await new Promise(function (resolve) { goBtn.addEventListener('click', resolve); });
-  const total = ratings.reduce(function (a, r) { return a + (r.get() || 0); }, 0);
   const resumen = h('div', { class: 'practice' },
-    h('p', {}, h('strong', {}, 'Cómo os ha ido:')),
-    h('ul', {}, sims.map(function (s, i) { return h('li', {}, s.n + ': ' + nivelTexto(ratings[i].get())); })),
-    h('p', {}, 'Lo importante es avisar siempre a un adulto y no mover a quien se ha hecho daño.'));
-  api.finish(total, sims.length * 3, undefined, resumen);
+    h('p', {}, 'Lo importante es avisar siempre a un adulto y no mover a quien se ha hecho daño.'),
+    h('p', {}, 'Cuando termine la clase: ', h('a', { href: '#/encuesta/ef' }, 'contesta la encuesta'), '.'));
+  api.finish(sims.length, sims.length, undefined, resumen);
 }
 
-/* ---------- Actividad final: el mural ---------- */
+/* ---------- Enlace a la actividad final ---------- */
 function muralCard() {
   return h('div', { class: 'card no-print', style: 'margin-top:14px' },
-    h('strong', {}, '🎨 Actividad final: '), 'cuando acabéis las fichas, haced entre todos el ',
-    h('a', { href: '#/mural' }, 'mural «Cuidamos nuestro cuerpo»'), '.');
-}
-
-function pageMural(main) {
-  const items = [
-    ['¿Se entiende nuestro mural?', 'entiende'],
-    ['¿Hemos trabajado en equipo?', 'equipo'],
-    ['¿Nos ha gustado hacerlo?', 'gusto']
-  ];
-  const ratings = items.map(function (it) { return ratingGroup(it[0]); });
-  main.append(
-    h('div', { class: 'toolbar no-print' }, h('a', { class: 'back', href: '#/consulta' }, '← Consulta')),
-    h('div', { class: 'prose' },
-      h('h1', {}, '🎨 Nuestro mural de hábitos saludables'),
-      h('div', { class: 'story' },
-        h('img', { class: 'fb-doc', src: 'img/woman-health-worker.png', alt: '', width: '64', height: '64' }),
-        h('p', {}, '¡Vuestras fichas están listas! Ahora vamos a enseñar a todo el colegio lo que habéis aprendido.')),
-      h('h2', {}, 'En qué consiste'),
-      h('p', {}, 'Entre toda la clase, cada grupo prepara un rincón de un mural grande con los consejos de su caso. Después se cuelga en el pasillo o en el aula y se enseña a otros cursos.'),
-      h('ul', {},
-        h('li', {}, h('strong', {}, 'Agrupamiento: '), 'los mismos grupos del reto final.'),
-        h('li', {}, h('strong', {}, 'Tiempo: '), 'dos sesiones de 45 minutos (orientativo).'),
-        h('li', {}, h('strong', {}, 'Dónde: '), 'el aula y, después, el pasillo o el vestíbulo.'),
-        h('li', {}, h('strong', {}, 'Material: '), 'papel continuo o cartulinas grandes, rotuladores, pinturas, tijeras de punta redonda, pegamento y revistas para recortar. Vuestras fichas de resolución de casos.')),
-      h('h2', {}, 'Pasos'),
-      h('ol', {},
-        h('li', {}, 'Cada grupo elige tres consejos de su ficha y piensa un título para su rincón (por ejemplo, «Dormir bien» o «Cuidamos la espalda»).'),
-        h('li', {}, 'Dibuja a su personaje, que puede ser su paciente, y escribe cada consejo con una frase corta y letra grande.'),
-        h('li', {}, 'Decora el rincón y lo pega en el mural.'),
-        h('li', {}, 'Entre toda la clase se pone un título al mural y se ordenan los rincones.'),
-        h('li', {}, 'Se cuelga y cada grupo explica su rincón a otro curso.')),
-      h('h2', {}, 'Qué cuidamos'),
-      h('ul', {},
-        h('li', {}, 'Que los consejos sean correctos y fáciles de entender.'),
-        h('li', {}, 'Que se vea el trabajo de todo el grupo.'),
-        h('li', {}, 'Que se respete a todas las personas: no se dibujan ni se escriben cosas que puedan molestar a nadie.')),
-      h('h2', {}, 'Valoramos el mural'),
-      h('p', { class: 'hint' }, 'Cada grupo contesta con Mucho, Bastante, Poco o Nada.'),
-      items.map(function (it, i) { return h('div', { class: 'campo' }, h('strong', {}, it[0]), ratings[i].node); }),
-      h('div', { class: 'row no-print' },
-        h('button', { class: 'btn green', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir esta página'),
-        h('a', { class: 'btn', href: '#/autoevaluacion' }, '📝 Hacer mi autoevaluación ▶'))));
+    h('strong', {}, '🏥 Actividad final: '), 'en clase y sin ordenador, ',
+    h('a', { href: '#/final' }, '«La gran consulta»'), '.');
 }
 
 /* ---------- Autoevaluación final ---------- */
@@ -2265,7 +2188,7 @@ function route() {
   const arg = parts[1];
   const main = $('#main');
   updateScore();
-  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' || page === 'autoevaluacion' ? 'misiones' : page === 'hojas' ? 'docentes' : page === 'mural' ? 'consulta' : page === 'inicial' ? 'inicio' : page);
+  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' || page === 'autoevaluacion' ? 'misiones' : page === 'hojas' ? 'docentes' : page === 'mural' || page === 'final' || page === 'encuesta' ? 'final' : page === 'inicial' ? 'inicio' : page);
   if (page === 'juego') { renderGame(parseInt(arg, 10)); }
   else {
     main.replaceChildren();
@@ -2275,8 +2198,10 @@ function route() {
     else if (page === 'docentes') pageDocentes(main);
     else if (page === 'hojas') pageHoja(main, arg);
     else if (page === 'fuentes') pageFuentes(main);
-    else if (page === 'mural') pageMural(main);
+    else if (page === 'mural' || page === 'final') pageFinal(main);
+    else if (page === 'encuesta') pageEncuesta(main, arg);
     else if (page === 'autoevaluacion') pageAutoevaluacion(main);
+    else if (page === 'clases') pageClases(main, arg);
     else if (page === 'inicial') pageInicial(main);
     else if (page === 'diploma') pageDiploma(main);
     else pageInicio(main);

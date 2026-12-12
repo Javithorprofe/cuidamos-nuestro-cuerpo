@@ -496,6 +496,39 @@ legend{font-weight:900;padding:0 8px}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (max-width:520px){.rate{flex:1 1 calc(50% - 8px);justify-content:center}}
 
+/* ---------- Las clases (temario) ---------- */
+.tema section{margin:0}
+.tema li{margin:4px 0}
+.palabras dt{font-weight:700;color:var(--purple);margin-top:8px}
+.palabras dd{margin:0}
+.profe{position:relative;margin:22px 0 14px 16px;padding:12px 16px;background:#fff0d1;border:3px dashed #a85400;border-radius:20px;color:#4a2600;font-size:.95em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.profe::before{content:"";position:absolute;left:-15px;top:16px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:13px solid #a85400}
+.profe p,.profe ul{margin:6px 0 0}
+.profe a{color:#7a3d00}
+.profe-cab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:.92em}
+.profe-yo{background:#a85400;color:#fff;border-radius:999px;padding:2px 12px}
+.profe-chip{background:#fff;border:2px solid #a85400;border-radius:999px;padding:0 10px}
+.profe.ojo{background:#ffe2df;border-color:#b3261e;color:#58100b}
+.profe.ojo::before{border-right-color:#b3261e}
+.profe.ojo .profe-yo{background:#b3261e}
+.profe.ojo .profe-chip{border-color:#b3261e}
+.profe-sesion{font-weight:700;text-align:center}
+.profe-sesion::before{display:none}
+.profe-ver{margin-left:auto;font:inherit;font-size:.85em;background:#fff;color:inherit;border:2px solid currentColor;border-radius:999px;padding:0 12px;cursor:pointer}
+.btn.boton-notas{position:fixed;right:12px;bottom:12px;z-index:50;width:auto;max-width:calc(100% - 24px)}
+.tema{padding-bottom:50px}
+@media screen{
+.profe.min{width:fit-content;margin:10px 0;padding:3px 8px;border-width:2px;border-color:#d9c3a3;background:transparent;font-size:.78em;opacity:.7}
+.profe.min::before{display:none}
+.profe.min>:not(.profe-cab){display:none}
+.profe.min .profe-chip~.profe-chip{display:none}
+.profe.min .profe-ver{margin-left:4px}
+.profe-sesion.min{display:none}
+}
+@media print{.profe-ver{display:none}}
+.tema-nav{justify-content:space-between}
+@media print{body.sin-profe .profe{display:none!important}.profe{break-inside:avoid;margin:10px 0 8px 14px;padding:8px 12px}.palabras dt{display:inline;margin-right:6px}.palabras dd{display:inline}.palabras dd::after{content:"";display:block}.tema h2{break-after:avoid;margin:12px 0 6px}.tema li,.tema .card{break-inside:avoid}.tema .card{box-shadow:none}}
+
 /* ---------- Autoevaluación final ---------- */
 .auto-lista{list-style:none;margin:12px 0;padding:0}
 .auto-fila{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:12px 0}
@@ -524,3 +557,34 @@ legend{font-weight:900;padding:0 8px}
   .autoeval>:last-child{margin:0}
   .autoeval textarea::placeholder,.autoeval input::placeholder{color:transparent}
 }
+
+/* Material de clase, actividad final y encuestas */
+.material h3{margin:18px 0 8px}
+.tabla-caja{overflow-x:auto}
+.tabla{border-collapse:collapse;width:100%;background:#fff;font-size:.95em}
+.tabla th,.tabla td{border:2px solid #cfc6f5;padding:7px 10px;text-align:left;vertical-align:top}
+.tabla th{background:#e4dcff}
+ul.fichas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+ul.fichas li{background:#fff;border:2px dashed #6a4ae8;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;break-inside:avoid}
+ul.fichas .e{font-size:2.2em;line-height:1}
+ul.fichas .e img{width:1em;height:1em}
+.plato-caja{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.plato{width:200px;height:200px;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 3px #26214f;background:conic-gradient(#7ccf7c 0 50%,#f4c563 0 75%,#e88a8a 0);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.plato-leyenda{list-style:none;padding:0}
+.plato-leyenda li::before{content:"";display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.plato-leyenda .v::before{background:#7ccf7c}
+.plato-leyenda .e::before{background:#f4c563}
+.plato-leyenda .p::before{background:#e88a8a}
+.plato-leyenda .a::before{background:#8cc8f0}
+.pacientes-final{list-style:none;padding:0;display:grid;gap:10px}
+.pacientes-final li{background:#fff;border:2px solid #cfc6f5;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;break-inside:avoid}
+.receta{background:#fff;border:3px solid #26214f;border-radius:16px;padding:6px 18px 18px;break-inside:avoid}
+.receta .linea{display:block;border-bottom:2px solid #999;height:44px}
+.encuesta .linea{display:inline-block;border-bottom:2px solid #999;width:220px}
+.encuesta textarea{display:block;width:100%;margin-top:6px;font:inherit;padding:8px;border:2px solid #cfc6f5;border-radius:10px}
+.opciones{border:2px solid #cfc6f5;border-radius:14px}
+.opciones legend{font-weight:700;padding:0 6px}
+.opciones label{display:inline-block;margin:6px 16px 6px 0}
+.opciones input{width:20px;height:20px;vertical-align:-4px}
+@media print{.final h2.hoja{break-before:page}}
+
