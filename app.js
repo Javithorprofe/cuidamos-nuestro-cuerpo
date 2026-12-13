@@ -710,50 +710,59 @@ function gameDetectives(stage, api) {
       { id: 'b', label: 'Poco saludable', icon: '👎', cls: 'rojo' }
     ],
     items: [
-      { e: '🧼', t: 'Lavarse las manos antes de comer', zone: 'a', why: 'Así quitamos los gérmenes que podrían entrar en el cuerpo.' },
-      { e: '🍎', t: 'Merendar fruta', zone: 'a', why: 'La fruta aporta vitaminas y energía.' },
-      { e: '💧', t: 'Beber agua a lo largo del día', zone: 'a', why: 'El cuerpo necesita agua para funcionar bien.' },
-      { e: '😴', t: 'Dormir entre 9 y 12 horas', zone: 'a', why: 'Dormir lo necesario nos ayuda a crecer y a aprender.' },
-      { e: '⚽', t: 'Salir a correr y a jugar en el recreo', zone: 'a', why: 'Moverse fortalece el cuerpo y alegra el ánimo.' },
-      { e: '🪥', t: 'Cepillarse los dientes después de comer', zone: 'a', why: 'Así evitamos las caries.' },
-      { e: '🥤', t: 'Beber refrescos en todas las comidas', zone: 'b', why: 'Llevan mucho azúcar. Para beber, lo mejor es el agua.' },
-      { e: '🌙', t: 'Acostarse a las doce de la noche entre semana', zone: 'b', why: 'Dormir pocas horas nos deja cansados y de mal humor.' },
-      { e: '🍭', t: 'Comer caramelos todos los días', zone: 'b', why: 'Tanto azúcar daña los dientes y no alimenta.' },
-      { e: '🕹️', t: 'Pasar la tarde entera con la consola sin salir', zone: 'b', why: 'Necesitamos movernos y estar con otras personas.' },
-      { e: '🍩', t: 'Desayunar bollos industriales cada mañana', zone: 'b', why: 'Tienen mucho azúcar y grasa y poco que alimente.' },
-      { e: '🍟', t: 'Cenar patatas fritas de bolsa casi todas las noches', zone: 'b', why: 'Llevan mucha grasa y sal.' }
+      { e: '🧃', t: 'Beber zumo de brik en vez de agua porque «es de fruta»', zone: 'b', why: 'Aunque venga de fruta, lleva mucho azúcar y casi nada de fibra. Para la sed, agua.' },
+      { e: '🥣', t: 'Merendar un yogur natural con trozos de fruta', zone: 'a', why: 'Tiene proteínas, calcio, vitaminas y fibra, sin azúcar añadido.' },
+      { e: '🍶', t: 'Compartir tu botella de agua con tu mejor amigo', zone: 'b', why: 'El agua es buena, pero la saliva pasa gérmenes: cada uno su botella.' },
+      { e: '🤧', t: 'Estornudar en el codo y después seguir jugando', zone: 'a', why: 'Con el codo, los gérmenes no llegan a las manos ni a las cosas.' },
+      { e: '💦', t: 'Lavarte las manos solo con agua porque parecen limpias', zone: 'b', why: 'Los gérmenes no se ven. Hacen falta jabón y unos 20 segundos.' },
+      { e: '🪟', t: 'Ventilar la habitación por la mañana', zone: 'a', why: 'El aire limpio arrastra fuera parte de los gérmenes.' },
+      { e: '🛌', t: 'Acostarte tarde el viernes y dormir hasta las 12 el fin de semana', zone: 'b', why: 'El reloj biológico se descoloca y luego cuesta madrugar.' },
+      { e: '📵', t: 'Dejar el móvil o la tablet fuera del dormitorio por la noche', zone: 'a', why: 'Sin la señal cerca, es más fácil dormirse a la hora.' },
+      { e: '🥵', t: 'Entrenar toda la tarde y no beber hasta llegar a casa', zone: 'b', why: 'Al sudar se pierde agua: hay que beber antes, durante y después.' },
+      { e: '🚶', t: 'Ir andando al cole por un camino seguro', zone: 'a', why: 'Suma minutos de los 60 de actividad diaria y no contamina.' },
+      { e: '😶', t: 'Guardarte un enfado muchos días sin contárselo a nadie', zone: 'b', why: 'El enfado no se va solo por callarlo. Hablarlo con calma ayuda.' },
+      { e: '🙋', t: 'Pedir ayuda cuando algo te preocupa varios días seguidos', zone: 'a', why: 'Cuidar las emociones también es salud.' },
+      { e: '📺', t: 'Quedarte sin recreo para ver vídeos porque estás cansado', zone: 'b', why: 'Moverse al aire libre y estar con otros descansa más que la pantalla.' },
+      { e: '🍲', t: 'Cenar lentejas con verdura y fruta de postre', zone: 'a', why: 'Legumbre, verdura y fruta: proteínas, fibra y vitaminas.' }
     ],
-    endText: 'Cuidar la salud es hacer cada día cosas que ayudan al cuerpo: comer bien, moverse, dormir bien y asearse. Todo el mundo puede mejorar sus hábitos poco a poco.'
+    endText: 'Algunos hábitos parecen buenos y no lo son del todo. Para decidir, pensad en qué le pasa al cuerpo, a las emociones y a los demás.'
   });
 }
 
 /* 2 · El plato equilibrado: la compra de hoy (en cada pasillo hay varias opciones buenas) */
 async function gamePlato(stage, api) {
   const rounds = [
-    { p: 'las verduras', e: '🥗', why: 'Las verduras aportan vitaminas y fibra. ¡Hay muchas buenas para elegir!',
+    { p: 'las verduras', e: '🥗', why: 'Frescas o congeladas, las verduras dan vitaminas y fibra. Freídas en una bolsa o cubiertas de salsa azucarada ya no son lo mismo.',
       options: [
-        { label: 'Brócoli', icon: '🥦', ok: true }, { label: 'Zanahorias', icon: '🥕', ok: true }, { label: 'Ensalada', icon: '🥗', ok: true },
-        { label: 'Patatas fritas de bolsa', icon: '🍟', ok: false, why: 'Llevan mucha grasa y sal. No cuentan como verdura.' },
-        { label: 'Caramelos', icon: '🍭', ok: false, why: 'Solo tienen azúcar. No alimentan.' }] },
-    { p: 'las proteínas', e: '🐟', why: 'Todas esas opciones tienen proteínas, que ayudan a crecer y a tener músculos fuertes.',
+        { label: 'Menestra de verduras congelada', icon: '🧊', ok: true }, { label: 'Espinacas frescas', icon: '🥬', ok: true }, { label: 'Calabacín de temporada', icon: '🥒', ok: true },
+        { label: 'Chips de verduras fritas', icon: '🍟', ok: false, why: 'Aunque sean de verduras, van fritas, con mucha grasa y sal.' },
+        { label: 'Patatas para asar', icon: '🥔', ok: false, why: 'Son buenas, pero en el plato cuentan como hidratos de carbono, no como verdura.' }] },
+    { p: 'las proteínas', e: '🐟', why: 'Legumbres, pescado y huevos dan proteínas para construir y reparar el cuerpo, sin ser ultraprocesados.',
       options: [
-        { label: 'Pescado', icon: '🐟', ok: true }, { label: 'Huevos', icon: '🥚', ok: true }, { label: 'Legumbres', icon: '🍲', ok: true },
-        { label: 'Bollo industrial', icon: '🍩', ok: false, why: 'Es muy dulce y está muy procesado. No es una proteína.' },
-        { label: 'Galletas rellenas', icon: '🍪', ok: false, why: 'Llevan mucho azúcar. No son una proteína.' }] },
-    { p: 'los cereales', e: '🍞', why: 'Los cereales dan energía para jugar y aprender. Cualquiera de ellos está bien.',
+        { label: 'Garbanzos de bote', icon: '🫘', ok: true }, { label: 'Sardinas en aceite de oliva', icon: '🐟', ok: true }, { label: 'Huevos', icon: '🥚', ok: true },
+        { label: '«Nuggets» de pollo', icon: '🍗', ok: false, why: 'Son ultraprocesados: llevan rebozado, sal y muchos ingredientes, y poco pollo.' },
+        { label: 'Salchichas', icon: '🌭', ok: false, why: 'Son un embutido muy procesado, con mucha sal y grasa.' }] },
+    { p: 'los cereales del desayuno', e: '🥣', why: 'Mirad el azúcar por cada 100 gramos: cuanto menos, mejor.',
       options: [
-        { label: 'Pan', icon: '🍞', ok: true }, { label: 'Arroz', icon: '🍚', ok: true }, { label: 'Pasta', icon: '🍝', ok: true },
-        { label: 'Galletas rellenas', icon: '🍪', ok: false, why: 'Son ultraprocesadas: muy procesadas y con mucho azúcar.' },
-        { label: 'Caramelos', icon: '🍭', ok: false, why: 'No son un cereal, solo azúcar.' }] },
-    { p: 'la fruta', e: '🍎', why: 'La fruta fresca es el mejor postre. ¡Elige la que más te guste!',
+        { label: 'Copos de avena: 1 g de azúcar', icon: '🌾', ok: true }, { label: 'Pan integral: 4 g de azúcar', icon: '🍞', ok: true },
+        { label: 'Aros «con vitaminas»: 28 g de azúcar', icon: '⭕', ok: false, why: 'Las vitaminas no quitan el azúcar: más de una cuarta parte del paquete es azúcar.' },
+        { label: 'Cereales rellenos de chocolate: 31 g de azúcar', icon: '🍫', ok: false, why: 'Casi un tercio del paquete es azúcar.' }] },
+    { p: 'los yogures', e: '🥛', why: 'El primer ingrediente es el que más hay, y el mejor yogur es el que lleva menos cosas añadidas.',
       options: [
-        { label: 'Manzana', icon: '🍎', ok: true }, { label: 'Plátano', icon: '🍌', ok: true }, { label: 'Mandarinas', icon: '🍊', ok: true },
-        { label: 'Refresco', icon: '🥤', ok: false, why: 'Tiene mucho azúcar y no es fruta.' },
-        { label: 'Caramelos', icon: '🍭', ok: false, why: 'No son fruta, solo azúcar.' }] },
-    { p: 'las bebidas', e: '💧', why: 'El agua y la leche son buenas bebidas para el día a día.',
+        { label: 'Ingredientes: leche y fermentos', icon: '🥛', ok: true },
+        { label: 'Ingredientes: leche, azúcar, aroma de fresa', icon: '🍓', ok: false, why: 'El azúcar es el segundo ingrediente, y de fresa solo tiene el aroma.' },
+        { label: 'Ingredientes: leche, jarabe de glucosa, nata', icon: '🍮', ok: false, why: 'El jarabe de glucosa es azúcar con otro nombre.' }] },
+    { p: 'la fruta', e: '🍎', why: 'La fruta entera conserva la fibra. El zumo, el néctar y el almíbar pierden fibra o añaden azúcar.',
+      options: [
+        { label: 'Naranjas de temporada', icon: '🍊', ok: true }, { label: 'Peras', icon: '🍐', ok: true },
+        { label: 'Néctar de melocotón', icon: '🧃', ok: false, why: 'Lleva agua y azúcar además de fruta, y ha perdido la fibra.' },
+        { label: 'Piña en almíbar', icon: '🥫', ok: false, why: 'El almíbar es agua con mucho azúcar.' },
+        { label: 'Zumo «100 % fruta»', icon: '🥤', ok: false, why: 'No lleva azúcar añadido, pero sin la fibra su azúcar se toma de golpe. Mejor la fruta entera.' }] },
+    { p: 'las bebidas', e: '💧', why: 'Para cada día, agua. La leche alimenta y también es una buena opción.',
       options: [
         { label: 'Agua', icon: '💧', ok: true }, { label: 'Leche', icon: '🥛', ok: true },
-        { label: 'Refresco', icon: '🥤', ok: false, why: 'Tiene mucho azúcar. Mejor solo de vez en cuando.' }] }
+        { label: 'Bebida para deportistas', icon: '⚡', ok: false, why: 'Para jugar y entrenar a vuestra edad basta el agua: estas llevan azúcar y sal.' },
+        { label: 'Batido de chocolate', icon: '🍫', ok: false, why: 'Tiene leche, pero también mucho azúcar.' }] }
   ];
   const picks = [];
   let score = 0;
@@ -806,36 +815,36 @@ async function gameActiva(stage, api) {
   await new Promise(function (resolve) { goBtn.addEventListener('click', resolve); });
   const qs = [
     { kicker: 'Pregunta 1 de 4', emoji: '❤️', layout: 'three',
-      title: 'Después de moverte, ¿qué notas en tu cuerpo?',
-      why: 'Al hacer ejercicio el corazón late más rápido y respiras más hondo. Con el tiempo, el cuerpo se hace más fuerte y resistente.',
+      title: 'En reposo contaste 20 latidos en 15 segundos y después de saltar, 32. ¿Cuántas pulsaciones por minuto has subido?',
+      why: '20 × 4 = 80 y 32 × 4 = 128. La diferencia es 48 pulsaciones por minuto.',
       options: shuffle([
-        { label: 'El corazón late más rápido y respiro más fuerte', ok: true },
-        { label: 'El corazón se para un momento', ok: false },
-        { label: 'No noto nada, el cuerpo es igual que antes', ok: false }
+        { label: '48 pulsaciones', ok: true },
+        { label: '12 pulsaciones', ok: false },
+        { label: '128 pulsaciones', ok: false }
       ]) },
-    { kicker: 'Pregunta 2 de 4', emoji: '🧘', layout: 'three',
-      title: 'Has terminado el circuito y estás muy cansado. ¿Qué es mejor?',
-      why: 'La vuelta a la calma baja poco a poco el ritmo del corazón y evita mareos y tirones.',
+    { kicker: 'Pregunta 2 de 4', emoji: '🫁', layout: 'three',
+      title: '¿Por qué al correr respiras más rápido y el corazón late más deprisa?',
+      why: 'Los pulmones cogen oxígeno y el corazón lo reparte con la sangre. Los músculos en marcha necesitan más.',
       options: shuffle([
-        { label: 'Caminar despacio, estirar y beber agua', ok: true },
-        { label: 'Sentarme de golpe y no beber nada', ok: false },
-        { label: 'Seguir corriendo hasta no poder más', ok: false }
+        { label: 'Porque los músculos necesitan más oxígeno y la sangre tiene que llevarlo antes', ok: true },
+        { label: 'Porque al correr los pulmones se hacen más pequeños y cabe menos aire', ok: false },
+        { label: 'Porque el corazón tiene que enfriar el cuerpo metiendo aire en la sangre', ok: false }
       ]) },
-    { kicker: 'Pregunta 3 de 4', emoji: '🎒', layout: 'three',
-      title: 'Vas al gimnasio con la mochila. ¿Cómo es mejor llevarla?',
-      why: 'Con las dos tiras ajustadas el peso se reparte y la espalda no se carga de un solo lado.',
+    { kicker: 'Pregunta 3 de 4', emoji: '🧘', layout: 'three',
+      title: '¿Qué orden es el correcto en una sesión de Educación Física?',
+      why: 'Primero se prepara el cuerpo, después se hace el esfuerzo y al final se baja el ritmo poco a poco.',
       options: shuffle([
-        { label: 'Con las dos tiras bien ajustadas', ok: true },
-        { label: 'Colgada de un solo hombro para ir más cómodo', ok: false },
-        { label: 'Con las tiras muy largas, colgando por debajo de la cintura', ok: false }
+        { label: 'Movilidad y trote suave, circuito, caminar y estirar', ok: true },
+        { label: 'Estirar muy fuerte, circuito, trote suave', ok: false },
+        { label: 'Circuito, movilidad y trote suave, sentarse de golpe', ok: false }
       ]) },
     { kicker: 'Pregunta 4 de 4', emoji: '🙂', layout: 'three', last: true,
-      title: 'En el circuito, un compañero salta menos alto que tú. ¿Qué haces?',
-      why: 'Cada cuerpo es distinto. Hacer deporte juntos y animarnos es lo que hace que todos queramos movernos.',
+      title: 'En la estación de equilibrio, a alguien de tu grupo no le sale y quiere dejarlo. ¿Qué haces?',
+      why: 'Adaptar la prueba permite que todo el grupo participe y mejore, sin dejar a nadie fuera.',
       options: shuffle([
-        { label: 'Le animo y hago la estación a su ritmo', ok: true },
-        { label: 'Salto más alto para que vea que soy mejor', ok: false },
-        { label: 'Le digo que mire desde fuera', ok: false }
+        { label: 'Proponer una forma más fácil, por ejemplo con apoyo, y practicar juntos', ok: true },
+        { label: 'Hacer yo la estación dos veces para que el grupo no pierda tiempo', ok: false },
+        { label: 'Decirle que mire y que apunte los tiempos de los demás todo el rato', ok: false }
       ]) }
   ];
   let right = 0;
@@ -854,44 +863,44 @@ async function gameActiva(stage, api) {
 async function gameSueno(stage, api) {
   const body = h('div', { class: 'duo' },
     h('article', { class: 'person' }, h('div', { class: 'e', 'aria-hidden': 'true' }, '👧'), h('h3', {}, 'Lucía'),
-      h('p', {}, 'Cena a las 8.'), h('p', {}, 'Apaga las pantallas una hora antes de dormir.'), h('p', {}, 'Se cepilla los dientes y se acuesta a las 9 y media.')),
+      h('p', {}, 'Entre semana se duerme a las 9 y media y se levanta a las 7 y media.'), h('p', {}, 'Apaga las pantallas una hora antes.'), h('p', {}, 'El sábado se acuesta un poco más tarde, pero se levanta casi a la misma hora.')),
     h('article', { class: 'person' }, h('div', { class: 'e', 'aria-hidden': 'true' }, '👦'), h('h3', {}, 'Mateo'),
-      h('p', {}, 'Juega con la tablet en la cama hasta las 11.'), h('p', {}, 'Se acuesta a las 12.'), h('p', {}, 'Por la mañana está muy cansado.')));
+      h('p', {}, 'Se mete en la cama a las 10, pero ve vídeos hasta las 11 y cuarto.'), h('p', {}, 'Se levanta a las 7 y media.'), h('p', {}, 'El fin de semana duerme hasta las 12 «para recuperar».')));
   const ok1 = await choice(stage, {
-    kicker: 'Parte 1 de 3', title: 'Dos amigos duermen de forma muy distinta. ¿Quién sigue mejores hábitos?',
-    body: body, layout: 'three', why: 'Lucía descansa mejor porque tiene una rutina fija y deja las pantallas antes de dormir.',
+    kicker: 'Parte 1 de 3', title: '¿Quién tiene mejores hábitos de descanso y por qué?',
+    body: body, layout: 'three', why: 'Lucía duerme 10 horas, mantiene horarios parecidos y deja las pantallas antes de dormir.',
     options: shuffle([
-      { label: 'Lucía', icon: '👧', ok: true },
-      { label: 'Mateo', icon: '👦', ok: false },
-      { label: 'Los dos igual', icon: '🙂', ok: false }
+      { label: 'Lucía, porque duerme suficiente y mantiene horarios parecidos', icon: '👧', ok: true },
+      { label: 'Mateo, porque el fin de semana duerme muchas más horas', icon: '👦', ok: false },
+      { label: 'Los dos igual, porque los dos se levantan a la misma hora', icon: '🙂', ok: false }
     ])
   });
   api.setProgress(1, 3);
   const ok2 = await choice(stage, {
     kicker: 'Parte 2 de 3', emoji: '👦', layout: 'three',
-    title: 'Mateo está agotado por la mañana. ¿Por qué crees que es?',
-    why: 'Duerme pocas horas y la luz de la pantalla le quita el sueño. Por eso su cuerpo no descansa bien.',
+    title: 'Un día de clase, Mateo se duerme a las 11 y cuarto y se levanta a las 7 y media. ¿Cuánto ha dormido?',
+    why: 'De 11:15 a 7:15 van 8 horas, y 15 minutos más hasta las 7:30. Le faltan al menos 45 minutos para llegar a las 9 horas.',
     options: shuffle([
-      { label: 'Duerme pocas horas y usa la tablet en la cama', ok: true },
-      { label: 'Desayuna demasiado', ok: false },
-      { label: 'Hace demasiado deporte por la tarde', ok: false }
+      { label: '8 horas y cuarto: menos de lo recomendado', ok: true },
+      { label: '9 horas y media: justo lo recomendado', ok: false },
+      { label: '10 horas y cuarto: más de lo necesario', ok: false }
     ])
   });
   api.setProgress(2, 3);
   const r3 = await pickMany(stage, {
     kicker: 'Parte 3 de 3', emoji: '🌙', layout: 'two', last: true,
-    title: 'Ayuda a Mateo: ¿qué ayuda a dormir bien?',
-    why: 'Una buena rutina nos ayuda a descansar.',
-    wrongText: 'No ayudan a dormir', missText: 'También ayudaban',
+    title: '¿Qué consejos le darías de verdad a Mateo?',
+    why: 'El sueño no se «guarda» para otro día: lo que ayuda es la regularidad.',
+    wrongText: 'No ayudan a dormir bien', missText: 'También ayudaban',
     options: shuffle([
-      { label: 'Cenar pronto y algo ligero', icon: '🍽️', ok: true },
-      { label: 'Apagar las pantallas una hora antes', icon: '📱', ok: true },
-      { label: 'Cepillarme los dientes', icon: '🪥', ok: true },
-      { label: 'Leer un cuento tranquilo', icon: '📚', ok: true },
-      { label: 'Acostarme más o menos a la misma hora', icon: '🛏️', ok: true },
-      { label: 'Jugar con la tablet en la cama', icon: '🎮', ok: false },
-      { label: 'Beber un refresco antes de acostarme', icon: '🥤', ok: false },
-      { label: 'Ver una película de miedo antes de dormir', icon: '😰', ok: false }
+      { label: 'Levantarse a una hora parecida también el fin de semana', icon: '⏰', ok: true },
+      { label: 'Dejar la tablet fuera de la habitación', icon: '📵', ok: true },
+      { label: 'Moverse y tomar el aire durante el día', icon: '🚴', ok: true },
+      { label: 'Tener la habitación oscura y tranquila', icon: '🌑', ok: true },
+      { label: 'Dormir hasta mediodía el domingo para recuperar', icon: '🛌', ok: false },
+      { label: 'Ver vídeos tranquilos en la cama para coger sueño', icon: '📱', ok: false },
+      { label: 'Hacer deporte fuerte justo antes de acostarse', icon: '🏋️', ok: false },
+      { label: 'Cenar mucho para no despertarse de noche', icon: '🍔', ok: false }
     ])
   });
   api.finish((ok1 ? 1 : 0) + (ok2 ? 1 : 0) + r3.right, 2 + r3.n);
@@ -900,16 +909,16 @@ async function gameSueno(stage, api) {
 /* 5 · ¡Alerta gérmenes!: preguntas, experimento en clase e investigación */
 async function gameGermenes(stage, api) {
   const items = [
-    { e: '🦠', t: 'Los gérmenes son seres vivos muy, muy pequeños. ¿Cómo podemos verlos?', ok: 'Solo con un microscopio', ko: ['Con una lupa de juguete', 'A simple vista, si miramos bien'], why: 'Son tan pequeños que necesitamos un microscopio para verlos.' },
-    { e: '🤧', t: 'Un compañero estornuda sin taparse. ¿Qué pasa con los gérmenes?', ok: 'Salen en pequeñas gotas y pueden llegar a otras personas', ko: ['Se quedan dentro de su nariz', 'Caen al suelo y mueren enseguida'], why: 'Al estornudar salen gotitas con gérmenes. Por eso hay que taparse.' },
-    { e: '😷', t: '¿Cómo conviene toser o estornudar?', ok: 'Tapándome con el codo doblado', ko: ['Tapándome con la mano y seguir jugando', 'Girando la cabeza hacia mis amigos'], why: 'Con el codo no ensuciamos las manos, que tocan muchas cosas.' },
-    { e: '🧼', t: 'Vas a comer. ¿Qué es lo mejor para tener las manos limpias?', ok: 'Lavármelas con agua y jabón', ko: ['Pasármelas por la ropa', 'Lavarlas solo con agua, muy rápido'], why: 'El jabón arrastra los gérmenes que el agua sola no quita.' },
-    { e: '🧼', t: '¿Cuánto tiempo hay que frotarse las manos con jabón?', ok: 'Unos 20 segundos', ko: ['Dos o tres segundos', 'Cinco minutos seguidos'], why: 'Con 20 segundos se limpian bien los dedos y las uñas.' },
-    { e: '🪥', t: 'Para cuidar los dientes, ¿qué hacemos?', ok: 'Cepillarlos dos o tres veces al día, durante dos minutos', ko: ['Cepillarlos muy fuerte una vez al día', 'Enjuagarlos solo con agua'], why: 'Así quitamos las bacterias que producen caries.' },
-    { e: '🤒', t: 'Tu amigo tiene catarro. ¿Qué haces para no contagiarte?', ok: 'No comparto vasos ni cubiertos y me lavo las manos', ko: ['Comparto mi botella, pero solo un sorbito', 'Me siento muy pegado a él'], why: 'Los vasos y cubiertos pueden pasar los gérmenes de una persona a otra.' },
-    { e: '🚿', t: '¿Cuándo es importante lavarse las manos?', ok: 'Antes de comer y después de ir al baño', ko: ['Solo cuando se ven muy sucias', 'Solo al llegar a casa'], why: 'Son los momentos en los que más gérmenes pasan al cuerpo, aunque las manos parezcan limpias.' },
-    { e: '🛏️', t: 'Tienes fiebre y te duele la cabeza. ¿Qué es lo mejor?', ok: 'Quedarme en casa, descansar y avisar a un adulto', ko: ['Ir al colegio para no perder clase', 'Hacer deporte para sudar la fiebre'], why: 'El cuerpo necesita descansar para curarse, y así no contagiamos a los demás.' },
-    { e: '🍎', t: '¿Por qué conviene lavar la fruta antes de comerla?', ok: 'Para quitar la tierra y los gérmenes', ko: ['Para que sepa más dulce', 'Para que dure más tiempo'], why: 'La fruta ha pasado por muchas manos y por el campo.' }
+    { e: '🦠', t: '¿En qué se diferencia un virus de una bacteria?', ok: 'El virus es más pequeño y necesita meterse en un ser vivo para multiplicarse', ko: ['El virus es más grande y se ve a simple vista', 'Las bacterias siempre enferman y los virus nunca'], why: 'Los virus solo se multiplican dentro de otro ser vivo. Muchas bacterias, además, nos ayudan.' },
+    { e: '💊', t: 'Lucas tiene un resfriado, que lo causa un virus. ¿Le sirve un antibiótico?', ok: 'No: los antibióticos actúan contra bacterias, no contra virus', ko: ['Sí: cualquier germen muere con antibiótico', 'Sí, pero solo si toma el que le sobró a su hermana'], why: 'Las medicinas solo se toman cuando las manda el médico.' },
+    { e: '💉', t: '¿Cómo protege una vacuna?', ok: 'Enseña a las defensas a reconocer un germen antes de que ataque', ko: ['Cura cualquier enfermedad cuando ya la tienes', 'Mata todos los gérmenes que hay en la piel'], why: 'Así el cuerpo responde más deprisa si llega ese germen.' },
+    { e: '🤒', t: 'Cuando tienes fiebre, ¿qué suele estar pasando?', ok: 'El cuerpo está luchando contra una infección', ko: ['El cuerpo ha dejado de defenderse', 'Has sudado demasiado poco ese día'], why: 'La fiebre es una señal. Hay que avisar a un adulto y descansar.' },
+    { e: '🧼', t: '¿Por qué el jabón limpia mejor que el agua sola?', ok: 'Arrastra la grasa con los gérmenes y rompe la capa de muchos virus', ko: ['Porque huele bien y los gérmenes se marchan', 'Porque hace que el agua salga más caliente'], why: 'Hace falta frotar unos 20 segundos por todas las partes de la mano.' },
+    { e: '🔗', t: 'Un compañero estornuda en la mano y abre la puerta. ¿Cuál es la mejor forma de cortar la cadena del contagio?', ok: 'Que se lave las manos y los demás no se toquen la cara sin lavárselas', ko: ['Que se sople la mano antes de tocar la puerta', 'Que los demás abran la puerta con la otra mano y ya está'], why: 'Los gérmenes viajan de la mano al pomo, del pomo a otra mano y de ahí a la boca o la nariz.' },
+    { e: '🛡️', t: '¿Cuál es la primera barrera del cuerpo contra los gérmenes?', ok: 'La piel y los mocos', ko: ['Los anticuerpos', 'La fiebre'], why: 'Si un germen pasa esa barrera, entran en acción los glóbulos blancos y los anticuerpos.' },
+    { e: '🦷', t: '¿Cómo se forma una caries?', ok: 'Las bacterias de la boca usan el azúcar y fabrican ácidos que dañan el diente', ko: ['El azúcar rompe el diente al masticarlo', 'El frío de las bebidas abre agujeros en el diente'], why: 'Por eso hay que cepillarse, sobre todo antes de dormir, y tomar poco azúcar.' },
+    { e: '😷', t: '¿Qué afirmación sobre las bacterias es verdadera?', ok: 'Muchas viven en el intestino y ayudan a la digestión', ko: ['Todas son dañinas y hay que eliminarlas', 'Solo existen en lugares sucios'], why: 'Las bacterias también se usan, por ejemplo, para hacer yogur.' },
+    { e: '🏥', t: '¿Por qué vacunarse ayuda también a los demás?', ok: 'Es más difícil que la enfermedad pase de unas personas a otras', ko: ['Porque la vacuna se contagia a los amigos', 'Porque quien está vacunado ya no necesita lavarse las manos'], why: 'Protege también a quienes no pueden vacunarse.' }
   ];
   const qs = shuffle(items).map(function (it) {
     return {
@@ -987,22 +996,22 @@ async function gameGermenes(stage, api) {
 /* 6 · Laboratorio de las emociones: en cada situación hay varias respuestas posibles */
 async function gameLaboratorio(stage, api) {
   const cases = [
-    { e: '😢', s: 'Tu equipo ha perdido el partido del recreo.',
-      emo: [['Triste', true], ['Enfadado', true], ['Decepcionado', true], ['Muy contento', false], ['Con ganas de bailar', false], ['Sin ninguna emoción', false]],
-      ideas: [['Respirar hondo y calmarme', true], ['Felicitar al otro equipo', true], ['Contar cómo me siento a un amigo', true], ['Decir que el otro equipo ha hecho trampas', false], ['Tirar el balón enfadado', false], ['No hablar con nadie en una semana', false]],
-      w1: 'Perder puede hacernos sentir de varias formas a la vez, y todas son normales.', w2: 'Calmarnos y hablar de lo que sentimos nos ayuda a sentirnos mejor.' },
-    { e: '😰', s: 'Mañana tienes un examen de Naturales.',
-      emo: [['Nervioso', true], ['Preocupado', true], ['Con un poco de miedo a equivocarme', true], ['Muy enfadado con el profesor', false], ['Aburrido de todo', false], ['Orgulloso de haber ganado', false]],
-      ideas: [['Estudiar con tiempo', true], ['Respirar despacio antes del examen', true], ['Dormir bien la noche anterior', true], ['Estudiar toda la noche sin dormir', false], ['Pensar que no pasa nada y no estudiar', false], ['Decir que estoy malo', false]],
-      w1: 'Es normal sentir nervios antes de un examen.', w2: 'Prepararnos y descansar reduce los nervios.' },
-    { e: '😔', s: 'Un compañero nuevo está solo en el patio.',
-      emo: [['Se siente solo', true], ['Tiene vergüenza', true], ['Está un poco triste', true], ['Está muy contento', false], ['Está enfadado con el patio', false], ['Se siente el más importante', false]],
-      ideas: [['Invitarle a jugar con nosotros', true], ['Preguntarle cómo se llama', true], ['Enseñarle los juegos del patio', true], ['Reírme de su ropa', false], ['Esperar a que venga a pedírnoslo', false], ['Decirle que busque a otros amigos', false]],
-      w1: 'Estar solo en un sitio nuevo hace que nos sintamos así.', w2: 'Incluir a los demás ayuda a que se sientan bien y a hacer amigos.' },
-    { e: '😠', s: 'Tu hermano ha roto tu dibujo sin querer.',
-      emo: [['Enfadado', true], ['Dolido', true], ['Decepcionado', true], ['Contento', false], ['Aburrido', false], ['Con ganas de dormir', false]],
-      ideas: [['Respirar y esperar un momento', true], ['Contárselo con calma', true], ['Pedirle que me ayude a arreglarlo', true], ['Romper uno de sus dibujos', false], ['Gritarle muy fuerte', false], ['No decir nada y guardarme el enfado', false]],
-      w1: 'Es normal enfadarse cuando se estropea algo nuestro.', w2: 'Con calma podemos explicar cómo nos sentimos sin hacer daño.' }
+    { e: '⚽', s: 'Fallas un penalti y tu equipo pierde. Alguien dice: «¡Ha sido por tu culpa!».',
+      emo: [['Vergüenza', true], ['Enfado', true], ['Tristeza', true], ['Frustración', true], ['Orgullo por lo que ha dicho', false], ['Sorpresa agradable', false]],
+      ideas: [['Apartarme un momento y respirar', true], ['Decir: «Me duele que me culpes, jugamos en equipo»', true], ['Hablarlo después con alguien de confianza', true], ['Contestar recordándole sus fallos', false], ['Decidir que no vuelvo a jugar nunca', false], ['Hacer como que me da igual y no contarlo jamás', false]],
+      w1: 'A la vez se pueden sentir varias emociones, y todas son normales.', w2: 'Responder sin atacar y pedir apoyo ayuda. Atacar o guardárselo para siempre, no.' },
+    { e: '👭', s: 'Tu mejor amiga pasa el recreo con una compañera nueva y hoy no te ha buscado.',
+      emo: [['Celos', true], ['Tristeza', true], ['Miedo a perder su amistad', true], ['Enfado', true], ['Alivio', false], ['Orgullo', false]],
+      ideas: [['Decirle: «Te he echado de menos, ¿puedo estar con vosotras?»', true], ['Conocer a la compañera nueva', true], ['Pensar que se puede tener más de una amistad', true], ['Contar algo malo de la compañera nueva', false], ['Obligar a mi amiga a elegir', false], ['Dejar de hablarle sin explicarle nada', false]],
+      w1: 'Los celos suelen mezclar miedo, tristeza y enfado.', w2: 'Decir lo que necesitas funciona mejor que castigar o exigir.' },
+    { e: '💬', s: 'En el grupo de clase del móvil se están riendo de la foto de un compañero.',
+      emo: [['Él puede sentir vergüenza', true], ['Él puede sentirse solo', true], ['Tú puedes sentir incomodidad o miedo a decir algo', true], ['Él puede sentir rabia', true], ['Él seguro que se ríe igual que los demás', false], ['No siente nada porque es solo por internet', false]],
+      ideas: [['No reírme ni reenviar la foto', true], ['Contárselo a un adulto de confianza', true], ['Preguntarle a él cómo está', true], ['Reenviarla solo a una persona', false], ['Insultar en el grupo a quien empezó', false], ['Callarme porque no va conmigo', false]],
+      w1: 'Lo que pasa por internet duele igual que lo que pasa en el patio.', w2: 'Eso es ciberacoso: avisar no es chivarse. Reenviar, aunque sea una vez, lo alarga.' },
+    { e: '🎨', s: 'Has trabajado mucho en un dibujo y tu hermano pequeño lo mancha sin querer.',
+      emo: [['Enfado', true], ['Frustración', true], ['Pena por el trabajo perdido', true], ['Ternura o culpa al verle asustado', true], ['Indiferencia total', false], ['Alegría', false]],
+      ideas: [['Contar hasta diez antes de hablar', true], ['Explicarle que me ha dado pena y por qué', true], ['Buscar juntos cómo arreglarlo o repetirlo', true], ['Mancharle un juguete para que aprenda', false], ['Gritarle que siempre lo estropea todo', false], ['Romper yo el dibujo del enfado', false]],
+      w1: 'Se puede estar enfadado y, a la vez, sentir pena por quien lo ha hecho.', w2: 'Entre sentir y hacer hay un momento para elegir.' }
   ];
   let right = 0;
   let total = 0;
@@ -1048,21 +1057,24 @@ async function gameLaboratorio(stage, api) {
 /* 7 · ¡Socorro, necesitamos ayuda! */
 async function gameSocorro(stage, api) {
   const cases = [
-    { e: '🩹', s: 'Pablo resbala en el patio, se cae y le sangra un poco la rodilla.', what: ['Una herida pequeña', 'Una quemadura', 'Un corte muy profundo'],
-      act: ['Aviso a un adulto y se limpia con agua y jabón', 'Le pongo una tirita sin limpiar la herida', 'La limpio con mi pañuelo usado'],
-      w1: 'Es una herida pequeña: un rasguño.', w2: 'Lavar con agua y jabón evita infecciones. Y siempre avisamos a un adulto.' },
-    { e: '🤕', s: 'A Ana le da un pelotazo en la frente y le sale un bulto.', what: ['Un chichón por un golpe', 'Una picadura', 'Un hueso roto'],
-      act: ['Aviso a un adulto y pongo frío envuelto en un paño', 'Le froto el bulto con fuerza', 'Le pido que siga jugando para distraerse'],
-      w1: 'Es un chichón: la piel se hincha por un golpe.', w2: 'El frío envuelto en un paño ayuda a bajar la hinchazón. Primero, avisar a un adulto.' },
-    { e: '🦶', s: 'Luis salta del columpio, cae mal y le duele mucho el tobillo.', what: ['Se ha torcido el tobillo', 'Tiene un calambre', 'Se ha pinchado'],
-      act: ['Le digo que no se mueva y aviso al profesor', 'Le ayudo a andar para que se le pase', 'Le quito el zapato y le muevo el pie en círculos'],
-      w1: 'Con un golpe así, el tobillo puede estar torcido.', w2: 'No hay que mover la zona que duele y hay que avisar a un adulto.' },
-    { e: '🚑', s: 'Sara se ha caído de la bici, no se mueve y no contesta cuando le hablan.', what: ['Una emergencia grave', 'Un susto sin importancia', 'Un juego'],
-      act: ['Pido ayuda a gritos y llamo al 112 si no hay adultos cerca', 'Intento levantarla yo solo', 'Le hago beber agua para que reaccione'],
-      w1: 'Si alguien no responde, es una emergencia y hay que pedir ayuda enseguida.', w2: 'El teléfono de emergencias es el 112. No la muevas ni le des nada de beber.' },
-    { e: '🩸', s: 'A Marta le sangra la nariz.', what: ['Le sangra la nariz', 'Tiene mocos', 'Se ha mordido la lengua'],
-      act: ['Se sienta, inclina la cabeza un poco hacia delante y se aprieta la nariz', 'Echa la cabeza hacia atrás', 'Se mete papel hasta el fondo'],
-      w1: 'A veces la nariz sangra por un golpe o por sonarse fuerte.', w2: 'Con la cabeza hacia delante, la sangre no se traga. Se aprieta la parte blanda de la nariz.' }
+    { e: '🔥', s: 'Tu padre está en la cocina y tu hermana toca una sartén caliente. Se le pone roja la palma.', what: ['Una quemadura', 'Una alergia', 'Un golpe'],
+      act: ['Avisar a un adulto y poner la mano bajo agua fresca 10 o 15 minutos', 'Avisar a un adulto y poner hielo directamente sobre la piel', 'Avisar a un adulto y untar pasta de dientes para que no escueza'],
+      w1: 'Es una quemadura: la piel se daña con el calor.', w2: 'El agua fresca frena el daño. Ni hielo directo, ni pasta, ni cremas.' },
+    { e: '🤕', s: 'Un niño se golpea fuerte la cabeza. Al rato tiene mucho sueño y vomita.', what: ['Un golpe en la cabeza con señales de peligro', 'Un chichón sin importancia', 'Que la comida le ha sentado mal'],
+      act: ['Avisar enseguida a un adulto para que llame al 112 y no dejarlo solo', 'Dejarle dormir solo en un sitio tranquilo y esperar a mañana', 'Ponerle hielo y animarle a seguir jugando'],
+      w1: 'Sueño, mareo o vómitos después de un golpe en la cabeza son señales de urgencia.', w2: 'Es una emergencia: se llama al 112.' },
+    { e: '⚡', s: 'En casa, tu primo toca un cable pelado y no consigue soltarlo.', what: ['Una descarga eléctrica', 'Un calambre por hacer deporte', 'Una broma'],
+      act: ['No tocarle, gritar para que un adulto corte la luz y llamar al 112', 'Tirar de él con las manos para separarlo cuanto antes', 'Echarle un vaso de agua para que reaccione'],
+      w1: 'La electricidad puede pasar de su cuerpo al tuyo.', w2: 'PAS empieza por proteger: si le tocas, habrá dos personas heridas.' },
+    { e: '🦶', s: 'En el patio, Luis cae mal, el tobillo se le hincha y no puede apoyar el pie.', what: ['Una lesión en el tobillo', 'Un calambre que se pasa estirando', 'Cansancio'],
+      act: ['Que no apoye el pie, avisar al profesorado y poner frío envuelto', 'Ayudarle a andar para que el tobillo no se enfríe', 'Moverle el pie en círculos para colocarlo en su sitio'],
+      w1: 'Si se hincha y no puede apoyar, el tobillo está lesionado.', w2: 'No mover la zona, avisar y aplicar frío envuelto en un paño.' },
+    { e: '🚲', s: 'Vas en bici y ves a una persona tirada en la carretera, que no contesta. No hay más adultos.', what: ['Una emergencia grave', 'Alguien descansando', 'Un susto sin importancia'],
+      act: ['Mirar que no vengan coches, llamar al 112 y decir dónde estoy y qué veo', 'Correr a moverla hasta la acera antes de nada', 'Irme a casa y contarlo cuando llegue'],
+      w1: 'Si no responde, es una emergencia.', w2: 'Primero protegerse, después avisar. No se mueve a la persona.' },
+    { e: '🩸', s: 'A Marta le sangra la nariz en clase.', what: ['Una hemorragia por la nariz', 'Un resfriado', 'Una herida en la lengua'],
+      act: ['Sentarse, inclinar la cabeza hacia delante y apretar la parte blanda unos 10 minutos', 'Tumbarse boca arriba con la cabeza hacia atrás y esperar', 'Meter papel muy adentro y sonarse fuerte cada poco'],
+      w1: 'Sale sangre por la nariz: hay que avisar y frenarla.', w2: 'Con la cabeza hacia delante la sangre no se traga, y apretando se corta.' }
   ];
   const qs = [];
   shuffle(cases).forEach(function (c) {
@@ -1081,18 +1093,18 @@ async function gameSocorro(stage, api) {
 /* 8 · Repaso antes de abrir la consulta (cuestionario individual) */
 async function gameRepaso(stage, api) {
   const items = [
-    { c: 'Alimentación', e: '💧', t: '¿Qué bebida es mejor para acompañar la comida?', ok: 'Agua', ko: ['Zumo de brik', 'Refresco sin burbujas'], why: 'El agua calma la sed sin añadir azúcar.' },
-    { c: 'Alimentación', e: '🍎', t: '¿Cuál es un buen almuerzo para el recreo?', ok: 'Un bocadillo y una fruta', ko: ['Un zumo de brik y unas galletas', 'Un bollo industrial'], why: 'Da energía y aporta vitaminas.' },
-    { c: 'Actividad física', e: '⚽', t: '¿Para qué sirve el calentamiento?', ok: 'Para preparar el cuerpo y evitar lesiones', ko: ['Para que el partido dure más', 'Para no sudar después'], why: 'Los músculos calientes se lesionan menos.' },
-    { c: 'Actividad física', e: '🎒', t: '¿Cómo es mejor llevar la mochila?', ok: 'Con las dos tiras bien ajustadas', ko: ['Con las tiras largas, muy baja en la espalda', 'Colgada de un solo hombro'], why: 'Repartir el peso y llevarla alta protege la espalda.' },
-    { c: 'Descanso', e: '😴', t: '¿Cuántas horas necesita dormir un niño o una niña de tu edad?', ok: 'Entre 9 y 12 horas', ko: ['Entre 6 y 7 horas', 'Más de 13 horas'], why: 'Dormir lo necesario ayuda a crecer y a aprender.' },
-    { c: 'Higiene y gérmenes', e: '🧼', t: '¿Cuándo hay que lavarse las manos?', ok: 'Antes de comer y después de ir al baño', ko: ['Solo antes de comer', 'Solo cuando me lo mandan'], why: 'Son los momentos en los que pasan más gérmenes.' },
-    { c: 'Higiene y gérmenes', e: '🤧', t: 'Para no contagiar un catarro al toser, ¿qué haces?', ok: 'Me tapo con el codo', ko: ['Me tapo con la mano', 'Giro la cabeza hacia mis amigos'], why: 'Así los gérmenes no se extienden con las manos.' },
-    { c: 'Emociones', e: '😠', t: 'Si estás muy enfadado, lo mejor es…', ok: 'Respirar hondo y contarlo con calma', ko: ['Guardármelo para que nadie se entere', 'Irme sin hablar con nadie'], why: 'Con calma podemos explicar lo que sentimos.' },
-    { c: 'Emociones', e: '😢', t: 'Una amiga está triste. ¿Qué haces?', ok: 'La escucho y le pregunto cómo puedo ayudarla', ko: ['Le digo que no es para tanto', 'Cuento sus problemas a toda la clase'], why: 'Escuchar y acompañar es ponerse en el lugar de la otra persona.' },
-    { c: 'Primeros auxilios', e: '⛑️', t: '¿Qué significan las siglas PAS?', ok: 'Proteger, Avisar y Socorrer', ko: ['Preguntar, Ayudar y Salir', 'Parar, Andar y Salir'], why: 'Son los tres pasos para actuar ante un accidente.' },
-    { c: 'Primeros auxilios', e: '🚑', t: '¿A qué número se llama en una emergencia?', ok: 'Al 112', ko: ['Al 100', 'Al 911'], why: 'El 112 es el teléfono de emergencias.' },
-    { c: 'Pantallas y seguridad', e: '🚫', t: '¿Qué datos no debes dar nunca a un desconocido en internet?', ok: 'Tu nombre completo, tu dirección y tu colegio', ko: ['Tu animal favorito', 'El nombre de tu juego favorito'], why: 'Los datos personales hay que protegerlos.' }
+    { c: 'Salud', e: '🩺', t: 'Nora no tiene fiebre ni tos, pero duerme poco y en el recreo está siempre sola. ¿Está sana?', ok: 'No del todo: la salud es también descanso, emociones y relación con los demás', ko: ['Sí, porque no tiene ninguna enfermedad', 'Sí, porque estar sola no tiene nada que ver con la salud'], why: 'La salud es bienestar físico, mental y social.' },
+    { c: 'Alimentación', e: '🏷️', t: 'En una etiqueta pone: «azúcar, harina de trigo, aceite, cacao». ¿Qué sabes seguro?', ok: 'Que lo que más lleva es azúcar', ko: ['Que lo que más lleva es cacao', 'Que lleva la misma cantidad de todo'], why: 'Los ingredientes van de más a menos cantidad.' },
+    { c: 'Alimentación', e: '🍽️', t: '¿Qué comida se parece más al plato equilibrado?', ok: 'Ensalada grande, un poco de arroz, pescado y agua', ko: ['Un plato lleno de pasta, un bollo y zumo', 'Filete grande, patatas fritas y refresco'], why: 'Mitad verduras y frutas, un cuarto cereales o patata y un cuarto proteínas.' },
+    { c: 'Actividad física', e: '⏱️', t: 'Hoy has andado 15 minutos, jugado 20 en el recreo y bailado 10. ¿Cuánto te falta para la hora recomendada?', ok: '15 minutos', ko: ['5 minutos', 'Nada, ya me he pasado'], why: '15 + 20 + 10 = 45. Faltan 15 para los 60.' },
+    { c: 'Actividad física', e: '🫁', t: '¿Qué aparatos trabajan juntos para llevar oxígeno a los músculos?', ok: 'El respiratorio y el circulatorio', ko: ['El digestivo y el locomotor', 'El digestivo y el respiratorio'], why: 'Los pulmones cogen el oxígeno y el corazón lo reparte con la sangre.' },
+    { c: 'Descanso', e: '🧠', t: '¿Qué hace el cerebro durante el sueño REM?', ok: 'Ordena y guarda lo aprendido', ko: ['Se apaga por completo', 'Deja de soñar para ahorrar energía'], why: 'Por eso dormir bien ayuda a aprender.' },
+    { c: 'Higiene y gérmenes', e: '💊', t: '¿Contra qué sirven los antibióticos?', ok: 'Contra bacterias', ko: ['Contra virus', 'Contra cualquier germen'], why: 'Solo se toman si los manda el médico.' },
+    { c: 'Higiene y gérmenes', e: '🛡️', t: '¿Qué son los anticuerpos?', ok: 'Defensas que fabrica el cuerpo contra un germen concreto', ko: ['Gérmenes que ayudan a la digestión', 'Medicinas que venden en la farmacia'], why: 'Ayudan a reconocer al germen la próxima vez.' },
+    { c: 'Emociones', e: '💬', t: '¿Cuál de estas frases es un «mensaje yo»?', ok: 'Me molesta que me interrumpan porque pierdo lo que iba a decir', ko: ['Eres un pesado que no deja hablar', 'Siempre haces lo mismo y ya estoy harto de ti'], why: 'Habla de lo que yo siento, sin insultar ni acusar.' },
+    { c: 'Primeros auxilios', e: '⛑️', t: 'Ves a un compañero herido junto a cristales rotos. ¿Qué haces primero?', ok: 'Fijarme en que no haya peligro para mí ni para él', ko: ['Ir corriendo hacia él sin mirar el suelo', 'Curarle la herida antes de avisar'], why: 'PAS: Proteger, Avisar y Socorrer, en ese orden.' },
+    { c: 'Primeros auxilios', e: '🚑', t: 'Al llamar al 112, ¿qué es lo más útil que puedes decir primero?', ok: 'Dónde estás y qué ha pasado', ko: ['A qué colegio vas y qué notas sacas', 'Cómo crees que se llama la enfermedad'], why: 'Así pueden mandar la ayuda al sitio correcto.' },
+    { c: 'Pantallas y seguridad', e: '👣', t: 'Borras una foto que habías publicado. ¿Qué puede haber pasado?', ok: 'Que alguien ya la haya copiado y siga circulando', ko: ['Que haya desaparecido de todas partes', 'Que solo la puedas ver tú'], why: 'Lo que se publica deja huella digital.' }
   ];
   const qs = shuffle(items).map(function (it) {
     return {
@@ -1125,16 +1137,18 @@ async function gameRepaso(stage, api) {
 /* 9 · Pantallas: verdadero o falso (todas las frases tienen una respuesta clara) */
 function gamePantallas(stage, api) {
   const items = [
-    { e: '📱', t: 'Es buena idea apagar las pantallas antes de dormir.', v: true, why: 'La luz de la pantalla nos quita el sueño.' },
-    { e: '🚫', t: 'Si un desconocido me pide mi dirección en un juego, se la doy.', v: false, why: 'Nunca des datos personales. Cuéntaselo a un adulto de confianza.' },
-    { e: '🍝', t: 'Puedo usar el móvil mientras como con mi familia.', v: false, why: 'Comer sin pantallas nos ayuda a masticar bien y a hablar en familia.' },
-    { e: '🕹️', t: 'Pasar toda la tarde con la consola es bueno para mi cuerpo.', v: false, why: 'Necesitamos movernos, jugar al aire libre y estar con otras personas.' },
-    { e: '🔎', t: 'Buscar información para un trabajo con ayuda de mi profesora es un buen uso de internet.', v: true, why: 'Usar internet para aprender, con ayuda, es un uso educativo y seguro.' },
-    { e: '😰', t: 'Si algo en internet me da miedo, se lo cuento a un adulto.', v: true, why: 'Contárselo a un adulto de confianza es lo más seguro.' },
-    { e: '👵', t: 'Compartir la foto de una compañera sin su permiso está bien si es graciosa.', v: false, why: 'Hay que respetar a los demás también en internet.' },
-    { e: '🛏️', t: 'Las pantallas pueden quitarme el sueño.', v: true, why: 'Por eso se apagan antes de acostarse.' },
-    { e: '🎮', t: 'Después de usar la tablet un rato, es bueno descansar y salir a jugar.', v: true, why: 'Descansar la vista y moverse es sano.' },
-    { e: '🔒', t: 'Puedo decirles mi contraseña a mis amigos.', v: false, why: 'La contraseña es secreta. Solo se comparte con tu familia.' }
+    { e: '🌙', t: 'La luz de las pantallas puede frenar la melatonina y retrasar el sueño.', v: true, why: 'La luz le hace creer al cerebro que aún es de día.' },
+    { e: '🌓', t: 'Con el brillo bajo, usar la tablet en la cama ya no afecta al descanso.', v: false, why: 'El brillo ayuda poco: también nos mantiene despiertos lo que vemos o jugamos.' },
+    { e: '🎮', t: 'Algunas aplicaciones están pensadas para que cueste dejarlas.', v: true, why: 'Premios, vídeos que se encadenan y avisos invitan a seguir.' },
+    { e: '🗑️', t: 'Si borro un comentario, seguro que nadie más lo tiene.', v: false, why: 'Alguien puede haberlo copiado o hecho una captura.' },
+    { e: '🧑', t: 'Si alguien en un juego dice que tiene 9 años, puedo estar seguro de que es un niño.', v: false, why: 'En internet cualquiera puede hacerse pasar por quien no es.' },
+    { e: '🔒', t: 'Una contraseña se la puedo dejar a mi mejor amigo, porque me fío.', v: false, why: 'La contraseña no se comparte con amigos; solo con tu familia.' },
+    { e: '📷', t: 'Para subir la foto de otra persona hace falta su permiso.', v: true, why: 'Su imagen es suya, también en internet.' },
+    { e: '🔎', t: 'La primera página que sale en el buscador siempre dice la verdad.', v: false, why: 'Hay que mirar quién la ha hecho y comparar con otra fuente.' },
+    { e: '📢', t: 'Si veo que se burlan de alguien por internet y no hago nada, el problema puede seguir creciendo.', v: true, why: 'No seguir el juego y avisar a un adulto ayuda a pararlo.' },
+    { e: '🏃', t: 'Después de dos horas de videojuego, con moverme cinco minutos ya he hecho el ejercicio del día.', v: false, why: 'Conviene moverse al menos 60 minutos al día.' },
+    { e: '🍽️', t: 'Comer mirando una pantalla hace más fácil comer sin darte cuenta de cuánto comes.', v: true, why: 'Sin pantalla se atiende a la comida y a la familia.' },
+    { e: '😰', t: 'Si he hecho algo mal en internet y me da vergüenza, es mejor no contarlo.', v: false, why: 'Un adulto de confianza puede ayudarte. Contarlo es lo seguro.' }
   ];
   const qs = shuffle(items).map(function (it) {
     return {
@@ -1151,15 +1165,15 @@ function gamePantallas(stage, api) {
 /* Extra · Postura y movimiento */
 function gamePostura(stage, api) {
   const items = [
-    { e: '🎒', t: '¿Cómo llevas la mochila?', ok: 'Con las dos tiras bien ajustadas', ko: 'Con las tiras muy largas, colgando muy baja', why: 'Repartir el peso y llevarla alta cuida tu espalda.' },
-    { e: '📖', t: 'Vas a leer un rato. ¿Cómo te sientas?', ok: 'Con la espalda recta y los pies en el suelo', ko: 'Tumbado boca abajo con el cuello levantado', why: 'Una espalda recta evita dolores de cuello y de espalda.' },
-    { e: '⚽', t: 'Vas a jugar un partido. ¿Qué haces antes?', ok: 'Calentar cinco minutos moviendo brazos y piernas', ko: 'Estirarme muy fuerte sin haberme movido antes', why: 'Primero hay que calentar el cuerpo, y luego se estira con suavidad.' },
-    { e: '🧘', t: 'Has terminado de correr. ¿Qué es mejor?', ok: 'Caminar despacio y estirar', ko: 'Sentarme enseguida y quedarme quieto', why: 'La vuelta a la calma baja poco a poco el ritmo del corazón.' },
-    { e: '💧', t: 'Estás haciendo deporte y tienes sed.', ok: 'Bebo agua', ko: 'Bebo una bebida con mucho azúcar', why: 'El agua calma la sed sin añadir azúcar.' },
-    { e: '📦', t: 'Vas a levantar una caja del suelo.', ok: 'Doblo las rodillas y mantengo la espalda recta', ko: 'Me agacho con las piernas rectas y la espalda curvada', why: 'Las piernas hacen la fuerza y la espalda no se daña.' },
-    { e: '📖', t: 'Llevas mucho rato sentado en clase.', ok: 'Cambio de postura y me estiro un momento', ko: 'Me quedo sin moverme toda la mañana', why: 'Cambiar de postura de vez en cuando descansa el cuerpo.' },
-    { e: '🏃', t: '¿Cuánto tiempo al día conviene hacer actividad física?', ok: 'Al menos una hora', ko: 'Diez minutos', why: 'Los niños necesitan moverse al menos una hora al día.' },
-    { e: '🦶', t: 'Notas un pinchazo fuerte en la pierna mientras juegas.', ok: 'Paro y aviso a un adulto', ko: 'Sigo jugando para que se me pase', why: 'Si algo duele mucho, hay que parar y avisar.' }
+    { e: '🎒', t: 'Tu mochila pesa mucho. ¿Qué es mejor?', ok: 'Llevar solo lo de hoy, con las dos tiras y pegada a la espalda', ko: 'Llevarlo todo, pero cambiando la mochila de hombro cada rato', why: 'Cambiar de hombro sigue cargando un solo lado.' },
+    { e: '📖', t: 'Llevas media hora sentado y te encorvas.', ok: 'Apoyar la espalda, poner los pies en el suelo y levantarme un momento', ko: 'Quedarme muy tieso sin moverme hasta terminar', why: 'La mejor postura también cansa si no cambias.' },
+    { e: '⚽', t: 'Tienes un partido dentro de diez minutos.', ok: 'Mover las articulaciones y trotar suave, cada vez un poco más rápido', ko: 'Estirar con fuerza en frío y salir a toda velocidad', why: 'Los músculos fríos se lesionan antes.' },
+    { e: '🧘', t: 'Acabas una carrera muy cansado.', ok: 'Seguir caminando, respirar hondo y estirar suavemente', ko: 'Tumbarme de golpe nada más llegar a la meta', why: 'El pulso debe bajar poco a poco.' },
+    { e: '📦', t: 'Hay que levantar una caja pesada entre dos.', ok: 'Doblar las rodillas, acercar la caja al cuerpo y subir a la vez', ko: 'Doblar la espalda con las piernas rectas y tirar rápido', why: 'La fuerza la hacen las piernas.' },
+    { e: '🗣️', t: 'Corriendo, puedes hablar pero no cantar. ¿Qué significa?', ok: 'Que voy a un buen ritmo', ko: 'Que tengo que parar ya porque voy demasiado rápido', why: 'Es una forma sencilla de medir la intensidad.' },
+    { e: '🦘', t: 'Quieres fortalecer los huesos y los músculos.', ok: 'Saltar, trepar o correr al menos tres días a la semana', ko: 'Hacer solo estiramientos un día a la semana', why: 'Los huesos se fortalecen con impactos y esfuerzo.' },
+    { e: '🦶', t: 'Notas un pinchazo fuerte en la pierna mientras juegas.', ok: 'Parar, avisar y no forzar la pierna', ko: 'Bajar el ritmo y seguir para que no se enfríe', why: 'El dolor fuerte es un aviso.' },
+    { e: '💻', t: 'Vas a hacer un trabajo en el ordenador.', ok: 'Pantalla a la altura de los ojos, espalda apoyada y pausas', ko: 'Portátil sobre las piernas, tumbado en el sofá y sin parar', why: 'Así no se carga el cuello y descansa la vista.' }
   ];
   const qs = shuffle(items).map(function (it) {
     return {
@@ -1173,18 +1187,20 @@ function gamePostura(stage, api) {
 /* Juego 7 · Memoria de hábitos */
 function gameMemoria(stage, api) {
   const pairs = [
-    { e: '🍎', t: 'Come fruta cada día' },
-    { e: '💧', t: 'Bebe agua' },
-    { e: '😴', t: 'Duerme lo suficiente' },
-    { e: '🪥', t: 'Cepíllate los dientes' },
-    { e: '⚽', t: 'Muévete cada día' },
-    { e: '🧼', t: 'Lávate las manos' },
-    { e: '🥦', t: 'Come verduras' },
-    { e: '😊', t: 'Cuenta cómo te sientes' }
+    { e: '🫀', t: 'Pulso: golpes que se notan con cada latido' },
+    { e: '🥚', t: 'Proteínas: construyen y reparan el cuerpo' },
+    { e: '🍞', t: 'Hidratos de carbono: la principal fuente de energía' },
+    { e: '🌙', t: 'Melatonina: sustancia que da sueño' },
+    { e: '🛡️', t: 'Anticuerpo: defensa contra un germen concreto' },
+    { e: '🦠', t: 'Virus: solo se multiplica dentro de un ser vivo' },
+    { e: '🤝', t: 'Empatía: ponerse en el lugar del otro' },
+    { e: '👣', t: 'Huella digital: rastro que dejas en internet' },
+    { e: '⛑️', t: 'PAS: proteger, avisar y socorrer' },
+    { e: '🦴', t: 'Aparato locomotor: huesos, músculos y articulaciones' }
   ];
   const deck = [];
   pairs.forEach(function (p, i) {
-    deck.push({ id: i, kind: 'e', html: '<span class="big" aria-hidden="true">' + p.e + '</span>', label: p.t.replace(/^\S+\s/, '') });
+    deck.push({ id: i, kind: 'e', html: '<span class="big" aria-hidden="true">' + p.e + '</span>', label: p.t });
     deck.push({ id: i, kind: 't', html: p.t, label: p.t });
   });
   let first = null, lock = false, moves = 0, found = 0;
@@ -1212,7 +1228,7 @@ function gameMemoria(stage, api) {
         fb.textContent = '¡Pareja! ' + pairs[c.id].e + ' ' + pairs[c.id].t + '.';
         api.setProgress(found, pairs.length);
         if (found === pairs.length) {
-          const stars = moves <= 14 ? 3 : moves <= 22 ? 2 : 1;
+          const stars = moves <= 18 ? 3 : moves <= 28 ? 2 : 1;
           api.finish(pairs.length, pairs.length, stars, 'Lo has conseguido en ' + moves + ' intentos.');
         }
       } else {
@@ -1235,42 +1251,36 @@ function gameMemoria(stage, api) {
 
   api.setProgress(0, pairs.length);
   stage.replaceChildren(h('div', { class: 'card' },
-    h('div', { class: 'q-kicker' }, 'Encuentra cada dibujo con su consejo'), info, grid, fb));
+    h('div', { class: 'q-kicker' }, 'Encuentra cada dibujo con su palabra y lo que significa'), info, grid, fb));
 }
 
 /* Juego 8 · Prueba final: pacientes de juguete (análisis de situaciones) */
 function gamePruebaFinal(stage, api) {
   const cases = [
-    { e: '🐰', n: 'Un conejo de peluche solo bebe refrescos y zumos de brik, y nunca bebe agua.',
-      q1: ['Bebe demasiadas bebidas azucaradas', 'Se acuesta muy tarde', 'Hace demasiado deporte'],
-      q2: ['Beber agua a diario y dejar el refresco para ocasiones especiales', 'Beber todavía más zumo', 'No beber nada en el recreo'],
-      w1: 'Las bebidas azucaradas llevan mucho azúcar y no hidratan como el agua.',
-      w2: 'El agua es la mejor bebida para el día a día.' },
-    { e: '🧸', n: 'Un osito se acuesta a las doce de la noche y por la mañana está de mal humor.',
-      q1: ['No duerme las horas que necesita', 'Come demasiada fruta', 'Se lava mucho las manos'],
-      q2: ['Acostarse más pronto y apagar las pantallas antes de dormir', 'Dormir la siesta todo el día', 'Tomar un refresco por la noche'],
-      w1: 'Dormir poco cansa el cuerpo y cambia el humor.',
-      w2: 'Una rutina de sueño regular nos ayuda a descansar mejor.' },
-    { e: '🤖', n: 'Un robot grita y se enfada cuando le quitan la tablet y no sabe decir lo que siente.',
-      q1: ['Usa las pantallas sin límites y no controla su enfado', 'Hace poco ejercicio', 'Se cepilla poco los dientes'],
-      q2: ['Pactar un tiempo de pantalla, respirar hondo y contar cómo se siente', 'Quedarse con la tablet para que no grite', 'Gritar todavía más fuerte'],
-      w1: 'Las emociones se pueden poner en palabras y las pantallas tienen un tiempo límite.',
-      w2: 'Respirar y hablar de lo que sentimos nos ayuda a calmarnos.' },
-    { e: '🦖', n: 'Un dinosaurio no quiere salir al patio y se pasa todo el recreo sentado.',
-      q1: ['Se mueve muy poco durante el día', 'Se alimenta con demasiada verdura', 'Duerme demasiadas horas'],
-      q2: ['Jugar y moverse en el recreo, como mínimo una hora al día', 'Quedarse todavía más tiempo sentado', 'Ver la tele en el patio'],
-      w1: 'Los niños necesitan moverse para tener un cuerpo sano y fuerte.',
-      w2: 'Se recomienda al menos 60 minutos de actividad al día.' },
-    { e: '🧳', n: 'Un muñeco explorador lleva la mochila muy cargada colgada de un solo hombro y le duele la espalda.',
-      q1: ['Lleva mal el peso de la mochila', 'Bebe poca agua', 'Duerme poco'],
-      q2: ['Llevar solo lo necesario y usar las dos tiras bien ajustadas', 'Cargar todavía más peso', 'Llevarla arrastrando por el suelo'],
-      w1: 'El peso mal repartido cansa y puede dañar la espalda.',
-      w2: 'Repartir el peso en los dos hombros protege la espalda.' },
-    { e: '💃', n: 'Una bailarina se ha torcido el tobillo en el patio y sigue andando como si nada.',
-      q1: ['No ha parado ni ha avisado a un adulto', 'Ha bebido demasiada agua', 'Ha calentado mucho antes de bailar'],
-      q2: ['Parar, no apoyar el pie y avisar a un adulto', 'Seguir bailando para que se le pase', 'Frotarse el tobillo con fuerza'],
-      w1: 'Después de un golpe hay que parar y avisar.',
-      w2: 'Descansar y pedir ayuda evita que la lesión empeore.' }
+    { e: '🐰', n: 'Un conejo de peluche solo bebe zumos «100 % fruta» porque cree que son igual que la fruta.',
+      q1: ['Toma el azúcar de la fruta sin su fibra y apenas bebe agua', 'Le faltan vitaminas porque la fruta no tiene', 'Bebe demasiado poco líquido'],
+      q2: ['Beber agua y comer la fruta entera', 'Cambiar el zumo por néctar, que es más suave', 'Seguir con el zumo, pero en vaso grande'],
+      w1: 'El zumo pierde la fibra y se toma mucha fruta de golpe.', w2: 'Agua para beber y fruta entera para comer.' },
+    { e: '🧸', n: 'Un osito duerme de 9 a 7 entre semana, pero viernes y sábado se acuesta a la 1. El lunes no puede con su alma.',
+      q1: ['Cambia mucho de horario y descoloca su reloj biológico', 'Duerme demasiado entre semana', 'El lunes desayuna demasiado pronto'],
+      q2: ['Acostarse y levantarse a horas parecidas todos los días', 'Dormir toda la tarde del domingo', 'Acostarse a la 1 también entre semana'],
+      w1: 'El cuerpo necesita regularidad.', w2: 'Un poco más tarde el fin de semana, sí; cuatro horas, no.' },
+    { e: '🤖', n: 'Un robot pierde en un videojuego, grita a su hermana y después se siente mal.',
+      q1: ['Actúa sin parar a notar y controlar su enfado', 'Siente enfado, y eso está prohibido', 'Su hermana es la que no controla sus emociones'],
+      q2: ['Parar al notar el aviso, respirar, pedir perdón y pactar pausas', 'No volver a enfadarse nunca', 'Jugar más horas hasta ganar siempre'],
+      w1: 'Sentir enfado está bien; lo que se elige es qué hacer con él.', w2: 'Reconocer el aviso del cuerpo da tiempo para elegir.' },
+    { e: '🦖', n: 'Un dinosaurio hace una hora de fútbol el sábado y el resto de la semana no se mueve.',
+      q1: ['Le falta actividad todos los días, no solo uno', 'Hace demasiado deporte el sábado', 'No hace ningún ejercicio en toda la semana'],
+      q2: ['Sumar cada día 60 minutos: ir andando, jugar, bailar o montar en bici', 'Jugar siete horas seguidas el sábado', 'Cambiar el fútbol por ver partidos'],
+      w1: 'El ejercicio no se acumula en un solo día.', w2: 'Se pueden sumar ratos hasta llegar a la hora diaria.' },
+    { e: '🧳', n: 'Un muñeco explorador lleva la mochila en los dos hombros, pero muy baja y llena de libros que no usa.',
+      q1: ['Carga peso de más y lo lleva lejos de la espalda alta', 'Lo hace todo bien porque usa las dos tiras', 'El problema es solo el color de la mochila'],
+      q2: ['Llevar lo necesario y ajustar las tiras para pegarla a la espalda', 'Alargar más las tiras para que no roce', 'Pasar la mochila a un solo hombro'],
+      w1: 'Usar las dos tiras no basta si va baja y muy cargada.', w2: 'Poco peso, alto y pegado a la espalda.' },
+    { e: '💃', n: 'Una bailarina se tuerce el tobillo, se pone hielo directamente en la piel y sigue ensayando.',
+      q1: ['No para, no avisa y aplica mal el frío', 'Solo se equivoca por usar frío', 'Lo hace bien, porque se pone hielo'],
+      q2: ['Parar, avisar a un adulto y poner el frío envuelto en un paño', 'Cambiar el hielo por agua caliente y seguir', 'Vendarse fuerte ella sola y continuar'],
+      w1: 'Seguir usando el pie puede empeorar la lesión.', w2: 'El hielo directo puede dañar la piel: siempre envuelto.' }
   ];
   const qs = [];
   shuffle(cases).forEach(function (c) {
@@ -1286,7 +1296,7 @@ function gamePruebaFinal(stage, api) {
   runChoices(stage, api, qs);
 }
 
-/* ---------- «Aprende primero»: tarjetas cortas antes de cada juego ---------- */
+/* ---------- «Repasa lo aprendido»: tarjetas cortas antes de cada juego ---------- */
 const LEARN = {
   1: [
     { e: '🧠', t: '¿Qué es un hábito?', p: 'Un hábito es algo que haces muchas veces, casi sin pensar. Hay hábitos que ayudan a tu cuerpo y otros que lo cansan o lo dañan.' },
@@ -1343,7 +1353,7 @@ const LEARN = {
     { e: '💧', t: 'Agua', p: 'Bebe agua cuando hagas deporte.' }
   ],
   11: [
-    { e: '🧠', t: 'Repasa jugando', p: 'Vas a unir cada dibujo con su consejo. ¡Fíjate bien en dónde está cada carta!' }
+    { e: '🧠', t: 'Repasa jugando', p: 'Vas a unir cada dibujo con una palabra de clase y su significado. ¡Fíjate bien en dónde está cada carta!' }
   ],
   13: [
     { e: '⛑️', t: 'Repasamos el método PAS', p: 'Proteger: mirar que no haya peligro. Avisar: llamar a un adulto. Socorrer: ayudar como diga el adulto. En una emergencia grave se llama al 112.' },
@@ -1353,6 +1363,19 @@ const LEARN = {
     { e: '🧸', t: 'Casos de juguetes', p: 'Cada juguete tiene un hábito que no es muy bueno. Piensa qué le pasa y cómo podría mejorar, sin culpar a nadie.' }
   ]
 };
+
+const LEARN_MAS = {
+  1: [{ e: '🔍', t: 'Las apariencias engañan', p: 'Hay cosas que parecen sanas y no lo son del todo, como un zumo de brik o dormir mucho solo el fin de semana. Piensa siempre qué le pasa de verdad al cuerpo.' }],
+  2: [{ e: '🏷️', t: 'Lee la etiqueta', p: 'Los ingredientes van de más a menos. El azúcar puede llamarse jarabe de glucosa o dextrosa. Compara el azúcar que hay en 100 gramos.' }],
+  3: [{ e: '🫁', t: 'Pulso y oxígeno', p: 'Los pulmones cogen oxígeno y el corazón lo reparte. Si cuentas los latidos en 15 segundos y multiplicas por 4, tienes las pulsaciones por minuto.' }],
+  4: [{ e: '⏰', t: 'El reloj biológico', p: 'Levantarte y acostarte a horas parecidas pone en hora tu reloj. Dormir hasta mediodía el domingo no arregla el sueño perdido.' }],
+  5: [{ e: '🛡️', t: 'Las defensas', p: 'La piel y los mocos frenan a los gérmenes. Si pasan, los glóbulos blancos fabrican anticuerpos. Las vacunas entrenan las defensas. Los antibióticos solo sirven contra bacterias.' }],
+  6: [{ e: '💬', t: 'El mensaje yo', p: '«Me siento… cuando… y me gustaría…». Explica lo que te pasa sin atacar. Y si ves ciberacoso, no lo reenvíes y avisa.' }],
+  7: [{ e: '⚠️', t: 'Señales de urgencia', p: 'No responde, no respira, sangra mucho o, tras un golpe en la cabeza, tiene sueño o vomita: 112. Con electricidad, no toques a la persona: que un adulto corte la luz.' }],
+  9: [{ e: '👣', t: 'Huella digital', p: 'Lo que publicas puede copiarse aunque lo borres. Y en internet alguien puede hacerse pasar por quien no es.' }],
+  10: [{ e: '🗣️', t: '¿Voy a buen ritmo?', p: 'Si puedes hablar pero no cantar, vas a buen ritmo. Saltar, trepar y correr fortalecen huesos y músculos.' }]
+};
+Object.keys(LEARN_MAS).forEach(function (k) { LEARN[k].push.apply(LEARN[k], LEARN_MAS[k]); });
 
 /* Visor de tarjetas: onDone se llama al terminar o al saltar */
 function learnViewer(stage, cards, onDone) {
@@ -1368,7 +1391,7 @@ function learnViewer(stage, cards, onDone) {
     const skip = h('button', { class: 'btn alt small', type: 'button' }, 'Saltar');
     skip.addEventListener('click', onDone);
     stage.replaceChildren(h('div', { class: 'card learn' },
-      h('div', { class: 'q-kicker' }, '📖 Aprende primero · tarjeta ' + (i + 1) + ' de ' + cards.length),
+      h('div', { class: 'q-kicker' }, '📖 Repasa lo aprendido · tarjeta ' + (i + 1) + ' de ' + cards.length),
       h('div', { class: 'q-emoji', 'aria-hidden': 'true' }, c.e),
       h('h2', { class: 'learn-title' }, c.t),
       h('p', { class: 'learn-text' }, c.p),
@@ -1384,8 +1407,8 @@ function learnViewer(stage, cards, onDone) {
 /* Las ocho primeras (core) son las de la guía didáctica. Las demás son ideas extra del grupo. */
 const GAMES = [
   { id: 1, core: true, title: 'Detectives de la salud', sub: 'Clasifica situaciones del día a día: ¿son hábitos saludables o poco saludables?', area: 'cn', areaTxt: 'Ciencias', icon: '🕵️', color: '#d7e8ff', group: 'Individual', time: '5-10 minutos', how: 'Verás tarjetas con situaciones de la vida diaria. Arrástralas (o tócalas) hasta la zona «Saludable» o «Poco saludable» y pulsa «Comprobar».', start: gameDetectives },
-  { id: 2, core: true, title: 'El plato equilibrado', sub: 'Recorre el supermercado y llena tu cesta de la compra.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '🛒', color: '#c9f5e9', group: 'En parejas', time: '10 minutos', how: 'Pasa por cinco pasillos del supermercado y elige un producto en cada uno. En cada pasillo hay varias opciones buenas: ¡tu cesta puede ser distinta a la de tu pareja!', start: gamePlato },
-  { id: 3, core: true, mov: true, title: '¡Activa tu cuerpo!', sub: 'Circuito de cuatro estaciones en el patio o en el gimnasio.', area: 'ef', areaTxt: 'Educación Física', icon: '🏃', color: '#ffe0c2', group: 'Grupos de 4-5', time: '35-45 minutos', how: 'Esta actividad se hace fuera de la pantalla. Completad las cuatro estaciones del circuito, valorad cómo os ha ido en cada una con Mucho, Bastante, Poco o Nada y contestad cuatro preguntas.', start: gameActiva },
+  { id: 2, core: true, title: 'El plato equilibrado', sub: 'Recorre el supermercado y llena tu cesta de la compra.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '🛒', color: '#c9f5e9', group: 'En parejas', time: '10 minutos', how: 'Pasa por seis pasillos del supermercado y elige un producto en cada uno. En cada pasillo hay varias opciones buenas: ¡tu cesta puede ser distinta a la de tu pareja!', start: gamePlato },
+  { id: 3, core: true, mov: true, title: '¡Activa tu cuerpo!', sub: 'Circuito de cuatro estaciones en el patio o en el gimnasio.', area: 'ef', areaTxt: 'Educación Física', icon: '🏃', color: '#ffe0c2', group: 'Grupos de 4-5', time: '25 minutos', how: 'Esta actividad se hace fuera de la pantalla. Completad las cuatro estaciones del circuito, valorad cómo os ha ido en cada una con Mucho, Bastante, Poco o Nada y contestad cuatro preguntas.', start: gameActiva },
   { id: 4, core: true, title: 'El misterio del sueño perdido', sub: 'Descubre quién duerme mejor y marca lo que ayuda a dormir bien.', area: 'cn', areaTxt: 'Ciencias', icon: '🌙', color: '#e5dcff', group: 'Individual', time: '10-15 minutos', how: 'Decide quién tiene mejores hábitos de descanso, descubre por qué está cansado Mateo y marca todo lo que ayuda a dormir bien.', start: gameSueno },
   { id: 5, core: true, title: '¡Alerta gérmenes!', sub: 'Aprende cómo se contagian los gérmenes y cómo evitarlos.', area: 'cn', areaTxt: 'Ciencias', icon: '🦠', color: '#d4f7d4', group: 'Individual y en clase', time: '25-30 minutos', how: 'Contesta diez preguntas sobre gérmenes e higiene, haced un experimento en clase e investiga con ayuda de un adulto.', start: gameGermenes },
   { id: 6, core: true, title: 'Laboratorio de las emociones', sub: 'Ayuda a distintos personajes a entender y llevar bien lo que sienten.', area: 'cn', areaTxt: 'Ciencias', icon: '🔬', color: '#ffd9e8', group: 'Individual', time: '15 minutos', how: 'En cada situación marca todas las emociones que puede sentir el personaje y todas las ideas que le ayudarían a llevarlo bien. Al final escribirás tu propio consejo.', start: gameLaboratorio },
@@ -1393,7 +1416,7 @@ const GAMES = [
   { id: 8, core: true, title: 'Repaso antes de abrir la consulta', sub: 'Un cuestionario con todo lo que has aprendido para entrar en la consulta.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '📝', color: '#fff0a8', group: 'Individual', time: '15 minutos', how: 'Doce preguntas de todos los temas. Al final verás en qué temas lo tienes claro y cuáles te conviene repasar.', start: gameRepaso },
   { id: 9, core: false, title: 'Pantallas: ¿verdadero o falso?', sub: 'Decide si cada frase sobre el uso de las pantallas es verdadera o falsa.', area: 'cn', areaTxt: 'Ciencias', icon: '📱', color: '#d7e8ff', group: 'Individual', time: '10 minutos', how: 'Lee cada frase y elige «Verdadero» o «Falso». Después te explicaré por qué.', start: gamePantallas },
   { id: 10, core: false, title: 'Postura y movimiento', sub: 'Mochila, calentamiento y espalda recta: elige lo que cuida tu cuerpo.', area: 'ef', areaTxt: 'Educación Física', icon: '🧘', color: '#ffe0c2', group: 'Individual', time: '10 minutos', how: 'En cada situación hay una opción que cuida tu cuerpo y otra que no. ¡Encuéntrala!', start: gamePostura },
-  { id: 11, core: false, title: 'Memoria de hábitos', sub: 'Encuentra las parejas de dibujo y consejo con el menor número de intentos.', area: 'cn', areaTxt: 'Ciencias', icon: '🧠', color: '#e5dcff', group: 'Individual o en parejas', time: '10 minutos', how: 'Da la vuelta a dos cartas. Si son pareja, se quedan abiertas. Menos intentos, más estrellas.', start: gameMemoria },
+  { id: 11, core: false, title: 'Memoria de hábitos', sub: 'Une cada dibujo con una palabra y su significado con el menor número de intentos.', area: 'cn', areaTxt: 'Ciencias', icon: '🧠', color: '#e5dcff', group: 'Individual o en parejas', time: '10 minutos', how: 'Da la vuelta a dos cartas. Si son pareja, se quedan abiertas. Menos intentos, más estrellas.', start: gameMemoria },
   { id: 12, core: false, title: 'Casos de juguete: ¿qué hábito falla?', sub: 'Analiza seis casos de juguetes: qué hábito falla y cómo mejorarlo.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '🧸', color: '#fff0a8', group: 'Individual', time: '20 minutos', how: 'Cada juguete tiene un problema de hábitos. Descubre qué le pasa y qué cambio le recomiendas.', start: gamePruebaFinal },
   { id: 13, core: false, mov: true, title: 'Práctica de primeros auxilios', sub: 'Simulacro en grupo para practicar el método PAS con tu profesor o profesora.', area: 'ef', areaTxt: 'E. Física + Ciencias', icon: '⛑️', color: '#ffd0d0', group: 'En grupos', time: '20 minutos', how: 'Se hace fuera de la pantalla, con tu profesor o profesora. Practicad cuatro simulacros y valorad cómo os ha ido en cada uno.', start: gameSimulacro }
 ];
@@ -1425,22 +1448,19 @@ function missionCard(g) {
 function pageInicio(main) {
   const done = Object.keys(progress.stars).length;
   main.append(
-    h('section', { class: 'hero' },
-      h('div', { class: 'doctora' }, h('div', { class: 'floaties', 'aria-hidden': 'true', html: '<span>🍎</span><span>⚽</span><span>⭐</span><span>💧</span><span>🧠</span>' }), h('div', { html: doctoraImg() })),
-      h('div', { class: 'bubble' },
-        h('p', {}, '¡Hola, ayudante! Soy la ', h('strong', {}, 'Doctora Juguetes'), '. Voy a abrir mi consulta y necesito un equipo de detectives de la salud.'),
-        h('div', { class: 'reto' }, '¿Qué necesita nuestro cuerpo para estar sano?'),
-        h('p', {}, 'Supera las 8 misiones, consigue estrellas y ayúdame a atender a mis pacientes en la consulta.'),
-        h('div', { class: 'row' },
-          h('a', { class: 'btn', href: '#/misiones' }, done ? 'Seguir jugando ▶' : '¡Empezar! ▶'),
-          h('a', { class: 'btn alt', href: '#/inicial' }, '¿Qué sabes ya?'),
-          h('a', { class: 'btn alt', href: '#/consulta' }, 'Ir a la consulta'))
-      )
+    h('section', { class: 'portada' },
+      h('img', { src: 'img/sala-espera.svg', width: '800', height: '510', alt: 'La Doctora Juguetes pide ayuda: sus pacientes no se cuidan nada bien. El osito dice: me acuesto a las tantas. El robot dice: no me quites la tablet. El dinosaurio dice: yo al patio no salgo.' }),
+      h('p', {}, 'Soy la ', h('strong', {}, 'Doctora Juguetes'), ' y necesito un equipo de ', h('strong', {}, '🔎 detectives de la salud'), '. ¿Os animáis?'),
+      h('div', { class: 'reto' }, '🏆 El gran reto: ¿qué necesita nuestro cuerpo para estar sano?'),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn', href: '#/misiones' }, done ? 'Seguir jugando ▶' : '¡Empezar! ▶'),
+        h('a', { class: 'btn alt', href: '#/inicial' }, '¿Qué sabéis ya?'),
+        h('a', { class: 'btn alt', href: '#/final' }, 'La gran consulta'))
     ),
     h('ol', { class: 'steps' },
-      h('li', {}, h('span', { class: 'n' }, '1'), h('strong', {}, 'Juega'), h('p', {}, 'Ocho misiones para aprender hábitos saludables, y algunas extra.')),
-      h('li', {}, h('span', { class: 'n' }, '2'), h('strong', {}, 'Consigue estrellas'), h('p', {}, 'Cada misión da hasta tres estrellas. ¡Puedes repetirlas!')),
-      h('li', {}, h('span', { class: 'n' }, '3'), h('strong', {}, 'Abre la consulta'), h('p', {}, 'Con tu grupo, atiende a los pacientes y rellena su ficha de resolución de casos.'))
+      h('li', {}, h('span', { class: 'n' }, '1'), h('strong', {}, 'Jugad'), h('p', {}, 'Ocho misiones para aprender hábitos saludables, y algunas extra.')),
+      h('li', {}, h('span', { class: 'n' }, '2'), h('strong', {}, 'Conseguid estrellas'), h('p', {}, 'Cada misión da hasta tres estrellas. ¡Podéis repetirlas!')),
+      h('li', {}, h('span', { class: 'n' }, '3'), h('strong', {}, 'La gran consulta'), h('p', {}, 'En equipo, atended a un juguete, escribid su receta y representad la consulta.'))
     )
   );
 }
@@ -1456,7 +1476,7 @@ function pageMisiones(main) {
   const extras = GAMES.filter(function (g) { return !g.core && !g.mov; });
   main.append(
     h('h1', {}, 'Mapa de misiones'),
-    h('p', {}, 'Puedes empezar por la que quieras. Cuando superes las 8 misiones principales se abrirá la consulta.'),
+    h('p', {}, 'Puedes empezar por la que quieras. Cuando superes las 8 misiones principales, estarás a punto para La gran consulta.'),
     bar,
     h('p', { class: 'legend' }, total + ' de ' + MAX_STARS + ' estrellas'),
     albumNode(),
@@ -1495,7 +1515,6 @@ function pageMisiones(main) {
         h('span', { class: 'done' }, 'Rellenar')))
     ]),
     h('p', { class: 'row', style: 'margin-top:26px' },
-      h('a', { class: 'btn' + (open ? '' : ' alt'), href: '#/consulta' }, (open ? '🏥 Abrir la consulta' : '🔒 La consulta (se abre al superar las 8 misiones)')),
       h('a', { class: 'btn green', href: '#/diploma' }, '🏅 Mi diploma'),
       total || progress.unlocked ? h('button', { class: 'btn alt', type: 'button', onclick: resetProgress }, '🗑️ Borrar mi progreso') : null)
   );
@@ -1580,11 +1599,11 @@ function renderGame(id) {
           prev === 0 ? h('p', { class: 'sticker-new pop' }, '🎉 ¡Nueva pegatina para tu álbum: ' + g.icon + ' ' + g.title + '!')
             : (stars > prev ? h('p', { class: 'sticker-new pop' }, '⭐ ¡Has mejorado tu récord!') : null),
           extra && typeof extra !== 'string' ? h('div', { class: 'extra' }, extra) : null,
-          openNow ? h('p', { class: 'unlock' }, '🔓 ¡Has superado las 8 misiones! La consulta de la Doctora Juguetes ya está abierta.') : null,
+          openNow ? h('p', { class: 'unlock' }, '🎉 ¡Has superado las 8 misiones! Ya tienes todo para La gran consulta.') : null,
           h('div', { class: 'row', style: 'justify-content:center' },
             h('button', { class: 'btn alt', type: 'button', onclick: function () { launch(); } }, '↻ Repetir'),
             openNow
-              ? h('a', { class: 'btn', href: '#/consulta' }, '🏥 Ir a la consulta')
+              ? h('a', { class: 'btn', href: '#/final' }, '🏥 La gran consulta')
               : (nextGame ? h('a', { class: 'btn', href: '#/juego/' + nextGame.id }, 'Siguiente misión ▶') : h('a', { class: 'btn', href: '#/misiones' }, 'Mapa de misiones')),
             h('a', { class: 'btn alt', href: '#/misiones' }, 'Mapa'))
         ));
@@ -1611,7 +1630,7 @@ function renderGame(id) {
     h('h2', {}, 'Cómo se juega'),
     h('p', {}, g.how),
     h('div', { class: 'row' },
-      LEARN[g.id] ? h('button', { class: 'btn', type: 'button', onclick: function () { learnViewer(stage, LEARN[g.id], launch); } }, '📖 Aprende primero ▶') : null,
+      LEARN[g.id] ? h('button', { class: 'btn', type: 'button', onclick: function () { learnViewer(stage, LEARN[g.id], launch); } }, '📖 Repasa lo aprendido ▶') : null,
       h('button', { class: LEARN[g.id] ? 'btn alt' : 'btn', type: 'button', onclick: launch }, LEARN[g.id] ? 'Ya lo sé, ¡a jugar!' : '¡Jugar! ▶'))
   ));
 }
@@ -1804,7 +1823,7 @@ function pageHoja(main, which) {
   };
   if (which === 'seguimiento') {
     const filas = CORE.map(function (g) { return [g.title].concat(NIVELES.map(function () { return caja; })).concat(['']); })
-      .concat(['Reto final: abrimos nuestra consulta saludable', 'Práctica de primeros auxilios', 'Mural final'].map(function (t) { return [t].concat(NIVELES.map(function () { return caja; })).concat(['']); }));
+      .concat(['Práctica de primeros auxilios', 'Actividad final: La gran consulta'].map(function (t) { return [t].concat(NIVELES.map(function () { return caja; })).concat(['']); }));
     main.append(volver, h('div', { class: 'hoja-page' },
       h('h1', {}, 'Hoja de seguimiento individual'),
       cabecera(['Alumno o alumna', 'Fecha']),
@@ -1818,10 +1837,11 @@ function pageHoja(main, which) {
       ['Explica las consecuencias', 'Explica con sus palabras cómo afectan al cuerpo o al ánimo.', 'Explica alguna consecuencia, pero poco concreta.', 'No explica las consecuencias.'],
       ['Propone recomendaciones saludables', 'Propone al menos tres consejos realistas y fáciles de cumplir.', 'Propone uno o dos consejos, o poco concretos.', 'No propone consejos o no son adecuados.'],
       ['Propone medidas de prevención o actuación', 'Indica qué hacer cada día para evitar el problema o cómo actuar si hay un accidente.', 'Indica alguna medida, pero incompleta.', 'No indica medidas.'],
+      ['Hace el cartel', 'El cartel es claro, tiene dibujos y muestra los tres consejos.', 'El cartel se entiende a medias o le falta algún consejo.', 'El cartel no se entiende.'],
       ['Exposición y trabajo en equipo', 'Explican con claridad a la clase y todas las personas participan.', 'Explican con ayuda o participan solo algunas.', 'Les cuesta explicar o no colaboran.']
     ];
     main.append(volver, h('div', { class: 'hoja-page' },
-      h('h1', {}, 'Rúbrica del reto final'),
+      h('h1', {}, 'Rúbrica de la actividad final'),
       cabecera(['Grupo', 'Caso trabajado']),
       hojaTabla(['Criterio'].concat(NIVELES), R),
       h('p', { class: 'hint' }, 'Señala el nivel de cada criterio. El objetivo es valorar la identificación de hábitos y las recomendaciones, no hacer diagnósticos médicos.')));
@@ -1847,6 +1867,8 @@ function enlace(url, texto) { return h('a', { href: url, target: '_blank', rel: 
 function pageFuentes(main) {
   main.append(h('div', { class: 'prose' },
     h('h1', {}, 'Fuentes y referencias'),
+    h('h2', {}, '🖨️ Para imprimir (para el profe)'),
+    listaImprimibles(),
     h('h2', {}, 'Normativa y currículo'),
     h('ul', {},
       h('li', {}, enlace('https://bocyl.jcyl.es/eli/es-cl/d/2022/09/29/38/', 'Decreto 38/2022, de 29 de septiembre, por el que se establece la ordenación y el currículo de la Educación Primaria en Castilla y León')),
@@ -2105,18 +2127,20 @@ function pageDocentes(main) {
   const espacio = function (g) {
     return g.id === 3 ? 'Gimnasio o patio' : g.id === 13 ? 'Aula o gimnasio, con el docente' : 'Aula de informática o aula ordinaria con dispositivos';
   };
-  main.append(h('div', { class: 'prose' },
+  main.append(
+    h('div', { class: 'prose' },
     h('h1', {}, 'Guía para docentes'),
+    resumenSesiones(),
     h('div', { class: 'locked-msg' }, h('strong', {}, 'Espacio reservado: '), 'aquí se incorporará la guía didáctica completa del recurso (Práctica 7).'),
     h('h2', {}, 'Resumen del recurso'),
     h('ul', {},
-      h('li', {}, h('strong', {}, 'Curso: '), '4.º de Educación Primaria (8-9 años).'),
+      h('li', {}, h('strong', {}, 'Curso: '), '4.º de Educación Primaria (9-10 años).'),
       h('li', {}, h('strong', {}, 'Áreas: '), 'Ciencias Naturales y Educación Física.'),
       h('li', {}, h('strong', {}, 'Tema: '), 'hábitos saludables.'),
-      h('li', {}, h('strong', {}, 'Figura de referencia: '), 'la Doctora Juguetes, que presenta cada misión y acompaña el reto final.'),
-      h('li', {}, h('strong', {}, 'Reto final: '), '«Abrimos nuestra consulta saludable». Cada grupo trabaja un caso ficticio, completa su ficha de resolución de casos y la expone a la clase.')),
+      h('li', {}, h('strong', {}, 'Figura de referencia: '), 'la Doctora Juguetes, que presenta cada misión y acompaña la actividad final.'),
+      h('li', {}, h('strong', {}, 'Actividad final: '), '«La gran consulta». Cada equipo atiende a un juguete, escribe a mano su receta saludable y representa la consulta.')),
     h('h2', {}, 'Misiones: tiempo, agrupamiento y espacio'),
-    h('p', { class: 'legend' }, 'Tiempos orientativos. Cada misión empieza con tarjetas «Aprende primero» con los contenidos básicos.'),
+    h('p', { class: 'legend' }, 'Tiempos orientativos. Cada misión empieza con tarjetas para repasar lo aprendido.'),
     hojaTabla(['Misión', 'Áreas', 'Agrupamiento', 'Tiempo', 'Espacio', 'Tipo'], GAMES.map(function (g) {
       const tipo = g.id === 3 ? 'Movimiento sin pantalla y preguntas digitales' : g.id === 5 ? 'Digital propia y experimento sin pantalla' : g.id === 13 ? 'Movimiento sin pantalla (simulacro)' : 'Digital, creación propia';
       return [(g.core ? g.id + '. ' : 'Extra: ') + g.title, g.areaTxt, g.group, g.time, espacio(g), tipo];
@@ -2124,7 +2148,7 @@ function pageDocentes(main) {
     h('h2', {}, 'Hojas para imprimir'),
     h('ul', {},
       h('li', {}, h('a', { href: '#/hojas/seguimiento' }, 'Hoja de seguimiento individual')),
-      h('li', {}, h('a', { href: '#/hojas/rubrica' }, 'Rúbrica del reto final')),
+      h('li', {}, h('a', { href: '#/hojas/rubrica' }, 'Rúbrica de la actividad final')),
       h('li', {}, h('a', { href: '#/autoevaluacion' }, 'Autoevaluación del alumnado (se rellena en pantalla o se imprime)')),
       h('li', {}, h('a', { href: '#/hojas/coevaluacion' }, 'Coevaluación de la exposición'))),
     h('p', {}, 'La web no envía ni almacena los resultados del alumnado: las estrellas se guardan solo en el navegador de cada dispositivo. Por eso se recomienda usar la hoja de seguimiento.'),
@@ -2135,13 +2159,6 @@ function pageDocentes(main) {
       h('li', {}, 'En los juegos de clasificar no hace falta arrastrar: se toca la tarjeta y después la zona. También se puede usar el teclado con Tab e Intro.'),
       h('li', {}, 'Las tarjetas y los casos hablan de personajes y juguetes, no de los hábitos de ningún niño o niña concreto.'),
       h('li', {}, 'En el circuito, cada estación se puede adaptar a las posibilidades de cada persona.')),
-    h('h2', {}, 'Modo docente'),
-    h('p', {}, 'Para revisar la consulta sin tener que superar antes las 8 misiones, puedes abrirla directamente.'),
-    h('p', { class: 'row' },
-      progress.unlocked
-        ? h('span', { class: 'chip cn' }, '🔓 La consulta está abierta')
-        : h('button', { class: 'btn alt', type: 'button', onclick: function () { progress.unlocked = true; saveProgress(); route(); } }, '🔓 Abrir la consulta (modo docente)'),
-      h('a', { class: 'btn', href: '#/consulta' }, 'Ir a la consulta')),
     h('h2', {}, 'Fuentes y créditos'),
     h('p', {}, h('a', { href: '#/fuentes' }, 'Ver todas las referencias, enlaces y créditos'), '.')
   ));
@@ -2165,11 +2182,11 @@ function pageDiploma(main) {
       h('p', {}, 'Has superado las 8 misiones y sabes qué necesita tu cuerpo para estar sano.'),
       h('p', {}, h('strong', {}, total + ' de ' + MAX_STARS + ' estrellas'), ' ⭐'),
       h('p', {}, 'Escribe tu nombre aquí: ______________________'),
-      h('p', {}, '¡Ahora toca abrir la consulta!')
+      h('p', {}, '¡Ahora toca La gran consulta!')
     ),
     h('p', { class: 'row no-print', style: 'margin-top:20px' },
       h('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir'),
-      h('a', { class: 'btn alt', href: '#/consulta' }, 'Ir a la consulta'),
+      h('a', { class: 'btn alt', href: '#/final' }, 'La gran consulta'),
       h('a', { class: 'btn alt', href: '#/autoevaluacion' }, '📝 Mi autoevaluación'))
   );
 }
@@ -2193,13 +2210,14 @@ function route() {
   else {
     main.replaceChildren();
     if (page === 'misiones') pageMisiones(main);
-    else if (page === 'consulta') pageConsulta(main, arg);
+    else if (page === 'consulta') pageFinal(main);
     else if (page === 'circuito') pageCircuito(main);
     else if (page === 'docentes') pageDocentes(main);
     else if (page === 'hojas') pageHoja(main, arg);
     else if (page === 'fuentes') pageFuentes(main);
     else if (page === 'mural' || page === 'final') pageFinal(main);
     else if (page === 'encuesta') pageEncuesta(main, arg);
+    else if (page === 'imprimir') pageImprimir(main, arg);
     else if (page === 'autoevaluacion') pageAutoevaluacion(main);
     else if (page === 'clases') pageClases(main, arg);
     else if (page === 'inicial') pageInicial(main);

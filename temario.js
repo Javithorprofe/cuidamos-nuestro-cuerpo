@@ -6,11 +6,12 @@
    ===================================================================== */
 
 const FUENTES_TEMARIO = {
+  salud: ['https://www.who.int/es/about/governance/constitution', 'Organización Mundial de la Salud: qué es la salud'],
   decreto: ['https://www.educa.jcyl.es/es/informacion/sistema-educativo/educacion-primaria/educacion-primaria-ordenacion-curriculo.ficheros/1644986-Decreto%2038_2022%2Cde%2029%20de%20septiembre.pdf', 'Decreto 38/2022, currículo de Primaria de Castilla y León'],
   aesan: ['https://www.aesan.gob.es/AECOSAN/web/noticias_y_actualizaciones/noticias/2022/recomendaciones_dieteticas.htm', 'AESAN (2022): recomendaciones de alimentación saludable'],
   oms: ['https://www.who.int/mediacentre/factsheets/fs385/es/', 'Organización Mundial de la Salud: actividad física'],
   sueno: ['https://www.healthychildren.org/Spanish/healthy-living/sleep/Paginas/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx', 'Academia Americana de Pediatría: cuántas horas hay que dormir'],
-  pantallas: ['https://aeped.es/sites/default/files/20241205_ndp_aep_actualizacion_plan_digital_familiar_def.pdf', 'Asociación Española de Pediatría (2024): pantallas'],
+  pantallas: ['https://plandigitalfamiliar.aeped.es/', 'Asociación Española de Pediatría: Plan Digital Familiar'],
   manos: ['https://paho.org/sites/default/files/Como-limpiarse-y-lavarse-las-manos.pdf', 'OPS/OMS: cómo lavarse las manos'],
   dientes: ['https://aepap.org/wp-content/uploads/2024/02/PSI-Promocion-de-la-salud-bucodental.pdf', 'Asociación Española de Pediatría de Atención Primaria: salud de la boca'],
   cruzroja: ['https://www.cruzroja.es/prevencion/descargas/hogar/Folletoaccidentes2015_Castellano.pdf', 'Cruz Roja Española: prevención de accidentes y primeros auxilios']
@@ -18,224 +19,133 @@ const FUENTES_TEMARIO = {
 
 const TEMAS = [
   {
-    e: '🩺', c: '#e4dcff', t: '¿Qué es estar sano?', sub: 'La salud del cuerpo, de las emociones y con los demás.', tiempo: '45 minutos',
-    aprender: ['Que estar sano es mucho más que no estar enfermo.', 'Qué es un hábito.', 'Qué hábitos nos ayudan cada día.'],
+    e: '🩺', c: '#e4dcff', t: '¿Qué es estar sano?', sub: 'La salud del cuerpo, de las emociones y con los demás.', tiempo: "Sesión 1 · 45 minutos: 30 de clase + 15 de juego", juego: 1,
+    aprender: ['Que estar sano es mucho más que no estar enfermo.', 'Las tres partes de la salud y cómo se influyen.', 'Cómo se forma un hábito y cuáles podemos elegir.'],
     partes: [
-      { h: 'Estar sano es sentirse bien', p: ['Estar sano no es solo no tener fiebre ni tos. Es sentirse bien de tres maneras.'],
-        l: ['El cuerpo: tienes energía, descansas bien y puedes jugar.', 'Las emociones: sabes lo que sientes y pides ayuda cuando la necesitas.', 'Los demás: te llevas bien con la gente y tienes con quien jugar y hablar.'] },
-      { h: '¿Qué es un hábito?', p: ['Un hábito es algo que haces tantas veces que ya te sale casi sin pensar. Por ejemplo, lavarte los dientes antes de dormir.', 'Los hábitos saludables cuidan tu salud. Los hábitos poco saludables, si se repiten mucho, pueden hacer que te encuentres peor.'] },
-      { h: 'Los hábitos que más nos cuidan', p: [],
-        l: ['Comer de forma variada y beber agua.', 'Moverse y jugar todos los días.', 'Dormir lo suficiente.', 'Lavarse las manos, los dientes y el cuerpo.', 'Contar lo que sentimos.', 'Pasar ratos al aire libre y con otras personas.'] },
-      { h: 'Se aprende poco a poco', p: ['Nadie lo hace todo perfecto. Lo importante es ir mejorando. Cada cuerpo es distinto y todos merecen respeto.'] }
+      { h: 'Estar sano no es solo no estar enfermo', p: ['La Organización Mundial de la Salud explica que la salud es un estado de bienestar físico, mental y social, y no solo no tener enfermedades. Es decir, para estar sano tienen que ir bien tres partes.'],
+        img: ['salud.svg', 'El triángulo de la salud: el cuerpo, las emociones y los demás, unidos en el centro por la salud.'],
+        l: ['Salud física (el cuerpo): tenéis energía, crecéis, descansáis bien y podéis moveros.', 'Salud mental (las emociones): sabéis lo que sentís, podéis calmaros y pedís ayuda cuando la necesitáis.', 'Salud social (los demás): os lleváis bien con la gente, os sentís parte del grupo y tenéis con quien jugar y hablar.'] },
+      { h: 'Las tres partes van unidas', p: ['Lo que le pasa a una parte afecta a las otras. Fijaos en esta cadena: Leo se acuesta muy tarde → por la mañana está cansado → se enfada por cualquier cosa → discute con sus amigos. Ha empezado en el cuerpo y ha llegado a las emociones y a los demás.', 'Y al revés también: cuando estáis preocupados puede doler la tripa o costar dormirse.'] },
+      { h: '¿Cómo se forma un hábito?', p: ['Un hábito es algo que hacéis tantas veces que os sale casi sin pensar. Muchos hábitos siguen tres pasos: una señal que os avisa, lo que hacéis y algo bueno que conseguís.'],
+        img: ['habito.svg', 'El círculo del hábito. Señal: termino de cenar. Acción: me lavo los dientes. Premio: boca limpia. Y vuelve a empezar.'],
+        l: ['Hábitos saludables: cuidan vuestra salud.', 'Hábitos poco saludables: si se repiten mucho, pueden hacer que os encontréis peor.', 'Cómo cambiar un hábito: ayuda cambiar la señal. Si el móvil no está en el dormitorio, es más fácil dormirse.'] },
+      { h: 'Lo que podemos elegir y lo que no', p: ['Hay cosas de vuestra salud que no elegís, como tener una alergia o necesitar gafas. Otras sí dependen en parte de lo que hacéis cada día: qué coméis, cuánto os movéis, cuándo dormís o cómo tratáis a los demás.', 'Una persona con una enfermedad o una discapacidad también puede tener hábitos muy saludables y sentirse bien.'] },
+      { h: 'Mejor prevenir', p: ['Prevenir es cuidarse antes de que aparezca el problema: lavarse las manos, vacunarse, usar casco en la bici o ir a las revisiones del médico y del dentista.', 'Nadie lo hace todo perfecto. Lo importante es ir mejorando. Cada cuerpo es distinto y todos merecen respeto.'] }
     ],
-    palabras: [['Salud', 'sentirse bien con el cuerpo, con las emociones y con los demás.'], ['Hábito', 'algo que hacemos muchas veces y se vuelve costumbre.'], ['Prevenir', 'hacer algo antes para que no pase un problema.']],
-    hablar: ['¿Qué haces tú cada día para cuidarte?', '¿Qué hábito te cuesta más? ¿Qué podría ayudarte?'],
-    docente: { explicar: ['Empiece preguntando «¿cómo sabes que estás sano?» y apunte las respuestas en tres columnas: cuerpo, emociones y los demás.', 'Ponga el ejemplo de los dientes para explicar qué es un hábito y pida que cada persona diga uno suyo.'], error: 'Creer que estar sano es solo no estar enfermo.', cuidado: 'Hable de los hábitos de personajes inventados. No señale los hábitos ni el cuerpo de ningún niño o niña.' },
-    misiones: [1], fuentes: ['decreto']
+    palabras: [['Salud', 'bienestar físico, mental y social, no solo no estar enfermo.'], ['Bienestar', 'sentirse a gusto y bien.'], ['Hábito', 'algo que hacemos muchas veces y se vuelve costumbre.'], ['Prevenir', 'hacer algo antes para que no pase un problema.']],
+    hablar: ['Sara no tiene fiebre ni tos, pero duerme poco y en el recreo siempre está sola. ¿Diríais que está sana? ¿Por qué?', '¿Qué hábito os gustaría cambiar? ¿Qué señal podríais poner para recordarlo?'],
+    docente: { explicar: ['Empiece preguntando «¿cómo sabes que estás sano?» y ordene las respuestas en tres columnas: cuerpo, emociones y los demás.'], error: 'estar sano no es solo no estar enfermo.', cuidado: 'Hable con personajes inventados. No señale los hábitos, el cuerpo ni la salud de ningún niño o niña.' },
+    misiones: [1], fuentes: ['salud', 'decreto']
   },
   {
-    e: '🥗', c: '#d6f5df', t: 'Comemos para crecer', sub: 'Una alimentación variada y equilibrada.', tiempo: 'Dos sesiones de 45 minutos',
-    aprender: ['Para qué sirve comer.', 'Qué alimentos hay que tomar más y cuáles menos.', 'La diferencia entre alimentos naturales, procesados y ultraprocesados.'],
+    e: '🥗', c: '#d6f5df', t: 'Comemos para crecer', sub: 'Una alimentación variada y equilibrada.', tiempo: "Sesión 2 · 45 minutos: 30 de clase + 15 de juego", juego: 2,
+    aprender: ["Qué nutrientes hay en la comida y para qué sirven.", "Cómo montar un plato equilibrado.", "Cómo leer una etiqueta para descubrir el azúcar escondido."],
     partes: [
-      { h: 'La comida es tu combustible', p: ['Comer te da energía para jugar y pensar, ayuda a tu cuerpo a crecer y lo protege de enfermedades. No hay un solo alimento que tenga todo lo que necesitas. Por eso hay que comer variado.'] },
-      { h: 'Los grupos de alimentos', p: [],
-        l: ['Verduras y frutas: tienen vitaminas. Todos los días, y de muchos colores.', 'Pan, arroz, pasta y patatas: dan energía. Mejor si son integrales.', 'Legumbres (lentejas, garbanzos, alubias): ayudan a crecer. Al menos cuatro veces a la semana.', 'Pescado, huevos y carne: ayudan a crecer y a formar los músculos. Mejor más pescado y menos carne roja y embutidos.', 'Leche, yogur y queso: ayudan a tener huesos y dientes fuertes.', 'Aceite de oliva y frutos secos: en poca cantidad. Los frutos secos enteros, solo si un adulto te dice que puedes.'] },
-      { h: 'El plato equilibrado', p: ['Imagina tu plato partido en trozos. La mitad es para verduras y frutas. Un cuarto, para arroz, pasta, patata o pan. El otro cuarto, para legumbres, pescado, huevo o carne. Y para beber, agua.'] },
-      { h: 'El agua, la mejor bebida', p: ['Bebe agua en las comidas, en el recreo y cuando hagas deporte. Los refrescos y los zumos de brik tienen mucho azúcar. La fruta entera es mejor que el zumo.'] },
-      { h: 'Natural, procesado y ultraprocesado', p: [],
-        l: ['Natural: casi como sale de la naturaleza. Una manzana, un huevo, unas lentejas.', 'Procesado: se le ha hecho algo sencillo para cocinarlo o conservarlo. El pan, el queso, los garbanzos de bote.', 'Ultraprocesado: hecho en una fábrica con muchos ingredientes, a menudo con mucho azúcar, sal o grasa. Bollería, chuches, refrescos. Solo de vez en cuando.'] },
-      { h: 'Leemos la etiqueta', p: ['La etiqueta dice qué lleva un alimento. Los ingredientes se escriben en orden: el primero es el que más hay. Si lo primero es azúcar, ya sabes que lleva mucha.'] },
-      { h: 'En nuestra tierra', p: ['En Castilla y León hay legumbres, pan, verduras de la huerta y fruta. Comprar alimentos cercanos y de temporada es bueno para ti y para el planeta.'] }
+      {"h": "La comida es vuestro combustible", "p": ["Comer os da energía para jugar y pensar, ayuda a vuestro cuerpo a crecer y lo protege de enfermedades. Los alimentos llevan dentro unas sustancias que se llaman nutrientes, y cada uno tiene su trabajo."], "l": ["Hidratos de carbono: dan energía. Están en el pan, el arroz, la pasta y la fruta.", "Proteínas: construyen y reparan el cuerpo. Están en las legumbres, el huevo, el pescado, la carne y la leche.", "Grasas: guardan energía. Las mejores son las del aceite de oliva, el pescado y los frutos secos.", "Vitaminas y minerales: ayudan a que todo funcione y a defenderse. Abundan en frutas y verduras. El calcio de la leche fortalece huesos y dientes."]},
+      {"h": "Los grupos de alimentos", "p": ["Ningún alimento tiene todo lo que necesitáis. Por eso hay que comer variado."], "l": ["Verduras y frutas: todos los días, y de muchos colores.", "Pan, arroz, pasta y patatas: mejor si son integrales.", "Legumbres: lentejas, garbanzos o alubias, al menos cuatro veces a la semana.", "Pescado, huevos y carne: mejor más pescado y menos carne roja y embutidos.", "Lácteos: leche, yogur y queso.", "Aceite de oliva y frutos secos: en poca cantidad. Los frutos secos enteros, solo si un adulto os dice que podéis."]},
+      {"h": "El plato equilibrado", "p": ["Sirve para la comida y la cena: la mitad de verduras y frutas, un cuarto de cereales o patata y un cuarto de proteínas. Y para beber, agua."], "img": ["plato.svg", "El plato equilibrado: la mitad verduras y frutas, un cuarto pan, arroz, pasta o patata, un cuarto legumbres, pescado, huevo o carne, y agua para beber."]},
+      {"h": "Empezar bien el día", "p": ["Después de toda la noche, el cuerpo necesita recargar energía. Un buen desayuno o almuerzo puede juntar una fruta, un cereal (como pan) y un lácteo u otro alimento con proteínas. El agua es la mejor bebida: los refrescos y los zumos de brik tienen mucho azúcar, y la fruta entera es mejor que el zumo."]},
+      {"h": "Natural, procesado y ultraprocesado", "p": [], "l": ["Natural: casi como sale de la naturaleza. Una manzana, un huevo, unas lentejas.", "Procesado: se le ha hecho algo sencillo para cocinarlo o conservarlo. El pan, el queso, los garbanzos de bote.", "Ultraprocesado: hecho en una fábrica con muchos ingredientes, a menudo con mucho azúcar, sal o grasa. Bollería, chuches, refrescos. Solo de vez en cuando."]},
+      {"h": "Sed detectives de etiquetas", "p": ["Los ingredientes se escriben en orden: el primero es el que más hay. El azúcar a veces se esconde con otros nombres, como jarabe de glucosa, dextrosa o sacarosa."]},
+      {"h": "Comer cuidando el planeta", "p": ["En Castilla y León hay legumbres, pan, verduras de la huerta y fruta. Los alimentos cercanos y de temporada viajan menos y contaminan menos. No tirar comida también es cuidar el planeta."]}
     ],
-    palabras: [['Variada', 'con muchos alimentos distintos.'], ['Equilibrada', 'con la cantidad adecuada de cada grupo.'], ['Ingrediente', 'cada una de las cosas que lleva un alimento.'], ['De temporada', 'que se recoge en esa época del año.']],
-    hablar: ['¿Qué fruta o verdura no has probado y te gustaría probar?', '¿Qué almuerzo saludable podríamos llevar mañana?'],
-    docente: { explicar: ['Dibuje un plato grande en la pizarra y vayan colocando entre todos alimentos en cada parte.', 'Traiga envases vacíos y limpios y busquen en parejas cuál es el primer ingrediente.'], error: 'Dividir los alimentos en «buenos» y «malos». Es mejor hablar de «cada día» y «de vez en cuando».', cuidado: 'Revise las alergias antes de traer alimentos o envases. No haga comentarios sobre el peso ni sobre lo que come cada familia.' },
+    palabras: [["Nutriente", "sustancia de los alimentos que el cuerpo aprovecha."], ["Equilibrada", "con la cantidad adecuada de cada grupo."], ["Ingrediente", "cada una de las cosas que lleva un alimento."], ["De temporada", "que se recoge en esa época del año."]],
+    hablar: ["Un paquete dice «con vitaminas», pero su primer ingrediente es azúcar. ¿Lo compraríais para cada día? ¿Por qué?", "Diseñad entre todos un almuerzo para mañana con al menos dos grupos de alimentos."],
+    docente: { explicar: ['Dibuje un plato grande en la pizarra y vayan colocando entre todos alimentos en cada parte.', 'Traiga envases vacíos y limpios y busquen en parejas cuál es el primer ingrediente.'], error: 'no hay alimentos «buenos» y «malos», sino de «cada día» y «de vez en cuando».', cuidado: 'Revise las alergias antes de traer alimentos o envases. No haga comentarios sobre el peso ni sobre lo que come cada familia.' },
     misiones: [2], fuentes: ['decreto', 'aesan']
   },
   {
-    e: '⚽', c: '#ffe0c2', t: 'Nos movemos', sub: 'Actividad física, calentamiento y buena postura.', tiempo: '45 minutos y una sesión de Educación Física',
-    aprender: ['Por qué es bueno moverse.', 'Cuánto tiempo hay que moverse cada día.', 'Cómo calentar y cómo cuidar la espalda.'],
+    e: '⚽', c: '#ffe0c2', t: 'Nos movemos', sub: 'Actividad física, calentamiento y buena postura.', tiempo: "Sesión 3 · 45 minutos: 10 de clase + 25 de circuito + 10 de juego", juego: 10,
+    aprender: ["Qué le pasa al corazón y a los pulmones cuando os movéis.", "Cuánto y cómo conviene moverse.", "Cómo calentar y cómo cuidar la espalda."],
     partes: [
-      { h: 'Tu cuerpo está hecho para moverse', p: ['Cuando te mueves, tu corazón se hace más fuerte, tus músculos y huesos crecen sanos, duermes mejor y te sientes más contento o contenta.', 'Si pasamos casi todo el día sentados, nos cansamos antes y el cuerpo se debilita.'] },
-      { h: 'Una hora cada día', p: ['A tu edad conviene moverse al menos 60 minutos al día. Se pueden sumar a ratos: ir andando al cole, jugar en el recreo, bailar, montar en bici.', 'Además, tres días a la semana conviene hacer cosas que fortalezcan músculos y huesos: saltar, trepar o correr.'] },
-      { h: 'Antes, durante y después', p: [],
-        l: ['Antes: calentamiento. Mueve cuello, brazos y piernas y trota suave unos minutos.', 'Durante: ve a tu ritmo, bebe agua y para si algo te duele.', 'Después: vuelta a la calma. Camina, respira hondo, estira y lávate.'] },
-      { h: 'Cuida tu postura', p: [],
-        l: ['Al sentarte: espalda apoyada en el respaldo y pies en el suelo.', 'La mochila: colgada de los dos hombros, pegada a la espalda y solo con lo necesario.', 'Para coger algo del suelo: dobla las rodillas.', 'Con pantallas o al leer: descansa y levántate cada rato.'] },
-      { h: 'Todos los cuerpos pueden jugar', p: ['Cada persona corre, salta y juega a su manera. Lo importante es participar, respetar y pasarlo bien. Ganar no es lo más importante.'] }
+      {"h": "Vuestro cuerpo está hecho para moverse", "p": ["Al moveros, los músculos necesitan más energía y más oxígeno. Por eso respiráis más rápido y el corazón late más deprisa: está llevando sangre con oxígeno a todo el cuerpo.", "El corazón también es un músculo: cuanto más se entrena, más fuerte está."], "img": ["corazon.svg", "Sentado, el corazón late tranquilo. Corriendo, late deprisa."]},
+      {"h": "Haced de científicos", "p": ["Poned dos dedos en la muñeca o en el cuello y contad los latidos durante 15 segundos. Saltad un minuto y contad otra vez. ¿Cuánto ha cambiado? ¿Cuánto tarda en volver a la calma?"]},
+      {"h": "Una hora cada día", "p": ["A vuestra edad conviene moverse al menos 60 minutos al día. Se pueden sumar a ratos: ir andando al cole, jugar en el recreo, bailar o montar en bici.", "Además, tres días a la semana conviene fortalecer músculos y huesos: saltar, trepar o correr. Moverse también ayuda a dormir mejor y a estar de mejor humor."]},
+      {"h": "Antes, durante y después", "p": [], "l": ["Antes: calentamiento. Moved cuello, brazos y piernas y trotad suave: los músculos fríos se lesionan antes.", "Durante: id a vuestro ritmo, bebed agua y parad si algo os duele. Si podéis hablar pero no cantar, vais a buen ritmo.", "Después: vuelta a la calma. Caminad, respirad hondo, estirad y lavaos."]},
+      {"h": "Cuidad vuestra postura", "p": [], "l": ["Al sentaros: espalda apoyada en el respaldo y pies en el suelo.", "La mochila: colgada de los dos hombros, pegada a la espalda y solo con lo necesario.", "Para coger algo del suelo: doblad las rodillas.", "Con pantallas o al leer: levantaos cada rato."]},
+      {"h": "Todos los cuerpos pueden jugar", "p": ["Cada persona corre, salta y juega a su manera. Lo importante es participar, respetar y pasarlo bien. Ganar no es lo más importante."]}
     ],
-    palabras: [['Calentamiento', 'ejercicios suaves para preparar el cuerpo.'], ['Postura', 'la forma de colocar el cuerpo.'], ['Sedentario', 'que pasa mucho tiempo sentado y se mueve poco.']],
-    hablar: ['¿Qué forma de moverte te gusta más?', '¿Cómo podemos hacer que nadie se quede fuera de un juego?'],
-    docente: { explicar: ['Pida que se pongan la mano en el pecho antes y después de saltar un minuto, y que expliquen qué ha cambiado.', 'Sumen en la pizarra los ratos de movimiento de un día inventado hasta llegar a 60 minutos.'], error: 'Pensar que solo cuenta hacer un deporte de equipo.', cuidado: 'Adapte los ejercicios a cada alumno y alumna. Nadie debe quedar en evidencia por correr menos.' },
+    palabras: [["Pulso", "los golpecitos que se notan cada vez que late el corazón."], ["Calentamiento", "ejercicios suaves para preparar el cuerpo."], ["Postura", "la forma de colocar el cuerpo."], ["Sedentario", "que pasa mucho tiempo sentado y se mueve poco."]],
+    hablar: ["¿Por qué creéis que respiramos más rápido al correr?", "¿Cómo podemos hacer que nadie se quede fuera de un juego?"],
+    docente: { explicar: ['Pida que se pongan la mano en el pecho antes y después de saltar un minuto, y que expliquen qué ha cambiado.', 'Sumen en la pizarra los ratos de movimiento de un día inventado hasta llegar a 60 minutos.'], error: 'para moverse no hace falta hacer un deporte de equipo: cuenta andar, jugar o bailar.', cuidado: 'Adapte los ejercicios a cada alumno y alumna. Nadie debe quedar en evidencia por correr menos.' },
     misiones: [3, 10], fuentes: ['decreto', 'oms']
   },
   {
-    e: '😴', c: '#d9f0ff', t: 'Descansar y usar bien las pantallas', sub: 'El sueño y el bienestar digital.', tiempo: '45 minutos',
-    aprender: ['Por qué necesitamos dormir.', 'Cómo preparar una buena noche.', 'Cómo usar las pantallas sin que nos hagan daño.'],
+    e: '😴', c: '#d9f0ff', t: 'Descansar y usar bien las pantallas', sub: 'El sueño y el bienestar digital.', tiempo: "Sesión 4 · 45 minutos: 30 de clase + 15 de juego", juego: 4,
+    aprender: ["Qué hace el cerebro mientras dormís.", "Cómo preparar una buena noche.", "Cómo usar las pantallas y protegeros en internet."],
     partes: [
-      { h: '¿Qué pasa mientras duermes?', p: ['Tu cuerpo descansa, crece y se repara. Tu cerebro ordena y guarda lo que has aprendido durante el día.', 'Si duermes poco, te cuesta atender, estás de peor humor y te cansas antes.'] },
-      { h: '¿Cuánto hay que dormir?', p: ['A tu edad, entre 9 y 12 horas cada noche. Si te levantas a las 8, conviene dormirte hacia las 9 o las 10 de la noche como muy tarde.'] },
-      { h: 'Una buena rutina de noche', p: [],
-        l: ['Acostarte y levantarte a horas parecidas.', 'Cenar algo ligero, un rato antes de dormir.', 'Apagar las pantallas una hora antes.', 'Cepillarte los dientes y leer un poco.', 'Dormir con la habitación oscura y tranquila.'] },
-      { h: 'Las pantallas, con medida', p: ['Las pantallas sirven para aprender y divertirse, pero si pasamos mucho tiempo con ellas nos movemos menos y dormimos peor. A tu edad, para jugar o ver vídeos, mejor menos de una hora al día, y acordado con tu familia.'] },
-      { h: 'Seguros en internet', p: [],
-        l: ['No des tu nombre completo, tu dirección ni tus fotos a desconocidos.', 'Si algo te asusta o te da vergüenza, cuéntalo a un adulto. No es culpa tuya.', 'Si alguien se burla de ti o de otra persona por internet, no sigas el juego y avisa. Eso se llama ciberacoso.'] }
+      {"h": "¿Qué pasa mientras duermes?", "p": ["Dormir no es apagarse. Durante la noche pasáis varias veces por distintos tipos de sueño."], "l": ["Sueño ligero: estáis empezando a dormir y os despertáis con facilidad.", "Sueño profundo: el cuerpo descansa, se repara y crece.", "Sueño REM: soñáis mucho y el cerebro ordena y guarda lo aprendido."]},
+      {"h": "¿Cuánto hay que dormir?", "p": ["A vuestra edad, entre 9 y 12 horas cada noche. Haced la cuenta: si os levantáis a las 8, para dormir 10 horas tenéis que estar dormidos a las 10 de la noche.", "Si dormís poco, os cuesta atender, estáis de peor humor y os ponéis enfermos con más facilidad."]},
+      {"h": "Una buena rutina de noche", "p": ["El cerebro tiene un reloj. Cuando oscurece fabrica melatonina, una sustancia que da sueño. La luz de las pantallas le hace creer que todavía es de día."], "img": ["noche.svg", "Camino hacia el sueño: apagar pantallas, cena ligera, cepillar los dientes y dormir de 9 a 12 horas."], "l": ["Mismo horario: acostaros y levantaros a horas parecidas.", "Pantallas fuera: apagarlas una hora antes.", "Buena habitación: oscura, tranquila y sin móvil cerca."]},
+      {"h": "Las pantallas, con medida", "p": ["Las pantallas sirven para aprender y divertirse, pero muchas apps y juegos están pensados para que cueste dejarlos. A vuestra edad, para jugar o ver vídeos, mejor menos de una hora al día, y acordado con vuestra familia."]},
+      {"h": "Seguros en internet", "p": [], "l": ["Datos privados: no deis vuestro nombre completo, vuestra dirección ni vuestras fotos a desconocidos.", "Desconfiad: en internet una persona puede hacerse pasar por quien no es.", "Contadlo: si algo os asusta o os da vergüenza, decídselo a un adulto. No es culpa vuestra.", "Ciberacoso: si alguien se burla de vosotros o de otra persona por internet, no sigáis el juego y avisad."]}
     ],
-    palabras: [['Descanso', 'tiempo para que el cuerpo recupere fuerzas.'], ['Rutina', 'cosas que hacemos siempre en el mismo orden.'], ['Ciberacoso', 'molestar o burlarse de alguien muchas veces usando el móvil o internet.']],
-    hablar: ['¿Qué te ayuda a ti a dormirte?', '¿Qué podemos hacer en un rato libre sin pantalla?'],
-    docente: { explicar: ['Hagan entre todos el reloj de la tarde de Mateo, el personaje de la misión 4, y decidan a qué hora apaga las pantallas.', 'Pida ideas para un «bote de planes sin pantalla» para la clase.'], error: 'Creer que se puede recuperar todo el sueño durmiendo mucho el fin de semana.', cuidado: 'No todas las casas son iguales: algunos niños comparten habitación o tienen horarios distintos. Proponga lo que cada uno sí puede cambiar.' },
+    palabras: [["Melatonina", "sustancia que fabrica el cuerpo y que ayuda a dormir."], ["Rutina", "cosas que hacemos siempre en el mismo orden."], ["Ciberacoso", "molestar o burlarse de alguien muchas veces usando el móvil o internet."]],
+    hablar: ["¿Por qué creéis que cuesta tanto dejar un videojuego? ¿Qué truco os ayuda a parar?", "Mateo ve vídeos en la cama y por la mañana no puede con su alma. ¿Qué dos cambios le proponéis?"],
+    docente: { explicar: ['Hagan entre todos el reloj de la tarde de Mateo, el personaje de la misión 4, y decidan a qué hora apaga las pantallas.', 'Pida ideas para un «bote de planes sin pantalla» para la clase.'], error: 'el sueño perdido no se recupera del todo durmiendo mucho el fin de semana.', cuidado: 'No todas las casas son iguales: algunos niños comparten habitación o tienen horarios distintos. Proponga lo que cada uno sí puede cambiar.' },
     misiones: [4, 9], fuentes: ['decreto', 'sueno', 'pantallas']
   },
   {
-    e: '🧼', c: '#cdf3ee', t: 'La higiene nos protege', sub: 'Gérmenes, manos, dientes y aseo.', tiempo: '45 minutos',
-    aprender: ['Qué son los gérmenes y cómo se contagian.', 'Cómo y cuándo lavarse las manos.', 'Cómo cuidar los dientes y el cuerpo.'],
+    e: '🧼', c: '#cdf3ee', t: 'La higiene nos protege', sub: 'Gérmenes, manos, dientes y aseo.', tiempo: "Sesión 5 · 45 minutos: 25 de clase + 20 de juego", juego: 5,
+    aprender: ["En qué se diferencian las bacterias y los virus.", "Cómo se contagia una enfermedad y cómo cortar la cadena.", "Cómo cuidar manos, dientes y cuerpo."],
     partes: [
-      { h: '¿Qué son los gérmenes?', p: ['Son seres tan pequeños que no se ven sin microscopio, como las bacterias y los virus. Muchas bacterias nos ayudan, pero algunos gérmenes nos ponen enfermos.', 'Viajan en las manos, en las gotitas que salen al toser o estornudar y en las cosas que tocamos.'] },
-      { h: '¿Cuándo me lavo las manos?', p: [],
-        l: ['Antes de comer o de tocar comida.', 'Después de ir al baño.', 'Después de jugar en el patio o tocar animales.', 'Después de sonarte, toser o estornudar.', 'Antes y después de tocar una herida.'] },
-      { h: '¿Cómo me las lavo?', p: ['Moja las manos y pon jabón. Frota al menos 20 segundos: las palmas, el dorso, entre los dedos, los pulgares y las uñas. Aclara y sécalas bien.'] },
-      { h: 'Frena los gérmenes', p: [],
-        l: ['Tose y estornuda en el codo.', 'Usa pañuelos de papel y tíralos.', 'No compartas vasos, botellas ni cepillos.', 'Si estás malo o mala, quédate en casa y descansa.'] },
-      { h: 'Los dientes', p: ['Cepíllalos al menos dos veces al día, sobre todo antes de dormir, durante dos minutos y con una pasta con flúor del tamaño de un guisante. Los dulces y refrescos favorecen las caries. Es bueno ir al dentista a revisión.'] },
-      { h: 'El aseo del cuerpo', p: ['Dúchate a menudo y siempre que hayas sudado mucho. Cámbiate de ropa después de hacer deporte y ponte ropa interior y calcetines limpios cada día.'] }
+      {"h": "¿Qué son los gérmenes?", "p": ["Son seres tan pequeños que no se ven sin microscopio."], "l": ["Bacterias: muchas nos ayudan, por ejemplo a hacer la digestión o a fabricar el yogur. Algunas nos enferman.", "Virus: son todavía más pequeños y necesitan meterse dentro de un ser vivo para multiplicarse. Causan el resfriado o la gripe."]},
+      {"h": "La cadena del contagio", "p": ["Los gérmenes viajan en las manos, en las gotitas que salen al toser o estornudar y en las cosas que tocamos. Si rompéis un eslabón de la cadena, no llegan a otra persona."], "img": ["contagio.svg", "Alguien tose, los gérmenes pasan a manos y objetos y llegan a otra persona. El jabón rompe la cadena."]},
+      {"h": "Vuestras defensas", "p": ["El cuerpo tiene un ejército para protegeros: el sistema inmunitario. Las vacunas le enseñan a reconocer a algunos gérmenes antes de que ataquen.", "Los antibióticos son medicinas contra bacterias, no contra virus. Solo se toman si los manda el médico."]},
+      {"h": "¿Cuándo y cómo me lavo las manos?", "p": ["Moja las manos y pon jabón. Frota al menos 20 segundos: las palmas, el dorso, entre los dedos, los pulgares y las uñas. Aclara y sécalas bien."], "l": ["La comida: antes de comer o de tocarla.", "El baño: siempre al salir.", "El juego: después del patio o de tocar animales.", "Tos y mocos: después de sonaros, toser o estornudar.", "Las heridas: antes y después de tocarlas."]},
+      {"h": "Frena los gérmenes", "p": [], "l": ["El codo: tosed y estornudad en él.", "Pañuelos: usadlos de papel y tiradlos.", "Cada uno lo suyo: no compartáis vasos, botellas ni cepillos.", "Aire limpio: ventilad la clase y la habitación.", "En casa: si estáis malos o malas, quedaos y descansad."]},
+      {"h": "Los dientes", "p": ["Las bacterias de la boca se comen el azúcar y fabrican ácidos que hacen agujeros: las caries. Cepillaos al menos dos veces al día, sobre todo antes de dormir, durante dos minutos y con pasta con flúor del tamaño de un guisante. Y visitad al dentista."]},
+      {"h": "El aseo del cuerpo", "p": ["Dúchate a menudo y siempre que hayas sudado mucho. Cámbiate de ropa después de hacer deporte y ponte ropa interior y calcetines limpios cada día."]}
     ],
-    palabras: [['Germen', 'ser diminuto que puede causar una enfermedad.'], ['Contagio', 'paso de una enfermedad de una persona a otra.'], ['Caries', 'un agujero en el diente.']],
-    hablar: ['¿En qué momentos del día se nos olvida lavarnos las manos?', '¿Por qué toser en el codo y no en la mano?'],
-    docente: { explicar: ['Haga el experimento de los gérmenes de purpurina de la misión 5: se dan la mano y ven hasta dónde llega.', 'Practiquen el lavado cantando una canción de unos 20 segundos.'], error: 'Pensar que todos los gérmenes son malos o que basta con mojarse las manos.', cuidado: 'Compruebe alergias o piel sensible antes de usar purpurina o jabón.' },
+    palabras: [["Germen", "ser diminuto que puede causar una enfermedad."], ["Contagio", "paso de una enfermedad de una persona a otra."], ["Sistema inmunitario", "las defensas del cuerpo."], ["Caries", "un agujero en el diente."]],
+    hablar: ["¿Por qué los antibióticos no curan un resfriado?", "Haced el recorrido de un germen desde un estornudo hasta vuestra boca. ¿Dónde podéis cortarlo?"],
+    docente: { explicar: ['Haga el experimento de los gérmenes de purpurina de la misión 5: se dan la mano y ven hasta dónde llega.', 'Practiquen el lavado cantando una canción de unos 20 segundos.'], error: 'no todos los gérmenes son malos, y para quitarlos no basta con mojarse las manos.', cuidado: 'Compruebe alergias o piel sensible antes de usar purpurina o jabón.' },
     misiones: [5], fuentes: ['decreto', 'manos', 'dientes']
   },
   {
-    e: '😊', c: '#ffdbe8', t: 'Mis emociones y los demás', sub: 'Reconocer, nombrar y manejar lo que sentimos.', tiempo: '45 minutos',
-    aprender: ['A poner nombre a lo que sentimos.', 'Qué hacer cuando una emoción es muy fuerte.', 'A respetar lo que sienten otras personas.'],
+    e: '😊', c: '#ffdbe8', t: 'Mis emociones y los demás', sub: 'Reconocer, nombrar y manejar lo que sentimos.', tiempo: "Sesión 6 · 45 minutos: 30 de clase + 15 de juego", juego: 6,
+    aprender: ["A poner nombre a las emociones y medir su fuerza.", "Cómo calmaros y decir lo que os pasa sin hacer daño.", "A entender y respetar lo que sienten otras personas."],
     partes: [
-      { h: '¿Qué es una emoción?', p: ['Es lo que sientes cuando te pasa algo. A veces el cuerpo avisa: el corazón va rápido, la cara se pone roja o te duele la tripa.'] },
-      { h: 'Algunas emociones', p: [],
-        l: ['Alegría: cuando pasa algo que te gusta.', 'Tristeza: cuando pierdes algo o echas de menos a alguien.', 'Miedo: cuando algo te parece peligroso.', 'Enfado: cuando algo te parece injusto o no sale como querías.', 'Sorpresa: cuando pasa algo que no esperabas.', 'Vergüenza, celos u orgullo: otras que vas conociendo al crecer.'] },
-      { h: 'Todas las emociones valen', p: ['No hay emociones prohibidas. Sentir enfado está bien; pegar o insultar, no. Podemos elegir qué hacemos con lo que sentimos.'] },
-      { h: 'El semáforo de la calma', p: [],
-        l: ['Rojo: me paro.', 'Amarillo: respiro hondo tres veces y pienso qué siento.', 'Verde: lo cuento o busco una solución.'] },
-      { h: 'Cuidar a los demás', p: ['Dos personas pueden sentir cosas distintas ante lo mismo. Escucha, no te rías de lo que sienten y pregunta «¿quieres que te ayude?». Todos somos diferentes y todos merecemos jugar y estar a gusto.', 'Si alguien está triste muchos días o le tratan mal, hay que contárselo a un adulto de confianza. Pedir ayuda es de valientes.'] }
+      {"h": "¿Qué es una emoción?", "p": ["Es lo que sentís cuando os pasa algo. El cuerpo avisa: el corazón va rápido, la cara se pone roja o duele la tripa. Si aprendéis a notar el aviso, podéis parar a tiempo."]},
+      {"h": "Algunas emociones", "p": [], "l": ["Alegría: cuando pasa algo que os gusta.", "Tristeza: cuando perdéis algo o echáis de menos a alguien.", "Miedo: cuando algo os parece peligroso.", "Enfado: cuando algo os parece injusto o no sale como queríais.", "Sorpresa: cuando pasa algo que no esperabais.", "Y muchas más: vergüenza, celos, frustración u orgullo, que vais conociendo al crecer."]},
+      {"h": "El termómetro de las emociones", "p": ["Una emoción puede ser floja o muy fuerte. Ponedle un número del 1 al 5: no es lo mismo estar un poco molesto (1) que estar furioso (5). Cuanto más alto el número, más necesitáis parar antes de actuar."]},
+      {"h": "Sentir y hacer no es lo mismo", "p": ["No hay emociones prohibidas. Sentir enfado está bien; pegar o insultar, no. Podéis elegir qué hacéis con lo que sentís."], "img": ["semaforo.svg", "El semáforo de la calma. Rojo: me paro. Amarillo: respiro y pienso. Verde: lo cuento o busco una solución."]},
+      {"h": "Decirlo sin atacar", "p": ["Probad con un «mensaje yo»: «Me siento… cuando… y me gustaría…». Por ejemplo: «Me siento triste cuando no me elegís y me gustaría jugar con vosotros»."]},
+      {"h": "Cuidar a los demás", "p": ["Dos personas pueden sentir cosas distintas ante lo mismo. Empatía es intentar ponerse en su lugar: escuchad, no os riais y preguntad «¿quieres que te ayude?».", "Si alguien está triste muchos días o le tratan mal, hay que contárselo a un adulto de confianza. Pedir ayuda es de valientes y avisar no es chivarse."]}
     ],
-    palabras: [['Emoción', 'lo que sentimos ante algo que pasa.'], ['Empatía', 'intentar entender cómo se siente otra persona.'], ['Confianza', 'saber que alguien te va a escuchar y ayudar.']],
-    hablar: ['¿En qué parte del cuerpo notas los nervios?', '¿A quién puedes pedir ayuda en el cole y en casa?'],
-    docente: { explicar: ['Represente con la cara una emoción y que la clase la adivine; después, que digan una situación en la que se siente.', 'Practiquen juntos las tres respiraciones del semáforo.'], error: 'Hablar de emociones «malas». Es mejor decir que algunas son desagradables, pero todas sirven.', cuidado: 'Nadie está obligado a contar algo personal. Si aparece una situación preocupante, trátela en privado y siga el protocolo del centro.' },
+    palabras: [["Emoción", "lo que sentimos ante algo que pasa."], ["Empatía", "intentar entender cómo se siente otra persona."], ["Frustración", "lo que sentimos cuando algo no nos sale."], ["Confianza", "saber que alguien te va a escuchar y ayudar."]],
+    hablar: ["A Nora le han roto sin querer su dibujo y está en un 4. ¿Qué puede hacer? ¿Y quien lo ha roto?", "Convertid «¡Eres un pesado!» en un «mensaje yo»."],
+    docente: { explicar: ['Represente con la cara una emoción y que la clase la adivine; después, que digan una situación en la que se siente.', 'Practiquen juntos las tres respiraciones del semáforo.'], error: 'no hay emociones «malas»: algunas son desagradables, pero todas sirven.', cuidado: 'Nadie está obligado a contar algo personal. Si aparece una situación preocupante, trátela en privado y siga el protocolo del centro.' },
     misiones: [6], fuentes: ['decreto']
   },
   {
-    e: '⛑️', c: '#ffd9d6', t: 'Prevenir accidentes y primeros auxilios', sub: 'Qué hacer si alguien se hace daño.', tiempo: 'Dos sesiones de 45 minutos',
-    aprender: ['A evitar accidentes.', 'El método PAS y cuándo llamar al 112.', 'Qué hacer ante pequeñas heridas y golpes, siempre con un adulto.'],
+    e: '⛑️', c: '#ffd9d6', t: 'Prevenir accidentes y primeros auxilios', sub: 'Qué hacer si alguien se hace daño.', tiempo: "Sesión 7 · 45 minutos: 30 de clase + 15 de juego", juego: 7,
+    aprender: ["A descubrir peligros antes de que pase algo.", "El método PAS y cómo hablar con el 112.", "Qué hacer ante heridas y golpes, siempre con un adulto."],
     partes: [
-      { h: 'Mejor prevenir', p: [],
-        l: ['Calienta antes de hacer deporte.', 'Átate los cordones y no corras por las escaleras.', 'No toques enchufes, fuego, cuchillos ni medicinas.', 'Usa casco en la bici y cruza por el paso de peatones.'] },
-      { h: 'El método PAS', p: [],
-        l: ['Proteger: mira que no haya peligro para ti ni para la persona herida.', 'Avisar: llama a un adulto. Si no hay ninguno y es grave, llama al 112.', 'Socorrer: acompaña y tranquiliza. No muevas a la persona.'] },
-      { h: 'Cómo llamar al 112', p: ['Es el teléfono de emergencias. Es gratis. Se usa solo cuando hay una emergencia de verdad. Di quién eres, dónde estás y qué ha pasado. Contesta lo que te pregunten y no cuelgues hasta que te lo digan.'] },
-      { h: 'Pequeños accidentes (avisa siempre a un adulto)', p: [],
-        l: ['Rasguño o herida pequeña: el adulto la lava con agua y jabón y la tapa con una gasa.', 'Golpe o chichón: frío envuelto en un paño, unos diez minutos.', 'Sangre por la nariz: siéntate, inclina la cabeza un poco hacia delante y aprieta la parte blanda de la nariz unos diez minutos. La cabeza hacia atrás, no.', 'Quemadura pequeña: agua fresca del grifo durante 10 o 15 minutos. Sin hielo, sin pasta de dientes y sin cremas.', 'Torcedura de tobillo: no apoyes el pie y ponte frío envuelto.'] },
-      { h: 'Esto es urgente: 112', p: [],
-        l: ['Alguien no contesta o no se mueve.', 'No puede respirar.', 'Sangra mucho y no para.', 'Se ha dado un golpe fuerte en la cabeza y está mareado, con sueño o vomita.'] }
+      {"h": "Mejor prevenir", "p": ["La mayoría de los accidentes se pueden evitar si miramos antes."], "l": ["Calentamiento: hacedlo antes del deporte.", "Cordones y escaleras: ataos los cordones y no corráis al subir o bajar.", "Peligros de casa: no toquéis enchufes, fuego, cuchillos, productos de limpieza ni medicinas.", "En la calle: usad casco en la bici y cruzad por el paso de peatones."]},
+      {"h": "El método PAS", "p": ["Siempre en este orden: si no os protegéis primero, puede haber dos personas heridas."], "img": ["pas.svg", "Método PAS: Proteger, Avisar y Socorrer. El 112 es solo para emergencias de verdad."], "l": ["Proteger: mirad que no haya peligro para vosotros ni para la persona herida.", "Avisar: llamad a un adulto. Si no hay ninguno y es grave, llamad al 112.", "Socorrer: acompañad y tranquilizad. No mováis a la persona."]},
+      {"h": "Cómo llamar al 112", "p": ["Es el teléfono de emergencias, es gratis y funciona en toda Europa. Contad estas cuatro cosas y no colguéis hasta que os lo digan."], "l": ["Quién sois: decid vuestros nombres.", "Dónde estáis: calle, número, piso o algo que se vea cerca.", "Qué ha pasado: contadlo en pocas palabras.", "Cómo está la persona: si habla, si respira, si sangra."]},
+      {"h": "Pequeños accidentes (avisad siempre a un adulto)", "p": [], "l": ["Rasguño o herida pequeña: el adulto la lava con agua y jabón, para quitar gérmenes, y la tapa con una gasa.", "Golpe o chichón: frío envuelto en un paño, unos diez minutos. El frío reduce la hinchazón.", "Sangre por la nariz: sentaos, inclinad la cabeza un poco hacia delante y apretad la parte blanda de la nariz unos diez minutos. La cabeza hacia atrás, no.", "Quemadura pequeña: agua fresca del grifo durante 10 o 15 minutos, para que el calor deje de dañar la piel. Sin hielo, sin pasta de dientes y sin cremas.", "Torcedura de tobillo: no apoyéis el pie y poned frío envuelto."]},
+      {"h": "Esto es urgente: 112", "p": [], "l": ["No responde: alguien no contesta o no se mueve.", "No respira: no puede coger aire.", "Mucha sangre: sangra mucho y no para.", "Golpe en la cabeza: fuerte, y está mareado, con sueño o vomita."]}
     ],
     video: 'iAO4rMhWKKA',
-    palabras: [['Emergencia', 'una situación peligrosa que necesita ayuda enseguida.'], ['Primeros auxilios', 'la primera ayuda que se da a una persona antes de que llegue el médico.'], ['PAS', 'Proteger, Avisar y Socorrer.']],
-    hablar: ['¿Qué peligros hay en el patio y cómo los evitamos?', '¿Qué le dirías al 112 si tu abuelo se cae en casa?'],
-    docente: { explicar: ['Representen una llamada al 112 en parejas con un teléfono de juguete. Nunca con uno real.', 'Practiquen los simulacros de la misión 13: una persona se hace la herida, otra ayuda y otra observa.'], error: 'Echar la cabeza hacia atrás cuando sangra la nariz, o ponerse pasta de dientes en una quemadura.', cuidado: 'Deje claro que el alumnado avisa y acompaña; las curas las hace un adulto. En el currículo de Castilla y León los primeros auxilios se amplían en cursos superiores, así que aquí se trabaja lo básico.' },
+    palabras: [["Emergencia", "una situación peligrosa que necesita ayuda enseguida."], ["Primeros auxilios", "la primera ayuda que se da a una persona antes de que llegue el médico."], ["PAS", "Proteger, Avisar y Socorrer."]],
+    hablar: ["¿Por qué «proteger» va antes que «avisar»?", "Vuestro abuelo se cae en casa y no puede levantarse. ¿Qué le diríais al 112, paso a paso?"],
+    docente: { explicar: ['Representen una llamada al 112 en parejas con un teléfono de juguete. Nunca con uno real.', 'Practiquen los simulacros de la misión 13: una persona se hace la herida, otra ayuda y otra observa.'], error: 'si sangra la nariz, la cabeza no va hacia atrás; y en una quemadura no se pone pasta de dientes.', cuidado: 'Deje claro que el alumnado avisa y acompaña; las curas las hace un adulto. En el currículo de Castilla y León los primeros auxilios se amplían en cursos superiores, así que aquí se trabaja lo básico.' },
     misiones: [7, 13], fuentes: ['decreto', 'cruzroja']
   }
 ];
 
-/* ---------- Guion del profe: un bocadillo antes de cada parte ----------
-   Cada paso es [minutos, tipo, texto]. Tipos: E = explica, P = pregunta, H = haced.
-   «sesion2» es la parte (contando desde 0) donde empieza la segunda sesión. */
-const TIPOS_GUION = { E: ['🗣️', 'Explica'], P: ['❓', 'Pregunta'], H: ['✋', 'Haced'] };
-
-const GUION = [
-  { material: 'Pizarra y tizas.',
-    inicio: [4, 'P', 'Pregunte: «¿Cómo sabes que estás sano?». Deje que respondan varias personas sin corregir todavía.'],
-    pasos: [
-      [10, 'E', 'Haga tres columnas en la pizarra: cuerpo, emociones y los demás. Coloquen en ellas las respuestas que han dado.'],
-      [8, 'E', 'Explique qué es un hábito con el ejemplo de los dientes. Pida que cada persona piense uno suyo.'],
-      [10, 'H', 'En parejas, eligen dos hábitos de la lista y los representan con gestos. El resto los adivina.'],
-      [5, 'P', 'Pregunte: «¿Todo el mundo tiene que hacerlo perfecto?». Cierre con la idea de mejorar poco a poco.']
-    ],
-    hablar: [8, 'Hagan una ronda con las dos preguntas. Quien no quiera contestar puede pasar.'] },
-  { material: 'Un plato dibujado en grande, recortes de alimentos y envases vacíos y limpios.',
-    inicio: [4, 'P', 'Pregunte: «¿Para qué comemos?». Apunte las ideas en la pizarra.'],
-    pasos: [
-      [6, 'E', 'Compare el cuerpo con un coche que necesita combustible. Insista en la palabra «variado».'],
-      [18, 'H', 'Reparta un grupo de alimentos a cada equipo. Cada uno explica a la clase para qué sirve el suyo.'],
-      [12, 'H', 'Dibuje un plato grande en la pizarra y vayan colocando los recortes entre todos.'],
-      [5, 'P', 'Pregunte qué han bebido hoy. Explique por qué el agua es la mejor opción, sin regañar a nadie.'],
-      [15, 'E', 'Enseñe una manzana, un trozo de pan y un envase de bollería. Que digan cuál es cada tipo.'],
-      [15, 'H', 'En parejas, buscan el primer ingrediente en los envases y lo comparten.'],
-      [5, 'E', 'Nombren juntos alimentos de Castilla y León que conozcan.']
-    ],
-    sesion2: 4,
-    hablar: [10, 'Preparen entre toda la clase un almuerzo saludable para mañana.'] },
-  { material: 'Un espacio libre en el aula, el patio o el gimnasio.',
-    inicio: [3, 'H', 'Que se pongan la mano en el pecho, salten un minuto y vuelvan a ponerla.'],
-    pasos: [
-      [8, 'P', 'Pregunte: «¿Qué ha cambiado?». Con sus respuestas, explique qué le pasa al corazón y a los músculos.'],
-      [10, 'H', 'Sumen en la pizarra los ratos de movimiento de un día inventado hasta llegar a 60 minutos.'],
-      [10, 'H', 'Hagan juntos un calentamiento corto y una vuelta a la calma, nombrando cada momento.'],
-      [7, 'H', 'Un voluntario muestra cómo se sienta y cómo lleva la mochila. La clase propone mejoras.'],
-      [3, 'E', 'Explique que cada persona juega a su manera y que participar es lo importante.']
-    ],
-    hablar: [4, 'Recojan ideas para que nadie se quede fuera de los juegos del recreo.'] },
-  { material: 'Un reloj dibujado en la pizarra y papelitos para el bote de planes.',
-    inicio: [3, 'P', 'Pregunte: «¿Cómo te sientes el día que has dormido poco?».'],
-    pasos: [
-      [7, 'E', 'Cuente que el cerebro, por la noche, ordena lo aprendido como quien ordena una mochila.'],
-      [6, 'H', 'Cuenten con los dedos las horas desde que se acuestan hasta que se levantan, con un ejemplo inventado.'],
-      [8, 'H', 'Preparen en el reloj la tarde de Mateo, el personaje de la misión 4, y decidan cuándo apaga las pantallas.'],
-      [8, 'H', 'Cada persona escribe un plan sin pantalla y lo mete en el bote de la clase.'],
-      [7, 'E', 'Explique las tres normas despacio. Repita que pedir ayuda a un adulto nunca es chivarse.']
-    ],
-    hablar: [6, 'Saquen dos papelitos del bote y coméntenlos.'] },
-  { material: 'Purpurina, jabón, agua y toallas de papel.',
-    inicio: [3, 'P', 'Pregunte: «¿Hay algo en tus manos que no puedas ver?».'],
-    pasos: [
-      [7, 'H', 'Experimento de la purpurina: una persona se la pone, saluda a otra y miran hasta dónde llega.'],
-      [6, 'P', 'Pregunte en qué momentos del día hay que lavarse las manos y apúntenlos.'],
-      [10, 'H', 'Practiquen los pasos del lavado cantando una canción de unos 20 segundos.'],
-      [5, 'H', 'Ensayen todos a la vez cómo se tose en el codo.'],
-      [6, 'E', 'Muestre con un cepillo cómo se limpian los dientes por todos los lados.'],
-      [3, 'P', 'Pregunte qué hacen con la ropa después de Educación Física.']
-    ],
-    hablar: [5, 'Elijan entre todos un cartel recordatorio para colocar junto al lavabo.'] },
-  { material: 'Tarjetas con caras de emociones o su propia expresión.',
-    inicio: [3, 'H', 'Ponga una cara de sorpresa y que la clase adivine qué siente.'],
-    pasos: [
-      [6, 'P', 'Pregunte: «¿Dónde notas los nervios?». Señalen la tripa, el pecho o la cara.'],
-      [12, 'H', 'Cada pareja saca una emoción, la representa y cuenta una situación inventada.'],
-      [6, 'E', 'Separe lo que se siente de lo que se hace: enfadarse vale, pegar no.'],
-      [8, 'H', 'Practiquen juntos el semáforo con tres respiraciones lentas.'],
-      [5, 'E', 'Recuerde a quién pueden acudir en el cole, con nombres concretos.']
-    ],
-    hablar: [5, 'Hagan una ronda corta. Nadie está obligado a contar algo personal.'] },
-  { material: 'Teléfono de juguete, gasas, un paño y dispositivo para el vídeo.',
-    inicio: [5, 'P', 'Pregunte: «¿Alguna vez has visto a alguien hacerse daño? ¿Qué hizo la persona mayor?».'],
-    pasos: [
-      [15, 'H', 'Hagan una lista de peligros del aula y del patio y cómo evitar cada uno.'],
-      [15, 'H', 'Escriba P, A y S en la pizarra. En grupos, representan un tropiezo siguiendo los tres pasos.'],
-      [10, 'H', 'En parejas, ensayan la llamada con el teléfono de juguete. Nunca con uno real.'],
-      [18, 'H', 'Represente cada accidente pequeño y practiquen cómo avisar y acompañar. Las curas las hace un adulto.'],
-      [10, 'P', 'Lea situaciones inventadas y que levanten la mano si hay que llamar al 112.']
-    ],
-    sesion2: 3,
-    video: [10, 'E', 'Ponga el vídeo y párelo para preguntar qué harían antes de ver la solución.'],
-    hablar: [7, 'Comenten las dos preguntas y repasen en voz alta qué significa PAS.'] }
+/* ---------- Nota del profe: una sola al principio de cada tema ---------- */
+const MATERIAL_AULA = [
+  'Pizarra y tizas.',
+  'Un plato dibujado en grande, recortes de alimentos y envases vacíos y limpios.',
+  'Un espacio libre, el material del circuito (aros, conos, cinta y pelotas) y los dispositivos para el juego.',
+  'Un reloj dibujado en la pizarra y papelitos para el bote de planes.',
+  'Purpurina, jabón, agua y toallas de papel.',
+  'Tarjetas con caras de emociones o su propia expresión.',
+  'Teléfono de juguete, gasas, un paño y dispositivo para el vídeo.'
 ];
-
-/* Pone a cada paso su tramo de minutos («min 4–10»), empezando de cero en la segunda sesión */
-function tramosGuion(g) {
-  let reloj = 0;
-  const tramo = function (dur) { const a = reloj; reloj += dur; return 'min ' + a + '–' + reloj; };
-  const r = { inicio: tramo(g.inicio[0]), pasos: [] };
-  g.pasos.forEach(function (p, i) { if (i === g.sesion2) reloj = 0; r.pasos.push(tramo(p[0])); });
-  if (g.video) r.video = tramo(g.video[0]);
-  r.hablar = tramo(g.hablar[0]);
-  return r;
-}
 
 /* ---------- Páginas ---------- */
 function pageClases(main, arg) {
@@ -294,23 +204,68 @@ function bocadillo(etiquetas, contenido, clase) {
   return nota;
 }
 
-function bocadilloPaso(numero, tramo, paso) {
-  const tipo = TIPOS_GUION[paso[1]];
-  return bocadillo(['Paso ' + numero, '⏱️ ' + tramo, tipo[0] + ' ' + tipo[1]], h('p', {}, paso[2]));
-}
-
 function imprimirTema(conNotas) {
   document.body.classList.toggle('sin-profe', !conNotas);
   window.addEventListener('afterprint', function () { document.body.classList.remove('sin-profe'); }, { once: true });
   window.print();
 }
 
+function notaTema(n) {
+  const t = TEMAS[n - 1];
+  const dato = function (titulo, texto) { return h('p', {}, h('strong', {}, titulo + ': '), texto); };
+  const soluciones = MATERIAL[n - 1].filter(function (b) { return b.soluciones; });
+  return bocadillo(['⏱️ ' + t.tiempo], [
+    dato('Idea clave', t.docente.error.charAt(0).toUpperCase() + t.docente.error.slice(1)),
+    dato('Una forma de trabajarlo', t.docente.explicar.join(' ')),
+    dato('A tener en cuenta', t.docente.cuidado),
+    dato('Material', MATERIAL_AULA[n - 1]),
+    soluciones.map(function (b) { return dato('Soluciones', b.soluciones); }),
+    lineaImprimir(imprimiblesTema(n)),
+    h('p', {}, h('strong', {}, 'Fuentes: '), t.fuentes.map(function (k, i) { return [i ? ' · ' : '', enlace(FUENTES_TEMARIO[k][0], FUENTES_TEMARIO[k][1])]; }))
+  ]);
+}
+
+/* Un icono por apartado y otro por cada punto de su lista */
+const ICONOS = [
+  [['🩺', ['🏃', '😊', '🤝']], ['🔗'], ['🔁', ['👍', '👎', '🔔']], ['⚖️'], ['🛡️']],
+  [['🔋', ['⚡', '🧱', '🛢️', '✨']], ['🥗', ['🥦', '🍞', '🫘', '🐟', '🥛', '🫒']], ['🍽️'], ['🌅'], ['🏷️', ['🍎', '🍞', '🍩']], ['🔎'], ['🌍']],
+  [['🤸'], ['🔬'], ['⏰'], ['🚦', ['🔥', '💧', '🌬️']], ['🧍', ['🪑', '🎒', '🦵', '📱']], ['⚽']],
+  [['😴', ['🌙', '💤', '💭']], ['🛏️'], ['🌜', ['⏰', '📵', '🌑']], ['📱'], ['🔒', ['🙈', '🎭', '🗣️', '🛑']]],
+  [['🦠', ['🧫', '🤒']], ['🔗'], ['🛡️'], ['🧼', ['🍎', '🚽', '⚽', '🤧', '🩹']], ['✋', ['💪', '🧻', '🥤', '🪟', '🏠']], ['🦷'], ['🚿']],
+  [['💛'], ['🎭', ['😀', '😢', '😨', '😠', '😮', '😳']], ['🌡️'], ['🚦'], ['💬'], ['🤝']],
+  [['👀', ['🏃', '👟', '🔌', '⛑️']], ['🆘', ['🛡️', '📣', '🫂']], ['📞', ['🙋', '📍', '❗', '🩺']], ['🩹', ['🧼', '🧊', '👃', '🚿', '🦶']], ['🚨', ['😶', '😮‍💨', '🩸', '🤕', '☠️']]]
+];
+
+function teselas(items, iconos) {
+  return h('ul', { class: 'teselas' }, items.map(function (x, k) {
+    const m = /^([^:.]{1,60}):\s+(.*)$/.exec(x);
+    return h('li', {}, h('span', { class: 'mini', 'aria-hidden': 'true' }, (iconos && iconos[k]) || '✅'),
+      h('span', {}, m ? [h('strong', {}, m[1] + ': '), m[2]] : x));
+  }));
+}
+
+function bloqueTema(s, n, i) {
+  const ic = ICONOS[n - 1][i] || ['⭐'];
+  return h('section', { class: 'bloque c' + (i % 4) + (!s.l && i % 2 ? ' lado' : '') },
+    h('h2', {}, h('span', { class: 'ico', 'aria-hidden': 'true' }, ic[0]), h('span', {}, s.h)),
+    s.p.map(function (x) { return h('p', {}, x); }),
+    s.img ? h('img', { class: 'dibujo', src: 'img/' + s.img[0], alt: s.img[1], width: '800', height: '440' }) : null,
+    s.l ? teselas(s.l, ic[1]) : null,
+    s.img && s.img[0] === 'plato.svg' ? MATERIAL[1].filter(function (b) { return b.c && enElDibujo(2, b); }).map(function (b) { return [h('h3', {}, b.h), fichasNode(b.c)]; }) : null);
+}
+
+/* Cada clase de teoría termina con su minijuego en el ordenador */
+function juegoFinal(t) {
+  const juego = GAMES.find(function (x) { return x.id === t.juego; });
+  return h('section', { class: 'card juego-final no-print' },
+    h('h2', {}, '🎮 Para terminar: ¡al ordenador!'),
+    h('p', {}, 'Ahora toca el juego «' + juego.title + '».'),
+    h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/juego/' + t.juego }, '▶ Jugar')));
+}
+
 function pageTema(main, n) {
   const t = TEMAS[n - 1];
-  const g = GUION[n - 1];
-  const tr = tramosGuion(g);
   const lista = function (items) { return h('ul', {}, items.map(function (x) { return h('li', {}, x); })); };
-  let paso = 1;
   main.append(
     botonNotas(),
     h('div', { class: 'toolbar no-print' },
@@ -320,39 +275,15 @@ function pageTema(main, n) {
     h('article', { class: 'prose tema' },
       h('p', { class: 'legend' }, 'Tema ' + n + ' de ' + TEMAS.length),
       h('h1', {}, t.e + ' ' + t.t),
-      bocadillo(['Antes de empezar', '⏱️ ' + t.tiempo], [
-        h('p', {}, h('strong', {}, 'Cómo seguir la clase: '), 'los bocadillos naranjas son solo para usted y van en orden. Antes de proyectar, pulse «Ocultar notas del profe» (abajo a la derecha); con «Ver» abre solo la que necesite. Cada uno dice el paso, el minuto y qué toca: 🗣️ explicar, ❓ preguntar o ✋ hacer una actividad. Todo lo que pide el guion está más abajo, en «Material de la clase». El resto es lo que lee el alumnado.'),
-        h('p', {}, h('strong', {}, 'Material: '), g.material)
-      ]),
-      bocadillo(['⚠️ Ojo'], [
-        h('p', {}, h('strong', {}, 'Error frecuente: '), t.docente.error),
-        h('p', {}, h('strong', {}, 'A tener en cuenta: '), t.docente.cuidado)
-      ], 'ojo'),
+      notaTema(n),
       h('div', { class: 'card' }, h('strong', {}, '🎯 Hoy vamos a aprender'), lista(t.aprender)),
-      bocadilloPaso(paso++, tr.inicio, g.inicio),
-      t.partes.map(function (s, i) {
-        return [
-          i === g.sesion2 ? h('p', { class: 'profe-sesion profe' + (notasOcultas() ? ' min' : '') }, '📅 Aquí empieza la segunda sesión') : null,
-          bocadilloPaso(paso++, tr.pasos[i], g.pasos[i]),
-          h('section', {}, h('h2', {}, s.h),
-            s.p.map(function (x) { return h('p', {}, x); }),
-            s.l ? lista(s.l) : null)
-        ];
-      }),
-      t.video ? [bocadilloPaso(paso++, tr.video, g.video),
-        h('section', { class: 'no-print' }, h('h2', {}, 'Vídeo'), videoNode(t.video, 'Primeros auxilios para niños'))] : null,
+      t.partes.map(function (s, i) { return bloqueTema(s, n, i); }),
+      t.video ? h('section', { class: 'no-print' }, h('h2', {}, 'Vídeo'), videoNode(t.video, 'Primeros auxilios para niños')) : null,
       materialNode(n),
-      h('h2', {}, 'Palabras nuevas'),
-      h('dl', { class: 'palabras' }, t.palabras.map(function (p) { return [h('dt', {}, p[0]), h('dd', {}, p[1])]; })),
-      bocadilloPaso(paso++, tr.hablar, [g.hablar[0], 'P', g.hablar[1]]),
-      h('h2', {}, '💬 Hablamos en clase'),
-      lista(t.hablar),
-      h('p', { class: 'row no-print' }, t.misiones.map(function (id) {
-        const juego = GAMES.find(function (x) { return x.id === id; });
-        return juego ? h('a', { class: 'btn', href: '#/juego/' + id }, '▶ ' + juego.title) : null;
-      })),
-      bocadillo(['📚 Fuentes del tema'],
-        h('ul', {}, t.fuentes.map(function (k) { return h('li', {}, enlace(FUENTES_TEMARIO[k][0], FUENTES_TEMARIO[k][1])); }))),
+      h('h2', {}, '📖 Palabras nuevas'),
+      h('dl', { class: 'palabras-tarjetas' }, t.palabras.map(function (p, i) { return h('div', { class: 'c' + (i % 4) }, h('dt', {}, p[0]), h('dd', {}, p[1])); })),
+      h('section', { class: 'charla' }, h('h2', {}, '💬 Hablamos en clase'), lista(t.hablar)),
+      juegoFinal(t),
       h('nav', { class: 'row no-print tema-nav', 'aria-label': 'Otros temas' },
         n > 1 ? h('a', { class: 'btn alt', href: '#/clases/' + (n - 1) }, '← Tema anterior') : null,
         n < TEMAS.length ? h('a', { class: 'btn alt', href: '#/clases/' + (n + 1) }, 'Tema siguiente →') : h('a', { class: 'btn alt', href: '#/misiones' }, 'Ir a las misiones →'))));

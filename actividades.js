@@ -13,18 +13,18 @@ const MATERIAL = [
     { h: 'El plato equilibrado', plato: true },
     { h: 'Alimentos para colocar en el plato', c: [['🥦', 'Brócoli'], ['🥕', 'Zanahoria'], ['🍅', 'Tomate'], ['🍎', 'Manzana'], ['🍊', 'Naranja'], ['🍞', 'Pan'], ['🍚', 'Arroz'], ['🍝', 'Pasta'], ['🥔', 'Patata'], ['🫘', 'Lentejas'], ['🐟', 'Pescado'], ['🥚', 'Huevo'], ['🍗', 'Pollo'], ['🥛', 'Leche'], ['🧀', 'Queso'], ['💧', 'Agua']] },
     { h: '¿Natural, procesado o ultraprocesado?', t: [['Natural', 'Procesado', 'Ultraprocesado'], ['Manzana', 'Pan', 'Bollería'], ['Huevo', 'Queso', 'Refresco'], ['Lentejas', 'Garbanzos de bote', 'Chuches']] },
-    { h: 'Etiquetas para investigar (inventadas): ¿cuál es el primer ingrediente?', t: [['Alimento', 'Ingredientes, en orden'], ['Galletas de chocolate', 'Azúcar, harina de trigo, aceite, cacao, sal'], ['Tomate frito', 'Tomate, aceite de oliva, azúcar, sal'], ['Yogur natural', 'Leche, fermentos del yogur'], ['Zumo de brik', 'Agua, azúcar, zumo de naranja']] },
+    { h: '🕵️ Adivinad el primer ingrediente', intro: 'Las etiquetas son inventadas. ¿Qué creéis que hay en más cantidad en cada alimento? Apuntad vuestra apuesta en el cuaderno.', adivina: [['🍪', 'Galletas de chocolate'], ['🍅', 'Tomate frito'], ['🥛', 'Yogur natural'], ['🧃', 'Zumo de brik']], soluciones: 'Galletas de chocolate: azúcar (azúcar, harina de trigo, aceite, cacao, sal). Tomate frito: tomate (tomate, aceite de oliva, azúcar, sal). Yogur natural: leche (leche, fermentos del yogur). Zumo de brik: agua, y después azúcar (agua, azúcar, zumo de naranja).' },
     { h: 'Alimentos de Castilla y León', l: ['Lentejas de La Armuña (Salamanca).', 'Garbanzos de Fuentesaúco (Zamora).', 'Alubias de La Bañeza (León).', 'Manzana reineta del Bierzo (León).', 'Queso zamorano.', 'Pan y verduras de la huerta.'] }
   ],
   [
-    { h: 'El día de Nico: sumamos hasta 60 minutos', t: [['Qué hace Nico', 'Minutos'], ['Va andando al cole', '15'], ['Juega en el recreo', '20'], ['Monta en bici por la tarde', '15'], ['Baila en casa', '10'], ['Total', '60']] },
+    { h: 'El día de Nico: sumamos hasta 60 minutos', t: [['Qué hace Nico', 'Minutos'], ['Va andando al cole', '15'], ['Jugad en el recreo', '20'], ['Monta en bici por la tarde', '15'], ['Baila en casa', '10'], ['Total', '60']] },
     { h: 'Calentamiento (5 minutos)', c: [['👀', 'Mirar despacio a los lados, arriba y abajo'], ['🔄', 'Hombros en círculo'], ['💪', 'Brazos en círculo'], ['🕺', 'Cadera en círculo'], ['🦵', 'Doblar y estirar las rodillas'], ['🦶', 'Girar los tobillos'], ['🏃', 'Trote suave en el sitio']] },
     { h: 'Vuelta a la calma', c: [['🚶', 'Caminar despacio'], ['🌬️', 'Respirar hondo tres veces'], ['🙆', 'Estirar brazos y piernas'], ['💧', 'Beber agua']] },
     { h: 'Revisamos la postura', l: ['¿La espalda toca el respaldo?', '¿Los pies están en el suelo?', '¿La mochila va en los dos hombros?', '¿Llevas solo lo que necesitas?', '¿Doblas las rodillas para coger algo?'] }
   ],
   [
     { h: 'La tarde de Mateo: ¿qué cambiamos?', t: [['Hora', 'Qué hace Mateo'], ['17:30', 'Merienda viendo la tablet'], ['18:00', 'Sigue con la tablet'], ['21:00', 'Cena'], ['21:30', 'Se lleva la tablet a la cama'], ['23:00', 'Deja la tablet'], ['00:00', 'Se duerme'], ['07:30', 'Se levanta muy cansado']] },
-    { h: 'Contamos las horas de sueño', l: ['Mateo: de las 00:00 a las 07:30 son 7 horas y media. ¿Le llega?', 'Ana: de las 21:30 a las 07:30 son 10 horas. ¿Le llega?', 'Recuerda: a tu edad, entre 9 y 12 horas.'] },
+    { h: 'Contamos las horas de sueño', l: ['Mateo: de las 00:00 a las 07:30 son 7 horas y media. ¿Le llega?', 'Ana: de las 21:30 a las 07:30 son 10 horas. ¿Le llega?', 'Recuerda: a vuestra edad, entre 9 y 12 horas.'] },
     { h: 'Ideas para el bote de planes sin pantalla', c: [['📖', 'Leer un cuento'], ['🎨', 'Dibujar'], ['🧩', 'Hacer un puzle'], ['⚽', 'Jugar en el parque'], ['🎲', 'Juego de mesa en familia'], ['🧑‍🍳', 'Ayudar a preparar la cena']] }
   ],
   [
@@ -58,23 +58,19 @@ const FINAL = {
   ],
   receta: ['Nombre de nuestro paciente:', 'Qué le pasa:', 'Consejo 1:', 'Consejo 2:', 'Consejo 3:', 'Si pasa esto, hay que avisar a un adulto:'],
   cuidamos: ['Todas las personas del equipo hacen algo.', 'Los consejos salen de lo que hemos aprendido.', 'Nos escuchamos y no nos reímos de nadie.', 'No hace falta que salga perfecto.'],
-  guion: [
-    ['Antes de empezar', 'Imprima las fichas y la receta (botón de arriba). Haga los equipos usted y saque los pacientes a suertes.'],
-    ['Sesión 1 · min 0–10', 'Explique la actividad y represente usted una consulta corta de ejemplo.'],
-    ['Sesión 1 · min 10–30', 'Los equipos investigan y escriben la receta. Pase por las mesas y pregunte «¿en qué tema lo habéis visto?».'],
-    ['Sesión 1 · min 30–45', 'Cartel.'],
-    ['Sesión 2 · min 0–5', 'Ensayo.'],
-    ['Sesión 2 · min 5–35', 'Representaciones: unos cinco minutos por equipo.'],
-    ['Sesión 2 · min 35–45', 'Montaje del mural y encuesta individual.']
+  notaProfe: [
+    ['Antes de empezar', 'Imprima las fichas y la receta, haga usted los equipos y saque los pacientes a suertes.'],
+    ['Sesión 1', 'Empiece con el juego de repaso (10 minutos). Ponga un ejemplo corto de consulta; los equipos investigan, escriben la receta y hacen el cartel.'],
+    ['Sesión 2', 'Ensayo, representaciones de unos cinco minutos, mural y encuesta.']
   ],
-  evaluar: [['Qué mirar', 'Lo consigue', 'Va por buen camino', 'Necesita apoyo'], ['Identifica hábitos', 'Señala los problemas del paciente', 'Señala alguno', 'Lo hace con ayuda'], ['Aconseja', 'Tres consejos correctos', 'Uno o dos', 'Lo hace con ayuda'], ['Trabaja en equipo', 'Participa y escucha', 'Participa a ratos', 'Le cuesta participar'], ['Comunica', 'Se entiende bien', 'Se entiende en parte', 'Necesita que le guíen']]
+  evaluar: [['Qué mirar', 'Lo consigue', 'Va por buen camino', 'Necesita apoyo'], ['Identifica hábitos', 'Señala los problemas del paciente', 'Señala alguno', 'Lo hace con ayuda'], ['Aconseja', 'Tres consejos correctos', 'Uno o dos', 'Lo hace con ayuda'], ['Hace el cartel', 'Claro y con dibujos', 'Se entiende a medias', 'No se entiende'], ['Trabaja en equipo', 'Participa y escucha', 'Participa a ratos', 'Le cuesta participar'], ['Comunica', 'Se entiende bien', 'Se entiende en parte', 'Necesita que le guíen']]
 };
 
 /* ---------- Encuestas ---------- */
 const ENCUESTA_EF = {
   titulo: '¿Cómo me ha ido en Educación Física?',
   intro: 'Contesta después de la clase, cuando hayáis terminado todo. No hay respuestas malas: que algo cueste es normal cuando estás aprendiendo.',
-  frases: ['🦘 ¡A saltar!', '🏃 En movimiento (los conos)', '🧘 El equilibrio', '🏐 ¡A por todas! (la pelota)', '🩹 Los simulacros de primeros auxilios'],
+  frases: ['🦘 ¡A saltar!', '🏃 En movimiento (los conos)', '🧘 El equilibrio', '🏐 ¡A por todas! (la pelota)'],
   niveles: [['😄', 'He podido hacerlo bien'], ['🙂', 'Me ha costado un poco'], ['💪', 'Me ha costado mucho, ¡y lo he intentado!']],
   cierre: 'Lo que más me ha gustado de la clase:'
 };
@@ -97,11 +93,18 @@ function tablaNode(filas) {
     h('tbody', {}, filas.slice(1).map(function (f) { return h('tr', {}, f.map(function (c) { return h('td', {}, c); })); }))));
 }
 
+/* En el tema 2 el plato ya está dibujado arriba, con los alimentos debajo */
+function enElDibujo(n, b) { return n === 2 && (b.plato || b.h === 'Alimentos para colocar en el plato'); }
+function fichasNode(c) {
+  return h('ul', { class: 'fichas' }, c.map(function (x) { return h('li', {}, h('span', { class: 'e', 'aria-hidden': 'true' }, x[0]), h('span', {}, x[1])); }));
+}
+
 function materialNode(n) {
   return h('section', { class: 'material' },
     h('h2', {}, '🧰 Material de la clase'),
-    MATERIAL[n - 1].map(function (b) {
-      return [h('h3', {}, b.h),
+    MATERIAL[n - 1].filter(function (b) { return !enElDibujo(n, b); }).map(function (b) {
+      return [b.h ? h('h3', {}, b.h) : null,
+        b.intro ? h('p', {}, b.intro) : null,
         b.plato ? h('div', { class: 'plato-caja' },
           h('div', { class: 'plato', role: 'img', 'aria-label': 'Plato: la mitad verduras y fruta, un cuarto cereales o patata y un cuarto proteínas' }),
           h('ul', { class: 'plato-leyenda' },
@@ -110,9 +113,11 @@ function materialNode(n) {
             h('li', { class: 'p' }, 'Un cuarto: legumbres, pescado, huevo o carne'),
             h('li', { class: 'a' }, 'Para beber: agua'))) : null,
         b.t ? tablaNode(b.t) : null,
+        b.adivina ? [h('ul', { class: 'teselas adivina' }, b.adivina.map(function (x, i) {
+          return h('li', { class: 'c' + (i % 4) }, h('span', { class: 'mini', 'aria-hidden': 'true' }, x[0]), h('span', {}, h('strong', {}, x[1]), h('br'), x[2] || '¿Qué será? 🤔'));
+        }))] : null,
         b.c ? h('ul', { class: 'fichas' }, b.c.map(function (c) { return h('li', {}, h('span', { class: 'e', 'aria-hidden': 'true' }, c[0]), h('span', {}, c[1])); })) : null,
-        b.l ? h('ul', {}, b.l.map(function (x) { return h('li', {}, x); })) : null,
-        b.soluciones ? bocadillo(['Soluciones'], h('p', {}, b.soluciones)) : null];
+        b.l ? h('ul', {}, b.l.map(function (x) { return h('li', {}, x); })) : null];
     }));
 }
 
@@ -125,19 +130,23 @@ function pageFinal(main) {
       h('button', { class: 'btn green small', type: 'button', onclick: function () { imprimirTema(false); } }, '🖨️ Imprimir fichas y receta')),
     h('article', { class: 'prose tema final' },
       h('h1', {}, '🏥 Actividad final: ' + FINAL.titulo),
+      bocadillo(['⏱️ Sesiones 8 y 9'], [
+        FINAL.notaProfe.map(function (g) { return h('p', {}, h('strong', {}, g[0] + ': '), g[1]); }),
+        lineaImprimir(IMPRIMIBLES_FINAL),
+        h('p', {}, h('strong', {}, 'Cómo evaluar:')),
+        tablaNode(FINAL.evaluar)
+      ]),
       h('p', {}, FINAL.intro),
       h('ul', {}, FINAL.datos.map(function (d) { return h('li', {}, h('strong', {}, d[0] + ': '), d[1]); })),
-      bocadillo(['Guion de las dos sesiones'], h('ul', {}, FINAL.guion.map(function (g) { return h('li', {}, h('strong', {}, g[0] + ': '), g[1]); }))),
       h('h2', {}, 'Los papeles del equipo'),
       h('ul', { class: 'fichas' }, FINAL.papeles.map(function (p) { return h('li', {}, h('span', { class: 'e', 'aria-hidden': 'true' }, p[0]), h('span', {}, h('strong', {}, p[1] + '. '), p[2])); })),
       FINAL.pasos.map(function (p) { return [h('h2', {}, p.s), h('ol', {}, p.l.map(li))]; }),
       h('h2', {}, 'Los pacientes'),
       h('ul', { class: 'pacientes-final' }, PATIENTS.map(function (p) { return h('li', {}, h('strong', {}, p.e + ' ' + p.n), h('span', {}, p.d)); })),
-      h('h2', { class: 'hoja' }, 'Nuestra receta saludable'),
+      h('h2', { class: 'receta-titulo' }, 'Nuestra receta saludable'),
       h('div', { class: 'receta' }, FINAL.receta.map(function (r) { return h('p', {}, h('strong', {}, r), h('span', { class: 'linea' })); })),
       h('h2', {}, 'Lo que cuidamos'),
       h('ul', {}, FINAL.cuidamos.map(li)),
-      bocadillo(['Cómo evaluar'], tablaNode(FINAL.evaluar)),
       h('p', { class: 'row no-print' }, h('a', { class: 'btn', href: '#/encuesta/final' }, '📝 Encuesta: ¿cómo me ha ido? ▶'))));
 }
 
@@ -164,3 +173,203 @@ function pageEncuesta(main, cual) {
       h('p', {}, h('strong', {}, '¡Muy bien! Has participado y eso es lo más importante. 🌟')),
       ef ? null : h('p', { class: 'row no-print' }, h('a', { class: 'btn', href: '#/autoevaluacion' }, 'Hacer mi autoevaluación ▶'))));
 }
+
+/* ---------- Para imprimir: la misma lista de cada sección, reunida en Fuentes ---------- */
+function listaImprimibles() {
+  const fila = function (titulo, lista) {
+    return h('li', {}, h('strong', {}, titulo + ': '),
+      lista.map(function (d, i) { return [i ? ' · ' : '', h('a', { href: 'pdf/' + d[0], download: d[0] }, d[1])]; }));
+  };
+  return h('ul', {}, TEMAS.map(function (t, i) { return fila('Tema ' + (i + 1), imprimiblesTema(i + 1)); }),
+    fila('Actividad final', IMPRIMIBLES_FINAL));
+}
+
+/* Hojas sueltas de cada sección, para las notas del profe: [archivo, nombre] */
+function imprimiblesTema(n) {
+  const lista = [['tema' + n + '_recortables.pdf', 'Recortables']];
+  if (n === 3) lista.push(['encuesta_educacion_fisica.pdf', 'Encuesta de Educación Física']);
+  return lista;
+}
+const IMPRIMIBLES_FINAL = [
+  ['4_la_gran_consulta.pdf', 'Fichas de pacientes y receta'],
+  ['encuesta_final_autoevaluacion.pdf', 'Encuesta y autoevaluación'],
+  ['6_hojas_de_evaluacion.pdf', 'Hojas de evaluación']
+];
+function lineaImprimir(lista) {
+  return h('p', { class: 'no-print' }, h('strong', {}, '🖨️ Para imprimir: '),
+    lista.map(function (d, i) { return [i ? ' · ' : '', h('a', { href: 'pdf/' + d[0], download: d[0] }, d[1])]; }));
+}
+
+/* Páginas preparadas para generar los PDF (#/imprimir/nombre) */
+function pageImprimir(main, cual) {
+  const hoja = function (pintar) {
+    const caja = h('div', { class: 'doc-pag' });
+    pintar(caja);
+    main.append(caja);
+  };
+  document.body.classList.toggle('sin-profe', cual !== 'guion' && cual !== 'evaluacion');
+  main.classList.toggle('doc-consulta', cual === 'consulta');
+  const suelta = /^(tema|recortar)-([1-7])$/.exec(cual);
+  const recortables = function (i) {
+    MATERIAL[i].filter(function (b) { return b.c || b.plato; }).forEach(function (b) {
+      /* poco material: media hoja por juego, dos juegos iguales en cada cara; el plato, una cara entera */
+      const rotulo = function () { return [h('p', { class: 'legend' }, 'Tema ' + (i + 1) + ': ' + TEMAS[i].t), h('h2', {}, b.h)]; };
+      hoja(function (c) {
+        if (b.plato) {
+          c.append.apply(c, rotulo().concat(h('div', { class: 'plato-grande' }, h('div', { class: 'plato' }),
+            h('p', {}, 'Verde: verduras y frutas. Amarillo: arroz, pasta, patata o pan. Rojo: legumbres, pescado, huevo o carne. Para beber: agua.'))));
+          return;
+        }
+        const clase = b.c.length > 12 ? 'peques' : b.c.length === 5 || b.c.length === 6 || b.c.length === 3 ? 'tres' : 'cuatro';
+        [1, 2].forEach(function () {
+          c.append(h('div', { class: 'media' }, rotulo(), h('ul', { class: 'fichas recortables ' + clase },
+            b.c.map(function (f) { return h('li', {}, h('span', { class: 'e' }, f[0]), h('span', {}, f[1])); }))));
+        });
+      });
+    });
+  };
+  if (suelta) {
+    if (suelta[1] === 'tema') hoja(function (c) { pageTema(c, Number(suelta[2])); });
+    else recortables(Number(suelta[2]) - 1);
+  } else if (cual === 'encuesta-ef') {
+    hoja(function (c) { pageEncuesta(c, 'ef'); });
+  } else if (cual === 'encuesta-final') {
+    hoja(function (c) { pageEncuesta(c, 'final'); });
+    hoja(function (c) { pageAutoevaluacion(c); });
+  } else if (cual === 'guion' || cual === 'alumnado') {
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (n) { hoja(function (c) { pageTema(c, n); }); });
+    if (cual === 'guion') {
+      hoja(function (c) { pageFinal(c); });
+      const primera = h('div', { class: 'doc-pag' });
+      primera.append.apply(primera, resumenSesiones());
+      main.prepend(primera);
+    }
+  } else if (cual === 'recortar') {
+    MATERIAL.forEach(function (_, i) { recortables(i); });
+  } else if (cual === 'consulta') {
+    hoja(function (c) { pageFinal(c); });
+    hoja(function (c) {
+      c.append(h('h2', {}, 'Fichas de los pacientes (recortar)'),
+        h('ul', { class: 'fichas recortables pacientes' }, PATIENTS.map(function (p) {
+          return h('li', {}, h('span', { class: 'e' }, p.e), h('strong', {}, p.n), h('span', {}, p.d));
+        })));
+    });
+  } else if (cual === 'encuestas') {
+    hoja(function (c) { pageEncuesta(c, 'ef'); });
+    hoja(function (c) { pageEncuesta(c, 'final'); });
+    hoja(function (c) { pageAutoevaluacion(c); });
+  } else if (cual === 'evaluacion') {
+    ['seguimiento', 'rubrica', 'coevaluacion'].forEach(function (k) { hoja(function (c) { pageHoja(c, k); }); });
+  }
+}
+
+/* ---------- Las sesiones, en breve (para el profe) ---------- */
+const SESIONES = [
+  ['1', 'Tema 1: qué es estar sano + juego «Detectives de la salud»'],
+  ['2', 'Tema 2: alimentación + juego «El plato equilibrado»'],
+  ['3', 'Tema 3: movimiento y circuito (Educación Física) + juego «Postura y movimiento»'],
+  ['4', 'Tema 4: sueño y pantallas + juego «El misterio del sueño perdido»'],
+  ['5', 'Tema 5: higiene + juego «¡Alerta gérmenes!»'],
+  ['6', 'Tema 6: emociones + juego «Laboratorio de las emociones»'],
+  ['7', 'Tema 7: primeros auxilios + juego «¡Socorro, necesitamos ayuda!»'],
+  ['8 y 9', 'Repaso (juego) y actividad final: La gran consulta']
+];
+
+function resumenSesiones() {
+  return [
+    h('h2', {}, '🗓️ Las sesiones, en breve'),
+    h('p', {}, h('strong', {}, '9 sesiones de 45 minutos.'), ' Cada clase de teoría termina con su juego en el ordenador.'),
+    hojaTabla(['Sesión', 'De qué va'], SESIONES)
+  ];
+}
+
+/* ---------- Nivel de 4.º: más explicación, vocabulario y preguntas; y las mini actividades ---------- */
+(function () {
+  const mas = [
+    /* tema 1 */
+    { p: { 0: 'La definición es de 1946 y sigue sirviendo: la salud no es un interruptor de «sano» o «enfermo», sino algo que puede mejorar o empeorar cada día.',
+           2: 'El cerebro ahorra esfuerzo: cuando repetís algo muchas veces, crea una especie de camino que cada vez se recorre con más facilidad. Por eso un hábito nuevo cuesta al principio y después sale solo.',
+           3: 'También influye el lugar donde vivimos: tener agua potable, parques o un centro de salud cerca ayuda a estar sanos, y eso no depende de una sola persona.',
+           4: 'Las vacunas, las revisiones y los buenos hábitos son prevención: cuesta mucho menos evitar un problema que curarlo.' },
+      w: [['Factor de salud', 'algo que influye en que estemos mejor o peor, como el sueño o el lugar donde vivimos.']],
+      q: '¿Qué cosas de vuestro barrio o del colegio ayudan a estar sanos? ¿Cuál mejoraríais y cómo?' },
+    /* tema 2 */
+    { p: { 0: 'Para aprovechar la comida hay que hacer la digestión: el aparato digestivo la transforma en sustancias muy pequeñas que pasan a la sangre, y la sangre las reparte por todo el cuerpo.',
+           1: 'Las frutas, las verduras, las legumbres y los cereales integrales tienen además fibra, que ayuda al intestino a funcionar.',
+           2: 'El plato indica proporciones, no cantidades: cada persona necesita más o menos comida según su edad y lo que se mueve.',
+           5: 'Las etiquetas llevan también una tabla de información nutricional. Para comparar dos productos parecidos, mirad cuánta azúcar y cuánta sal tienen por cada 100 gramos.' },
+      w: [['Digestión', 'proceso que transforma la comida en nutrientes que el cuerpo puede usar.'], ['Fibra', 'parte de los vegetales que ayuda al intestino a funcionar.']],
+      q: 'Unos cereales tienen 25 gramos de azúcar por cada 100 y otros tienen 5. Si coméis 200 gramos de cada uno, ¿cuántos gramos de azúcar hay de diferencia?',
+      sol: 'Pregunta de los cereales: 40 gramos de diferencia (50 menos 10).' },
+    /* tema 3 */
+    { p: { 0: 'Los pulmones toman oxígeno del aire y expulsan dióxido de carbono. La sangre transporta ese oxígeno y el corazón es la bomba que la empuja: el aparato respiratorio y el circulatorio trabajan en equipo.',
+           1: 'Multiplicad por 4 lo que habéis contado para saber vuestras pulsaciones por minuto. Haced una tabla: en reposo, justo después de saltar y dos minutos más tarde.',
+           2: 'Con cada actividad entrenáis capacidades distintas: resistencia, fuerza, flexibilidad y coordinación. Lo mejor es combinarlas.',
+           4: 'Para moveros usáis el aparato locomotor: los huesos sostienen, las articulaciones permiten doblarse y los músculos tiran de los huesos.' },
+      w: [['Aparato locomotor', 'huesos, músculos y articulaciones que nos permiten movernos.'], ['Pulsaciones', 'latidos del corazón que se cuentan en un minuto.']],
+      q: 'En reposo contáis 22 latidos en 15 segundos, y después de saltar, 35. ¿Cuántas pulsaciones por minuto son en cada caso? ¿Cuál es la diferencia?',
+      sol: 'Pregunta de las pulsaciones: 88 en reposo y 140 después de saltar; la diferencia es 52.' },
+    /* tema 4 */
+    { p: { 0: 'Cada vuelta por los distintos tipos de sueño se llama ciclo y dura alrededor de una hora y media. En una noche completa se repiten varios ciclos.',
+           1: 'Mientras dormís profundamente, el cuerpo libera la hormona del crecimiento. Dormir bien también ayuda a las defensas.',
+           2: 'Ese reloj se llama reloj biológico y se pone en hora con la luz: la luz de la mañana os despierta y la oscuridad de la noche avisa de que toca descansar.',
+           4: 'Todo lo que hacéis en internet deja una huella digital: una foto o un comentario pueden copiarse y seguir ahí aunque los borréis.' },
+      w: [['Reloj biológico', 'mecanismo del cuerpo que marca cuándo tenemos sueño y cuándo estamos despiertos.'], ['Huella digital', 'el rastro de lo que hacemos en internet.']],
+      q: 'Os dormís a las 22:45 y os levantáis a las 7:30. ¿Cuánto habéis dormido? ¿Llegáis a lo recomendado?',
+      sol: 'Pregunta de las horas: 8 horas y 45 minutos; faltan 15 minutos para llegar a las 9 horas.' },
+    /* tema 5 */
+    { p: { 0: 'Junto con los hongos, forman parte de los microorganismos. No todos son dañinos: en vuestro intestino viven millones de bacterias que os ayudan.',
+           2: 'La piel y los mocos son la primera barrera. Si un germen la atraviesa, los glóbulos blancos de la sangre lo atacan y fabrican anticuerpos que ayudan a reconocerlo la próxima vez. La fiebre es una señal de que el cuerpo está luchando.',
+           3: 'El jabón rompe la capa que protege a muchos virus y arrastra los gérmenes. Por eso el agua sola no basta.' },
+      w: [['Microorganismo', 'ser tan pequeño que solo se ve con microscopio.'], ['Anticuerpo', 'defensa que fabrica el cuerpo contra un germen concreto.']],
+      q: '¿Por qué una persona vacunada ayuda también a proteger a quienes tiene cerca?' },
+    /* tema 6 */
+    { p: { 0: 'En esto participa el cerebro: cuando detecta algo importante, prepara al cuerpo para reaccionar antes incluso de que lo penséis. Respirar despacio ayuda a recuperar la calma y pensar mejor.',
+           3: 'Entre lo que sentís y lo que hacéis hay un momento para elegir. Podéis respirar contando hasta cuatro, apartaros un momento o hablar con alguien.',
+           5: 'La escucha activa consiste en mirar a la persona, no interrumpir y repetir con vuestras palabras lo que habéis entendido: «O sea, que te ha dolido que…».' },
+      w: [['Autocontrol', 'ser capaz de parar y elegir cómo actuar.'], ['Escucha activa', 'escuchar con atención y comprobar que hemos entendido.']],
+      q: '¿Puede una persona sentir dos emociones a la vez? Poned un ejemplo.' },
+    /* tema 7 */
+    { p: { 0: 'No es lo mismo un riesgo que un accidente: el riesgo es algo que puede hacer daño y el accidente es cuando el daño ya ha ocurrido. Prevenir es detectar el riesgo y evitarlo o avisar.',
+           2: 'La persona que responde os hará preguntas: contestad con calma. Llamar en broma es peligroso porque ocupa la línea de alguien que de verdad necesita ayuda.',
+           3: 'Cuando os hacéis una herida, las plaquetas de la sangre forman un tapón para dejar de sangrar y después aparece la costra. No la arranquéis.' },
+      w: [['Riesgo', 'algo que puede causar un daño.'], ['Herida', 'rotura de la piel por la que pueden entrar gérmenes.']],
+      q: 'Mirad vuestra clase: encontrad dos riesgos y proponed cómo evitarlos.' }
+  ];
+  mas.forEach(function (m, i) {
+    Object.keys(m.p).forEach(function (j) { TEMAS[i].partes[j].p.push(m.p[j]); });
+    TEMAS[i].palabras.push.apply(TEMAS[i].palabras, m.w);
+    TEMAS[i].hablar.push(m.q);
+  });
+
+  /* mini actividades: [dibujo, caso, pregunta] */
+  const retos = {
+    1: { h: '🧩 ¿Cuerpo, emociones o los demás?', intro: 'Decid qué parte de la salud está fallando en cada caso y explicad por qué. A veces afecta a más de una.',
+         adivina: [['🤒', 'Nora tiene fiebre y le duele la garganta.', '¿Física, mental o social?'], ['😟', 'Hugo está muy nervioso antes de un control y no sabe calmarse.', '¿Física, mental o social?'],
+                   ['🙍', 'Samira está sola en el recreo porque no se atreve a pedir jugar.', '¿Física, mental o social?'], ['🥱', 'Leo duerme poco y le cuesta mantenerse despierto.', '¿Física, mental o social?']],
+         soluciones: '¿Cuerpo, emociones o los demás? Nora: física. Hugo: mental. Samira: social (y también mental). Leo: física. Valen otras respuestas si las justifican.' },
+    3: { h: '🤸 ¿Calentamiento o vuelta a la calma?', intro: 'Pensad en qué momento de la sesión haríais cada ejercicio y por qué.',
+         adivina: [['🦘', 'Dar saltos suaves en el sitio.', '¿Antes o después?'], ['🛌', 'Tumbarse y notar cómo baja el pulso.', '¿Antes o después?'],
+                   ['🦶', 'Girar los tobillos en círculos.', '¿Antes o después?'], ['🌬️', 'Sacudir despacio brazos y piernas respirando hondo.', '¿Antes o después?']],
+         soluciones: '¿Calentamiento o vuelta a la calma? Saltos suaves: antes. Tumbarse: después. Tobillos: antes. Sacudir despacio respirando: después.' },
+    4: { h: '🤔 ¿Verdadero o falso?', intro: 'Decidid si cada frase es verdadera o falsa y corregid las falsas.',
+         adivina: [['📱', 'La luz de las pantallas puede retrasar el sueño.', '¿V o F?'], ['🧠', 'Mientras dormimos, el cerebro se apaga del todo.', '¿V o F?'],
+                   ['🗓️', 'Dormir mucho el fin de semana lo arregla todo.', '¿V o F?'], ['🌙', 'A vuestra edad conviene dormir entre 9 y 12 horas.', '¿V o F?']],
+         soluciones: '¿Verdadero o falso? Pantallas: verdadero. Cerebro: falso, ordena y guarda lo aprendido. Fin de semana: falso, hacen falta horarios regulares. 9 a 12 horas: verdadero.' },
+    6: { h: '💬 ¿Ataca o explica?', intro: 'Decid qué frases atacan y cuáles explican lo que se siente. Cambiad las que atacan por un «mensaje yo».',
+         adivina: [['🃏', '«¡Eres un tramposo!»', '¿Ataca o explica?'], ['🎲', '«Me enfado cuando cambian las normas a mitad del juego».', '¿Ataca o explica?'],
+                   ['🖍️', '«¡Siempre lo estropeas todo!»', '¿Ataca o explica?'], ['⚽', '«Me pongo triste si no juego. ¿Puedo entrar?»', '¿Ataca o explica?']],
+         soluciones: '¿Ataca o explica? «Eres un tramposo» y «Siempre lo estropeas todo» atacan. Las otras dos explican lo que se siente.' },
+    7: { h: '🔍 Cazad el error', intro: 'En cada caso alguien hace algo mal. ¿Qué es y qué habría que hacer?',
+         adivina: [['👃', 'A Marta le sangra la nariz y echa la cabeza hacia atrás.', '¿Qué está mal?'], ['🔥', 'Pablo se pone pasta de dientes en una quemadura.', '¿Qué está mal?'],
+                   ['🦶', 'Ali se tuerce el tobillo y sigue corriendo.', '¿Qué está mal?'], ['🧊', 'Eva se pone el hielo directamente sobre un chichón.', '¿Qué está mal?']],
+         soluciones: 'Cazad el error. Marta: cabeza un poco hacia delante y apretar la parte blanda de la nariz. Pablo: agua fresca 10 o 15 minutos. Ali: parar, no apoyar y poner frío envuelto. Eva: hielo envuelto en un paño.' }
+  };
+  Object.keys(retos).forEach(function (n) {
+    if (n === '3') MATERIAL[n - 1].unshift(retos[n]); else MATERIAL[n - 1].push(retos[n]);
+  });
+  /* las respuestas de las preguntas con cálculo, en la nota del profe */
+  mas.forEach(function (m, i) {
+    if (m.sol) MATERIAL[i].push({ h: '', soluciones: m.sol });
+  });
+}());
