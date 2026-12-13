@@ -737,7 +737,7 @@ async function gamePlato(stage, api) {
         { label: 'Menestra de verduras congelada', icon: '🧊', ok: true }, { label: 'Espinacas frescas', icon: '🥬', ok: true }, { label: 'Calabacín de temporada', icon: '🥒', ok: true },
         { label: 'Chips de verduras fritas', icon: '🍟', ok: false, why: 'Aunque sean de verduras, van fritas, con mucha grasa y sal.' },
         { label: 'Patatas para asar', icon: '🥔', ok: false, why: 'Son buenas, pero en el plato cuentan como hidratos de carbono, no como verdura.' }] },
-    { p: 'las proteínas', e: '🐟', why: 'Legumbres, pescado y huevos dan proteínas para construir y reparar el cuerpo, sin ser ultraprocesados.',
+    { p: 'las proteínas', e: '🍲', why: 'Legumbres, pescado y huevos dan proteínas para construir y reparar el cuerpo, sin ser ultraprocesados.',
       options: [
         { label: 'Garbanzos de bote', icon: '🫘', ok: true }, { label: 'Sardinas en aceite de oliva', icon: '🐟', ok: true }, { label: 'Huevos', icon: '🥚', ok: true },
         { label: '«Nuggets» de pollo', icon: '🍗', ok: false, why: 'Son ultraprocesados: llevan rebozado, sal y muchos ingredientes, y poco pollo.' },
@@ -747,10 +747,10 @@ async function gamePlato(stage, api) {
         { label: 'Copos de avena: 1 g de azúcar', icon: '🌾', ok: true }, { label: 'Pan integral: 4 g de azúcar', icon: '🍞', ok: true },
         { label: 'Aros «con vitaminas»: 28 g de azúcar', icon: '⭕', ok: false, why: 'Las vitaminas no quitan el azúcar: más de una cuarta parte del paquete es azúcar.' },
         { label: 'Cereales rellenos de chocolate: 31 g de azúcar', icon: '🍫', ok: false, why: 'Casi un tercio del paquete es azúcar.' }] },
-    { p: 'los yogures', e: '🥛', why: 'El primer ingrediente es el que más hay, y el mejor yogur es el que lleva menos cosas añadidas.',
+    { p: 'los yogures', e: '🔎', why: 'El primer ingrediente es el que más hay, y el mejor yogur es el que lleva menos cosas añadidas.',
       options: [
-        { label: 'Ingredientes: leche y fermentos', icon: '🥛', ok: true },
-        { label: 'Ingredientes: leche, azúcar, aroma de fresa', icon: '🍓', ok: false, why: 'El azúcar es el segundo ingrediente, y de fresa solo tiene el aroma.' },
+        { label: 'Ingredientes: solo leche, sin nada añadido', icon: '🥛', ok: true },
+        { label: 'Ingredientes: leche, azúcar y sabor a fresa', icon: '🍓', ok: false, why: 'El azúcar es el segundo ingrediente, y de fresa solo tiene el sabor: no lleva fruta.' },
         { label: 'Ingredientes: leche, jarabe de glucosa, nata', icon: '🍮', ok: false, why: 'El jarabe de glucosa es azúcar con otro nombre.' }] },
     { p: 'la fruta', e: '🍎', why: 'La fruta entera conserva la fibra. El zumo, el néctar y el almíbar pierden fibra o añaden azúcar.',
       options: [
@@ -758,7 +758,7 @@ async function gamePlato(stage, api) {
         { label: 'Néctar de melocotón', icon: '🧃', ok: false, why: 'Lleva agua y azúcar además de fruta, y ha perdido la fibra.' },
         { label: 'Piña en almíbar', icon: '🥫', ok: false, why: 'El almíbar es agua con mucho azúcar.' },
         { label: 'Zumo «100 % fruta»', icon: '🥤', ok: false, why: 'No lleva azúcar añadido, pero sin la fibra su azúcar se toma de golpe. Mejor la fruta entera.' }] },
-    { p: 'las bebidas', e: '💧', why: 'Para cada día, agua. La leche alimenta y también es una buena opción.',
+    { p: 'las bebidas', e: '🛒', why: 'Para cada día, agua. La leche alimenta y también es una buena opción.',
       options: [
         { label: 'Agua', icon: '💧', ok: true }, { label: 'Leche', icon: '🥛', ok: true },
         { label: 'Bebida para deportistas', icon: '⚡', ok: false, why: 'Para jugar y entrenar a vuestra edad basta el agua: estas llevan azúcar y sal.' },
