@@ -2100,7 +2100,7 @@ function pageCircuito(main) {
   ];
   main.append(
     h('h1', {}, '🎪 El Circuito de la Salud'),
-    h('div', { class: 'locked-msg' }, h('strong', {}, 'Idea extra del grupo: '), 'esta propuesta no forma parte de la guía didáctica actual. Se mantiene aquí por si el grupo decide usarla.'),
+    h('div', { class: 'locked-msg' }, h('strong', {}, 'Idea extra: '), 'esta propuesta es opcional, para quien quiera ampliar.'),
     h('div', { class: 'card', style: 'margin-top:16px' },
       h('p', {}, h('strong', {}, 'Reto: '), 'construir un circuito de seis estaciones en el patio o en el gimnasio para que otros cursos aprendan los hábitos saludables jugando.'),
       h('p', {}, 'Cada grupo recibe una estación ya definida. Los alumnos son constructores y guías del circuito.')
