@@ -51,9 +51,9 @@ const FINAL = {
   titulo: 'La gran consulta',
   intro: 'Vuestra clase se convierte en el centro de salud de la Doctora Juguetes. Cada equipo recibe un juguete paciente, descubre qué le pasa, le escribe una receta saludable y representa la consulta delante de la clase. Se hace sin ordenador.',
   datos: [['Equipos', 'De 4 o 5.'], ['Tiempo', 'Dos sesiones de 45 minutos.'], ['Material', 'La ficha del paciente y la receta impresas, cartulina, rotuladores, pinturas, tijeras de punta redonda, pegamento y algún objeto para disfrazarse.']],
-  papeles: [['🩺', 'Doctor o doctora', 'Hace las preguntas en la consulta.'], ['🧸', 'Paciente', 'Representa al juguete.'], ['🔎', 'Investigador o investigadora', 'Busca en los temas lo que dice la clase.'], ['🎨', 'Artista', 'Dirige el cartel.'], ['📣', 'Portavoz', 'Lee la receta. Si sois cuatro, lo hace quien investiga.']],
+  papeles: [['🩺', 'Doctor o doctora', 'Hace las preguntas en la consulta.'], ['🧸', 'Paciente', 'Representa al juguete.'], ['🔎', 'Investigador o investigadora', 'Busca en las clases lo que se ha aprendido.'], ['🎨', 'Artista', 'Dirige el cartel.'], ['📣', 'Portavoz', 'Lee la receta. Si sois cuatro, lo hace quien investiga.']],
   pasos: [
-    { s: 'Sesión 1 · Preparamos', l: ['Sacad a suertes un paciente y repartid los papeles.', 'Leed su caso y subrayad lo que no le ayuda a estar sano.', 'Buscad en los temas de la clase (impresos o proyectados) qué se puede hacer.', 'Escribid la receta a mano: tres consejos fáciles de cumplir.', 'Haced un cartel con vuestro paciente y sus tres consejos.'] },
+    { s: 'Sesión 1 · Preparamos', l: ['Sacad a suertes un paciente y repartid los papeles.', 'Leed su caso y subrayad lo que no le ayuda a estar sano.', 'Buscad en las clases (impresas o proyectadas) qué se puede hacer.', 'Escribid la receta a mano: tres consejos fáciles de cumplir.', 'Haced un cartel con vuestro paciente y sus tres consejos.'] },
     { s: 'Sesión 2 · Abrimos la consulta', l: ['Ensayad cinco minutos.', 'Representad la consulta: el paciente cuenta qué le pasa, el doctor o la doctora pregunta y el portavoz lee la receta.', 'La clase hace una pregunta y dice una cosa que le ha gustado.', 'Pegad vuestro cartel en el mural «Cuidamos nuestro cuerpo».', 'Entre toda la clase, poned título al mural.'] }
   ],
   receta: ['Nombre de nuestro paciente:', 'Qué le pasa:', 'Consejo 1:', 'Consejo 2:', 'Consejo 3:', 'Si pasa esto, hay que avisar a un adulto:'],
@@ -61,9 +61,15 @@ const FINAL = {
   notaProfe: [
     ['Antes de empezar', 'Imprima las fichas y la receta, haga usted los equipos y saque los pacientes a suertes.'],
     ['Sesión 1', 'Empiece con el juego de repaso (10 minutos). Ponga un ejemplo corto de consulta; los equipos investigan, escriben la receta y hacen el cartel.'],
-    ['Sesión 2', 'Ensayo, representaciones de unos cinco minutos, mural y encuesta.']
+    ['Sesión 2', 'Ensayo, representaciones de unos cinco minutos, mural, encuesta y autoevaluación.']
   ],
-  evaluar: [['Qué mirar', 'Lo consigue', 'Va por buen camino', 'Necesita apoyo'], ['Identifica hábitos', 'Señala los problemas del paciente', 'Señala alguno', 'Lo hace con ayuda'], ['Aconseja', 'Tres consejos correctos', 'Uno o dos', 'Lo hace con ayuda'], ['Hace el cartel', 'Claro y con dibujos', 'Se entiende a medias', 'No se entiende'], ['Trabaja en equipo', 'Participa y escucha', 'Participa a ratos', 'Le cuesta participar'], ['Comunica', 'Se entiende bien', 'Se entiende en parte', 'Necesita que le guíen']]
+  evaluar: [['Criterio', 'Conseguido', 'En proceso', 'Necesita mejorar'],
+    ['Identifica los problemas de salud', 'Todos los hábitos, con claridad', 'Algunos o poco claro', 'Le cuesta encontrarlos'],
+    ['Explica las consecuencias', 'Con sus palabras, cuerpo o ánimo', 'Alguna, poco concreta', 'No las explica'],
+    ['Propone recomendaciones saludables', 'Tres consejos realistas', 'Uno o dos, o poco concretos', 'No propone o no son adecuados'],
+    ['Propone medidas de prevención o actuación', 'Qué hacer cada día o ante un accidente', 'Alguna, incompleta', 'No indica medidas'],
+    ['Hace el cartel', 'Claro, con dibujos y tres consejos', 'A medias o falta un consejo', 'No se entiende'],
+    ['Exposición y trabajo en equipo', 'Explican con claridad y participan todos', 'Con ayuda o solo algunos', 'Necesitan mucha ayuda']]
 };
 
 /* ---------- Encuestas ---------- */
@@ -81,7 +87,7 @@ const ENCUESTA_FINAL = {
   preguntas: [
     { q: 'Lo que más me ha gustado', o: ['Investigar', 'Hacer el cartel', 'Representar la consulta', 'Trabajar en equipo'] },
     { q: 'Lo que más me ha costado', o: ['Buscar la información', 'Ponernos de acuerdo', 'Escribir los consejos', 'Hablar delante de la clase', 'Nada en especial'] },
-    { q: 'Lo que me ha ayudado', o: ['Mi equipo', 'El profe o la profe', 'Los temas de la clase', 'Ensayar'] }
+    { q: 'Lo que me ha ayudado', o: ['Mi equipo', 'El profe o la profe', 'Las clases', 'Ensayar'] }
   ],
   abiertas: ['Algo que he aprendido:', 'Un hábito que voy a probar desde mañana:']
 };
@@ -126,10 +132,10 @@ function pageFinal(main) {
   main.append(
     botonNotas(),
     h('div', { class: 'toolbar no-print' },
-      h('a', { class: 'back', href: '#/clases' }, '← Las clases'),
+      h('a', { class: 'back', href: '#/misiones' }, '← Proceso'),
       h('button', { class: 'btn green small', type: 'button', onclick: function () { imprimirTema(false); } }, '🖨️ Imprimir fichas y receta')),
     h('article', { class: 'prose tema final' },
-      h('h1', {}, '🏥 Actividad final: ' + FINAL.titulo),
+      h('h1', {}, '🏥 Clase 8: Reto final, ' + FINAL.titulo),
       bocadillo(['⏱️ Sesiones 8 y 9'], [
         FINAL.notaProfe.map(function (g) { return h('p', {}, h('strong', {}, g[0] + ': '), g[1]); }),
         lineaImprimir(IMPRIMIBLES_FINAL),
@@ -138,6 +144,10 @@ function pageFinal(main) {
       ]),
       h('p', {}, FINAL.intro),
       h('ul', {}, FINAL.datos.map(function (d) { return h('li', {}, h('strong', {}, d[0] + ': '), d[1]); })),
+      h('section', { class: 'card juego-final no-print' },
+        h('h2', {}, '📝 Antes del reto: repasamos'),
+        comoSeJuega(8),
+        h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/juego/8' }, '▶ Jugar'))),
       h('h2', {}, 'Los papeles del equipo'),
       h('ul', { class: 'fichas' }, FINAL.papeles.map(function (p) { return h('li', {}, h('span', { class: 'e', 'aria-hidden': 'true' }, p[0]), h('span', {}, h('strong', {}, p[1] + '. '), p[2])); })),
       FINAL.pasos.map(function (p) { return [h('h2', {}, p.s), h('ol', {}, p.l.map(li))]; }),
@@ -147,7 +157,13 @@ function pageFinal(main) {
       h('div', { class: 'receta' }, FINAL.receta.map(function (r) { return h('p', {}, h('strong', {}, r), h('span', { class: 'linea' })); })),
       h('h2', {}, 'Lo que cuidamos'),
       h('ul', {}, FINAL.cuidamos.map(li)),
-      h('p', { class: 'row no-print' }, h('a', { class: 'btn', href: '#/encuesta/final' }, '📝 Encuesta: ¿cómo me ha ido? ▶'))));
+      h('section', { class: 'card no-print' },
+        h('h2', {}, '✅ Para terminar el reto'),
+        h('p', {}, 'Contestad la encuesta, mirad la evaluación y después haced vuestra autoevaluación.'),
+        h('p', { class: 'row' },
+          h('a', { class: 'btn', href: '#/encuesta/final' }, '📝 Encuesta'),
+          h('a', { class: 'btn alt', href: '#/evaluacion' }, '🔎 Evaluación'),
+          h('a', { class: 'btn alt', href: '#/autoevaluacion' }, '⭐ Autoevaluación')))));
 }
 
 function pageEncuesta(main, cual) {
@@ -171,7 +187,7 @@ function pageEncuesta(main, cual) {
       h('p', {}, 'Nombre: ', h('span', { class: 'linea' })),
       cuerpo,
       h('p', {}, h('strong', {}, '¡Muy bien! Has participado y eso es lo más importante. 🌟')),
-      ef ? null : h('p', { class: 'row no-print' }, h('a', { class: 'btn', href: '#/autoevaluacion' }, 'Hacer mi autoevaluación ▶'))));
+      ef ? null : h('p', { class: 'row no-print' }, h('a', { class: 'btn', href: '#/evaluacion' }, 'Ver la evaluación ▶'))));
 }
 
 /* ---------- Para imprimir: la misma lista de cada sección, reunida en Fuentes ---------- */
@@ -180,7 +196,7 @@ function listaImprimibles() {
     return h('li', {}, h('strong', {}, titulo + ': '),
       lista.map(function (d, i) { return [i ? ' · ' : '', h('a', { href: 'pdf/' + d[0], download: d[0] }, d[1])]; }));
   };
-  return h('ul', {}, TEMAS.map(function (t, i) { return fila('Tema ' + (i + 1), imprimiblesTema(i + 1)); }),
+  return h('ul', {}, TEMAS.map(function (t, i) { return fila('Clase ' + (i + 1), imprimiblesTema(i + 1)); }),
     fila('Actividad final', IMPRIMIBLES_FINAL));
 }
 
@@ -213,7 +229,7 @@ function pageImprimir(main, cual) {
   const recortables = function (i) {
     MATERIAL[i].filter(function (b) { return b.c || b.plato; }).forEach(function (b) {
       /* poco material: media hoja por juego, dos juegos iguales en cada cara; el plato, una cara entera */
-      const rotulo = function () { return [h('p', { class: 'legend' }, 'Tema ' + (i + 1) + ': ' + TEMAS[i].t), h('h2', {}, b.h)]; };
+      const rotulo = function () { return [h('p', { class: 'legend' }, 'Clase ' + (i + 1) + ': ' + TEMAS[i].t), h('h2', {}, b.h)]; };
       hoja(function (c) {
         if (b.plato) {
           c.append.apply(c, rotulo().concat(h('div', { class: 'plato-grande' }, h('div', { class: 'plato' }),
@@ -265,14 +281,14 @@ function pageImprimir(main, cual) {
 
 /* ---------- Las sesiones, en breve (para el profe) ---------- */
 const SESIONES = [
-  ['1', 'Tema 1: qué es estar sano + juego «Detectives de la salud»'],
-  ['2', 'Tema 2: alimentación + juego «El plato equilibrado»'],
-  ['3', 'Tema 3: movimiento y circuito (Educación Física) + juego «Postura y movimiento»'],
-  ['4', 'Tema 4: sueño y pantallas + juego «El misterio del sueño perdido»'],
-  ['5', 'Tema 5: higiene + juego «¡Alerta gérmenes!»'],
-  ['6', 'Tema 6: emociones + juego «Laboratorio de las emociones»'],
-  ['7', 'Tema 7: primeros auxilios + juego «¡Socorro, necesitamos ayuda!»'],
-  ['8 y 9', 'Repaso (juego) y actividad final: La gran consulta']
+  ['1', 'Clase 1: qué es estar sano + juego «Detectives de la salud»'],
+  ['2', 'Clase 2: alimentación + juego «El plato equilibrado»'],
+  ['3', 'Clase 3: movimiento y circuito (Educación Física) + juego «Postura y movimiento»'],
+  ['4', 'Clase 4: sueño y pantallas + juego «El misterio del sueño perdido»'],
+  ['5', 'Clase 5: higiene + juego «¡Alerta gérmenes!»'],
+  ['6', 'Clase 6: emociones + juego «Laboratorio de las emociones»'],
+  ['7', 'Clase 7: primeros auxilios + juego «¡Socorro, necesitamos ayuda!»'],
+  ['8 y 9', 'Clase 8: repaso (juego) y reto final, La gran consulta']
 ];
 
 function resumenSesiones() {
@@ -373,3 +389,84 @@ function resumenSesiones() {
     if (m.sol) MATERIAL[i].push({ h: '', soluciones: m.sol });
   });
 }());
+
+/* ---------- Explicación breve antes de cada minijuego ---------- */
+const COMO_SE_JUEGA = {
+  1: ['Verás tarjetas con cosas que hacemos cada día.', 'Arrastra o toca cada una y ponla en «Saludable» o «Poco saludable».', 'Pulsa «Comprobar». ¡Ojo, algunas engañan!'],
+  2: ['Vas a hacer la compra por seis pasillos.', 'En cada pasillo, elige un producto para tu cesta.', 'Hay varias opciones buenas: tu cesta puede ser distinta a la de tu pareja.'],
+  4: ['Decide quién descansa mejor: Lucía o Mateo.', 'Calcula cuántas horas ha dormido Mateo.', 'Marca todos los consejos que le ayudan a dormir bien.'],
+  5: ['Contesta diez preguntas sobre gérmenes e higiene.', 'Haced en clase el experimento de la purpurina.', 'Con un adulto, busca cuánto tiempo hay que lavarse las manos.'],
+  6: ['Lee cada historia y marca las emociones que se pueden sentir.', 'Marca las ideas que ayudan. Puede haber varias.', 'Al final, escribe tu propio consejo.'],
+  7: ['Lee cada accidente y di qué ha pasado.', 'Elige qué harías. Recuerda PAS: Proteger, Avisar y Socorrer.', 'Después lo practicamos en grupo.'],
+  8: ['Contesta doce preguntas de todas las clases.', 'Elige una respuesta y lee la explicación.', 'Al final verás qué sabes bien y qué conviene repasar.'],
+  10: ['Lee cada situación.', 'Elige la opción que cuida tu cuerpo.', 'Después te explico por qué.']
+};
+function comoSeJuega(id) {
+  const juego = GAMES.find(function (x) { return x.id === id; });
+  return h('div', { class: 'como-se-juega' },
+    h('p', {}, h('strong', {}, '🎮 Cómo se juega a «' + juego.title + '»')),
+    h('ol', {}, COMO_SE_JUEGA[id].map(function (x) { return h('li', {}, x); })));
+}
+
+/* ---------- Apartados de la WebQuest ---------- */
+function paginaTexto(main, titulo, hijos) {
+  main.append(h('div', { class: 'prose' }, h('h1', {}, titulo), hijos));
+}
+function listaNodo(items) { return h('ul', {}, items.map(function (x) { return h('li', {}, x); })); }
+
+function pageTarea(main) {
+  paginaTexto(main, '🎯 La tarea', [
+    h('p', {}, 'La Doctora Juguetes tiene la sala de espera llena y necesita ayuda. Vuestro equipo va a ', h('strong', {}, 'abrir una consulta saludable'), ': atenderéis a un juguete, descubriréis qué le pasa, le escribiréis una receta y representaréis la consulta.'),
+    h('h2', {}, 'Para conseguirlo'),
+    listaNodo(['Aprended en las clases 1 a 7 y jugad a sus minijuegos.', 'Repasad antes de abrir la consulta.', 'En equipo, preparad la receta, el cartel y la representación.', 'Pegad vuestro cartel en el mural «Cuidamos nuestro cuerpo».']),
+    h('h2', {}, 'Los papeles del equipo'),
+    h('ul', { class: 'fichas' }, FINAL.papeles.map(function (p) { return h('li', {}, h('span', { class: 'e', 'aria-hidden': 'true' }, p[0]), h('span', {}, h('strong', {}, p[1] + '. '), p[2])); })),
+    h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/misiones' }, 'Ir al proceso ▶'))
+  ]);
+}
+
+function pageRecursos(main) {
+  paginaTexto(main, '🧰 Recursos', [
+    h('h2', {}, 'En el ordenador o la tablet'),
+    listaNodo([h('a', { href: '#/misiones' }, 'Las clases y los minijuegos'), h('a', { href: '#/fuentes' }, 'Fuentes consultadas, enlaces y créditos'), 'En la Clase 7, un vídeo de primeros auxilios.']),
+    h('h2', {}, 'En clase, sin pantalla'),
+    listaNodo(['Circuito: aros, conos, cinta o tiza y pelotas.', 'Experimento de los gérmenes: purpurina, agua y jabón.', 'Práctica de primeros auxilios: gasas y un paño.', 'Reto final: fichas impresas, papel, cartulinas, rotuladores, pinturas, tijeras de punta redonda y pegamento.']),
+    h('h2', {}, '🖨️ Para imprimir (para el profe)'),
+    listaImprimibles()
+  ]);
+}
+
+function pageEvaluacion(main) {
+  paginaTexto(main, '🔎 Evaluación', [
+    h('p', {}, 'Esto es lo que vamos a mirar en ', h('strong', {}, 'La gran consulta'), '. Leedlo antes de empezar.'),
+    tablaNode([['¿Qué miramos?', '😊 Conseguido', '🙂 En proceso', '😕 Necesito mejorar'],
+      ['🧸 Sabemos qué le pasa al juguete', 'Todo', 'Algo', 'Todavía no'],
+      ['🤔 Explicamos por qué no es bueno', 'Bien', 'A medias', 'Todavía no'],
+      ['💡 Damos consejos', 'Tres', 'Uno o dos', 'Ninguno'],
+      ['🙋 Decimos qué hacer y cuándo avisar a un adulto', 'Cuándo y por qué', 'Solo cuándo', 'No lo decimos'],
+      ['🎨 Hacemos el cartel', 'Claro', 'Regular', 'No se entiende'],
+      ['🤝 Lo explicamos y participamos', 'Todos', 'Algunos', 'Casi nadie']]),
+    h('p', {}, '💪 No pasa nada si algo cuesta: los hábitos se mejoran poco a poco.'),
+    h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/autoevaluacion' }, '⭐ Hacer mi autoevaluación ▶'))
+  ]);
+}
+
+function pageConclusion(main) {
+  const clase = function (n, texto) { return [h('strong', {}, 'Clase ' + n + ': '), texto]; };
+  paginaTexto(main, '🏁 Conclusión', [
+    h('p', {}, h('strong', {}, '¡Misión cumplida, detectives de la salud!'), ' Habéis ayudado a la Doctora Juguetes y a sus pacientes. Vamos a recordar el camino.'),
+    h('h2', {}, '📚 Lo que hemos aprendido'),
+    listaNodo([
+      clase(1, 'estar sano es cuidar el cuerpo, las emociones y la relación con los demás. Los hábitos se forman repitiendo.'),
+      clase(2, 'el plato equilibrado y cómo leer una etiqueta para descubrir el azúcar.'),
+      clase(3, 'por qué moverse cada día, cómo calentar, las pulsaciones y la buena postura.'),
+      clase(4, 'la importancia de dormir bien y de usar las pantallas con medida.'),
+      clase(5, 'cómo viajan los gérmenes y cómo pararlos.'),
+      clase(6, 'reconocer las emociones, calmarnos y decir lo que sentimos sin atacar.'),
+      clase(7, 'prevenir accidentes y actuar con PAS: proteger, avisar y socorrer.')]),
+    h('h2', {}, '🙌 Lo que hemos hecho'),
+    listaNodo(['Jugar a los minijuegos de cada clase y repasar.', 'Completar un circuito de actividad física.', 'Hacer el experimento de la purpurina e investigar sobre el lavado de manos.', 'Practicar primeros auxilios en grupo.', 'Abrir nuestra consulta: atender a un paciente, escribir su receta, hacer un cartel y montar el mural.']),
+    h('h2', {}, 'Para pensar en grupo'),
+    listaNodo(['¿Qué hábito saludable os ha sorprendido más?', '¿Qué vais a cambiar en vuestra rutina, poco a poco?', '¿Cómo se lo explicaríais a alguien de vuestra familia?'])
+  ]);
+}

@@ -1124,7 +1124,7 @@ async function gameRepaso(stage, api) {
     if (ok) byCat[q.cat].ok++;
   }
   const resumen = h('div', { class: 'practice' },
-    h('p', {}, h('strong', {}, 'Así te ha ido en cada tema:')),
+    h('p', {}, h('strong', {}, 'Así te ha ido en cada clase:')),
     h('ul', {}, Object.keys(byCat).map(function (k) {
       const r = byCat[k];
       return h('li', {}, (r.ok === r.n ? '✅ ' : '🔁 ') + k + ': ' + r.ok + ' de ' + r.n + (r.ok === r.n ? '. ¡Lo tienes!' : '. Conviene repasarlo.'));
@@ -1339,7 +1339,7 @@ const LEARN = {
     { e: '🩸', t: 'Vídeo: cómo detener una hemorragia', p: 'Mira el vídeo con tu profesor o profesora. Fíjate en lo que hace cada persona y en por qué avisa a un adulto.', video: 'iAO4rMhWKKA' }
   ],
   8: [
-    { e: '📝', t: 'Repasamos todo', p: 'Vas a contestar 12 preguntas de todos los temas: alimentación, movimiento, descanso, higiene, emociones, primeros auxilios y pantallas.' },
+    { e: '📝', t: 'Repasamos todo', p: 'Vas a contestar 12 preguntas de todas las clases: alimentación, movimiento, descanso, higiene, emociones, primeros auxilios y pantallas.' },
     { e: '🙂', t: 'Con tranquilidad', p: 'Si no sabes una respuesta, no pasa nada: te explicaré por qué. ¡Así se aprende!' }
   ],
   9: [
@@ -1413,7 +1413,7 @@ const GAMES = [
   { id: 5, core: true, title: '¡Alerta gérmenes!', sub: 'Aprende cómo se contagian los gérmenes y cómo evitarlos.', area: 'cn', areaTxt: 'Ciencias', icon: '🦠', color: '#d4f7d4', group: 'Individual y en clase', time: '25-30 minutos', how: 'Contesta diez preguntas sobre gérmenes e higiene, haced un experimento en clase e investiga con ayuda de un adulto.', start: gameGermenes },
   { id: 6, core: true, title: 'Laboratorio de las emociones', sub: 'Ayuda a distintos personajes a entender y llevar bien lo que sienten.', area: 'cn', areaTxt: 'Ciencias', icon: '🔬', color: '#ffd9e8', group: 'Individual', time: '15 minutos', how: 'En cada situación marca todas las emociones que puede sentir el personaje y todas las ideas que le ayudarían a llevarlo bien. Al final escribirás tu propio consejo.', start: gameLaboratorio },
   { id: 7, core: true, title: '¡Socorro, necesitamos ayuda!', sub: 'Identifica qué ha pasado y cómo actuar con el método PAS.', area: 'ef', areaTxt: 'E. Física + Ciencias', icon: '⛑️', color: '#ffd0d0', group: 'Individual + grupo', time: '15 minutos + práctica', how: 'PAS significa Proteger, Avisar y Socorrer. En cada caso, primero identifica qué ha ocurrido y después elige cómo actuar. Después, practicaréis en grupo.', start: gameSocorro },
-  { id: 8, core: true, title: 'Repaso antes de abrir la consulta', sub: 'Un cuestionario con todo lo que has aprendido para entrar en la consulta.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '📝', color: '#fff0a8', group: 'Individual', time: '15 minutos', how: 'Doce preguntas de todos los temas. Al final verás en qué temas lo tienes claro y cuáles te conviene repasar.', start: gameRepaso },
+  { id: 8, core: true, title: 'Repaso antes de abrir la consulta', sub: 'Un cuestionario con todo lo que has aprendido para entrar en la consulta.', area: 'cn', areaTxt: 'Ciencias + E. Física', icon: '📝', color: '#fff0a8', group: 'Individual', time: '15 minutos', how: 'Doce preguntas de todas las clases. Al final verás qué contenidos tienes claro y cuáles te conviene repasar.', start: gameRepaso },
   { id: 9, core: false, title: 'Pantallas: ¿verdadero o falso?', sub: 'Decide si cada frase sobre el uso de las pantallas es verdadera o falsa.', area: 'cn', areaTxt: 'Ciencias', icon: '📱', color: '#d7e8ff', group: 'Individual', time: '10 minutos', how: 'Lee cada frase y elige «Verdadero» o «Falso». Después te explicaré por qué.', start: gamePantallas },
   { id: 10, core: false, title: 'Postura y movimiento', sub: 'Mochila, calentamiento y espalda recta: elige lo que cuida tu cuerpo.', area: 'ef', areaTxt: 'Educación Física', icon: '🧘', color: '#ffe0c2', group: 'Individual', time: '10 minutos', how: 'En cada situación hay una opción que cuida tu cuerpo y otra que no. ¡Encuéntrala!', start: gamePostura },
   { id: 11, core: false, title: 'Memoria de hábitos', sub: 'Une cada dibujo con una palabra y su significado con el menor número de intentos.', area: 'cn', areaTxt: 'Ciencias', icon: '🧠', color: '#e5dcff', group: 'Individual o en parejas', time: '10 minutos', how: 'Da la vuelta a dos cartas. Si son pareja, se quedan abiertas. Menos intentos, más estrellas.', start: gameMemoria },
@@ -1474,9 +1474,21 @@ function pageMisiones(main) {
   const digital = CORE.filter(function (g) { return !g.mov; });
   const mov = GAMES.filter(function (g) { return g.mov; });
   const extras = GAMES.filter(function (g) { return !g.core && !g.mov; });
+  const clases = TEMAS.map(function (t, i) { return { n: i + 1, e: t.e, t: t.t, sub: t.sub, c: t.c, url: '#/clases/' + (i + 1) }; })
+    .concat([{ n: 8, e: '🏆', t: 'Reto final: La gran consulta', sub: 'Cada equipo atiende a un juguete, escribe su receta y representa la consulta.', c: '#ffe0c2', url: '#/final' }]);
   main.append(
-    h('h1', {}, 'Mapa de misiones'),
-    h('p', {}, 'Puedes empezar por la que quieras. Cuando superes las 8 misiones principales, estarás a punto para La gran consulta.'),
+    h('h1', {}, 'Proceso'),
+    h('p', {}, 'Para ser detectives de la salud vamos a hacer ocho clases. Primero aprendemos con el profe y después jugamos.'),
+    h('ul', { class: 'grid' }, clases.map(function (c) {
+      return h('li', {}, h('a', { class: 'mission', href: c.url, style: '--c:' + c.c },
+        h('span', { class: 'num' }, 'Clase ' + c.n),
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, c.e),
+        h('h3', {}, c.t),
+        h('p', { class: 'sub' }, c.sub),
+        h('span', { class: 'done' }, 'Ver la clase')));
+    })),
+    h('h2', { style: 'margin-top:30px' }, 'Mis minijuegos'),
+    h('p', {}, 'Cuando superes las 8 misiones principales, conseguirás tu diploma.'),
     bar,
     h('p', { class: 'legend' }, total + ' de ' + MAX_STARS + ' estrellas'),
     albumNode(),
@@ -1497,23 +1509,11 @@ function pageMisiones(main) {
         h('span', {}, h('span', { class: 'chip cn' }, 'Proyecto')),
         h('span', { class: 'done' }, 'Ver la propuesta')))
     ])),
-    h('h2', { style: 'margin-top:30px' }, 'Actividad final'),
-    h('ul', { class: 'grid' }, [
-      h('li', {}, h('a', { class: 'mission', href: '#/final', style: '--c:#ffe0c2' },
-        h('span', { class: 'num' }, 'En equipo'),
-        h('span', { class: 'ico', 'aria-hidden': 'true' }, '🏥'),
-        h('h3', {}, 'La gran consulta'),
-        h('p', { class: 'sub' }, 'Cada equipo atiende a un juguete, escribe su receta y representa la consulta.'),
-        h('span', {}, h('span', { class: 'chip ef' }, 'Sin pantalla')),
-        h('span', { class: 'done' }, 'Ver la actividad'))),
-      h('li', {}, h('a', { class: 'mission', href: '#/autoevaluacion', style: '--c:#d9f0ff' },
-        h('span', { class: 'num' }, 'Para terminar'),
-        h('span', { class: 'ico', 'aria-hidden': 'true' }, '📝'),
-        h('h3', {}, 'Mi autoevaluación'),
-        h('p', { class: 'sub' }, 'Piensa en lo que has aprendido y en cómo ha sido tu experiencia.'),
-        h('span', {}, h('span', { class: 'chip cn' }, 'Individual')),
-        h('span', { class: 'done' }, 'Rellenar')))
-    ]),
+    h('h2', { style: 'margin-top:30px' }, 'Para terminar'),
+    h('p', { class: 'row' },
+      h('a', { class: 'btn', href: '#/evaluacion' }, '🔎 Evaluación'),
+      h('a', { class: 'btn alt', href: '#/autoevaluacion' }, '⭐ Autoevaluación'),
+      h('a', { class: 'btn alt', href: '#/conclusion' }, '🏁 Conclusión')),
     h('p', { class: 'row', style: 'margin-top:26px' },
       h('a', { class: 'btn green', href: '#/diploma' }, '🏅 Mi diploma'),
       total || progress.unlocked ? h('button', { class: 'btn alt', type: 'button', onclick: resetProgress }, '🗑️ Borrar mi progreso') : null)
@@ -1562,7 +1562,7 @@ function renderGame(id) {
   restartBtn.addEventListener('click', function () { launch(); });
   main.append(
     h('div', { class: 'toolbar' },
-      h('a', { class: 'back', href: '#/misiones' }, '← Mapa de misiones'),
+      h('a', { class: 'back', href: '#/misiones' }, '← Proceso'),
       restartBtn),
     h('h1', { class: 'game-title' }, h('span', { 'aria-hidden': 'true' }, g.icon), g.title),
     h('div', { class: 'bar', 'aria-hidden': 'true' }, barIn),
@@ -2077,6 +2077,7 @@ function pageAutoevaluacion(main) {
       h('p', { class: 'hint no-print' }, 'Tus respuestas se guardan solo en este dispositivo y no se envían a nadie. Para entregarlas, imprime la página o guárdala como PDF.'),
       h('div', { class: 'row no-print' },
         h('button', { class: 'btn green', type: 'button', onclick: function () { window.print(); } }, '🖨️ Imprimir o guardar como PDF'),
+        h('a', { class: 'btn', href: '#/conclusion' }, '🏁 Ver la conclusión ▶'),
         h('button', { class: 'btn alt small', type: 'button', onclick: function () {
           askConfirm('¿Borrar la autoevaluación?', 'Se borrará el nombre, las casillas marcadas y las respuestas.', 'Sí, borrar').then(function (ok) {
             if (!ok) return;
@@ -2131,7 +2132,10 @@ function pageDocentes(main) {
     h('div', { class: 'prose' },
     h('h1', {}, 'Guía para docentes'),
     resumenSesiones(),
-    h('div', { class: 'locked-msg' }, h('strong', {}, 'Espacio reservado: '), 'aquí se incorporará la guía didáctica completa del recurso (Práctica 7).'),
+    h('h2', {}, '📘 Guía didáctica'),
+    h('p', {}, 'Justificación, concreción curricular, metodología, secuencia de actividades, evaluación, atención a la diversidad y recomendaciones para otros docentes.'),
+    h('p', { class: 'row' }, h('a', { class: 'btn', href: 'pdf/guia_didactica.pdf', target: '_blank', rel: 'noopener' }, '📘 Abrir la guía didáctica (PDF)')),
+    h('iframe', { class: 'guia-pdf no-print', src: 'pdf/guia_didactica.pdf', title: 'Guía didáctica en PDF', loading: 'lazy' }),
     h('h2', {}, 'Resumen del recurso'),
     h('ul', {},
       h('li', {}, h('strong', {}, 'Curso: '), '4.º de Educación Primaria (9-10 años).'),
@@ -2205,7 +2209,7 @@ function route() {
   const arg = parts[1];
   const main = $('#main');
   updateScore();
-  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' || page === 'autoevaluacion' ? 'misiones' : page === 'hojas' ? 'docentes' : page === 'mural' || page === 'final' || page === 'encuesta' ? 'final' : page === 'inicial' ? 'inicio' : page);
+  setNav(page === 'juego' || page === 'diploma' || page === 'circuito' || page === 'clases' || page === 'consulta' || page === 'mural' || page === 'final' || page === 'encuesta' ? 'misiones' : page === 'hojas' || page === 'fuentes' ? (page === 'fuentes' ? 'recursos' : 'docentes') : page === 'inicial' ? 'inicio' : page);
   if (page === 'juego') { renderGame(parseInt(arg, 10)); }
   else {
     main.replaceChildren();
@@ -2219,7 +2223,11 @@ function route() {
     else if (page === 'encuesta') pageEncuesta(main, arg);
     else if (page === 'imprimir') pageImprimir(main, arg);
     else if (page === 'autoevaluacion') pageAutoevaluacion(main);
-    else if (page === 'clases') pageClases(main, arg);
+    else if (page === 'clases') { if (TEMAS[parseInt(arg, 10) - 1]) pageClases(main, arg); else pageMisiones(main); }
+    else if (page === 'tarea') pageTarea(main);
+    else if (page === 'recursos') pageRecursos(main);
+    else if (page === 'evaluacion') pageEvaluacion(main);
+    else if (page === 'conclusion') pageConclusion(main);
     else if (page === 'inicial') pageInicial(main);
     else if (page === 'diploma') pageDiploma(main);
     else pageInicio(main);

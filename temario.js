@@ -156,7 +156,7 @@ function pageClases(main, arg) {
     h('p', {}, 'Aquí está todo lo que vamos a aprender. Lo vemos en clase con el profesor o la profesora y después jugamos las misiones.'),
     h('ul', { class: 'grid' }, TEMAS.map(function (t, i) {
       return h('li', {}, h('a', { class: 'mission', href: '#/clases/' + (i + 1), style: '--c:' + t.c },
-        h('span', { class: 'num' }, 'Tema ' + (i + 1)),
+        h('span', { class: 'num' }, 'Clase ' + (i + 1)),
         h('span', { class: 'ico', 'aria-hidden': 'true' }, t.e),
         h('h3', {}, t.t),
         h('p', { class: 'sub' }, t.sub),
@@ -259,7 +259,7 @@ function juegoFinal(t) {
   const juego = GAMES.find(function (x) { return x.id === t.juego; });
   return h('section', { class: 'card juego-final no-print' },
     h('h2', {}, '🎮 Para terminar: ¡al ordenador!'),
-    h('p', {}, 'Ahora toca el juego «' + juego.title + '».'),
+    comoSeJuega(t.juego),
     h('p', { class: 'row' }, h('a', { class: 'btn', href: '#/juego/' + t.juego }, '▶ Jugar')));
 }
 
@@ -269,11 +269,11 @@ function pageTema(main, n) {
   main.append(
     botonNotas(),
     h('div', { class: 'toolbar no-print' },
-      h('a', { class: 'back', href: '#/clases' }, '← Las clases'),
+      h('a', { class: 'back', href: '#/misiones' }, '← Proceso'),
       h('button', { class: 'btn green small', type: 'button', onclick: function () { imprimirTema(false); } }, '🖨️ Para el alumnado'),
       h('button', { class: 'btn alt small', type: 'button', onclick: function () { imprimirTema(true); } }, '🖨️ Con las notas del profe')),
     h('article', { class: 'prose tema' },
-      h('p', { class: 'legend' }, 'Tema ' + n + ' de ' + TEMAS.length),
+      h('p', { class: 'legend' }, 'Clase ' + n + ' de ' + (TEMAS.length + 1)),
       h('h1', {}, t.e + ' ' + t.t),
       notaTema(n),
       h('div', { class: 'card' }, h('strong', {}, '🎯 Hoy vamos a aprender'), lista(t.aprender)),
@@ -284,7 +284,7 @@ function pageTema(main, n) {
       h('dl', { class: 'palabras-tarjetas' }, t.palabras.map(function (p, i) { return h('div', { class: 'c' + (i % 4) }, h('dt', {}, p[0]), h('dd', {}, p[1])); })),
       h('section', { class: 'charla' }, h('h2', {}, '💬 Hablamos en clase'), lista(t.hablar)),
       juegoFinal(t),
-      h('nav', { class: 'row no-print tema-nav', 'aria-label': 'Otros temas' },
-        n > 1 ? h('a', { class: 'btn alt', href: '#/clases/' + (n - 1) }, '← Tema anterior') : null,
-        n < TEMAS.length ? h('a', { class: 'btn alt', href: '#/clases/' + (n + 1) }, 'Tema siguiente →') : h('a', { class: 'btn alt', href: '#/misiones' }, 'Ir a las misiones →'))));
+      h('nav', { class: 'row no-print tema-nav', 'aria-label': 'Otras clases' },
+        n > 1 ? h('a', { class: 'btn alt', href: '#/clases/' + (n - 1) }, '← Clase anterior') : null,
+        n < TEMAS.length ? h('a', { class: 'btn alt', href: '#/clases/' + (n + 1) }, 'Clase siguiente →') : h('a', { class: 'btn alt', href: '#/final' }, 'Clase 8: el reto final →'))));
 }
